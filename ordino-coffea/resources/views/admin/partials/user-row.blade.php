@@ -1,0 +1,3 @@
+<tr><td><b>{{ $u->name }}</b></td><td>{{ $u->email }}</td><td>{{ $u->roleLabel() }}</td><td>{{ $u->shift ?: '-' }}</td>
+<td>@if($u->is_active)<span class="tag ok">Aktif</span>@else<span class="tag mu">Nonaktif</span>@endif @if($u->must_change_password) <span class="tag car">Sandi sementara</span>@endif</td>
+<td>@if($u->id === auth()->id())<span class="mute small">Akun kamu</span>@else<form method="post" action="{{ route('admin.users.toggle', $u) }}" class="inline">@csrf<button class="txt sm {{ $u->is_active ? 'danger' : '' }}">{{ $u->is_active ? 'Nonaktifkan' : 'Aktifkan lagi' }}</button></form>@endif</td></tr>
