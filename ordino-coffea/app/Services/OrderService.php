@@ -3,13 +3,14 @@
 namespace App\Services;
 
 use App\Mail\ReceiptMail;
+use App\Models\Customer;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\Reservation;
 use App\Models\Setting;
 use App\Models\Shift;
 use App\Models\StockLog;
-use App\Models\User;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -24,7 +25,7 @@ class OrderService
      * Buat pesanan dari keranjang. $place berisi order_type, dine_how, table_id, table_number, reservation_id, arrival_at.
      * Melempar RuntimeException dengan pesan untuk pelanggan kalau stok tidak cukup.
      */
-    public function createFromCart(User $user, array $place, string $payMethod, string $name, ?string $wa, ?string $note): Order
+    public function createFromCart(Customer $user, array $place, string $payMethod, string $name, ?string $wa, ?string $note): Order
     {
         return DB::transaction(function () use ($user, $place, $payMethod, $name, $wa, $note) {
             $cart = $user->cartItems()->with('product.groups.options')->get();
@@ -42,7 +43,7 @@ class OrderService
             $arrival = $place['arrival_at'] ?? null;
             $base = $payMethod === 'cashier' && $arrival && $arrival->gt($now) ? $arrival : $now;
             $order = Order::create(array_merge($place, [
-                'user_id' => $user->id, 'order_code' => 'TMP' . uniqid(), 'customer_name' => $name, 'wa' => $wa, 'note' => $note,
+                'customer_id' => $user->id, 'order_code' => 'TMP' . uniqid(), 'customer_name' => $name, 'wa' => $wa, 'note' => $note,
                 'payment_method' => $payMethod, 'payment_status' => 'menunggu', 'payment_expires_at' => $base->copy()->addMinutes(self::PAY_MINUTES),
                 'order_status' => 'baru', 'total_price' => 0, 'status_changed_at' => $now,
             ]));
@@ -60,17 +61,18 @@ class OrderService
     }
 
     /** Tandai lunas sekali saja: kurangi stok, catat riwayat, masukkan ke shift, kirim struk kalau diminta. */
-    public function markPaid(Order $order, string $channel, ?User $cashier = null): bool
+    public function markPaid(Order $order, string $channel, ?Authenticatable $cashier = null): bool
     {
         $done = DB::transaction(function () use ($order, $channel, $cashier) {
             $o = Order::whereKey($order->id)->lockForUpdate()->first();
             if ($o->payment_status !== 'menunggu') return false;
-            $shift = $cashier ? $cashier->openShift() : Shift::whereNull('closed_at')->latest('opened_at')->first();
-            $o->update(['payment_status' => 'lunas', 'payment_channel' => $channel, 'paid_at' => now(), 'order_status' => 'baru', 'status_changed_at' => now(), 'cashier_id' => $cashier?->id, 'shift_id' => $shift?->id]);
+            $isCashier = $cashier && $cashier->isCashier();
+            $shift = $isCashier ? $cashier->openShift() : Shift::whereNull('closed_at')->latest('opened_at')->first();
+            $o->update(['payment_status' => 'lunas', 'payment_channel' => $channel, 'paid_at' => now(), 'order_status' => 'baru', 'status_changed_at' => now(), 'cashier_id' => $isCashier ? $cashier->id : null, 'shift_id' => $shift?->id]);
             foreach ($o->items as $it) {
                 $p = Product::withTrashed()->whereKey($it->product_id)->lockForUpdate()->first();
                 $p->update(['stock' => max(0, $p->stock - $it->quantity)]);
-                StockLog::create(['product_id' => $p->id, 'user_id' => $cashier?->id, 'change' => -$it->quantity, 'reason' => "Pesanan #{$o->order_code} lunas"]);
+                StockLog::create(['product_id' => $p->id, 'actor_type' => $cashier ? $cashier::class : null, 'actor_id' => $cashier?->id, 'change' => -$it->quantity, 'reason' => "Pesanan #{$o->order_code} lunas"]);
             }
             return true;
         });

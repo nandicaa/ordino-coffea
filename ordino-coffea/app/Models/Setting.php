@@ -28,4 +28,17 @@ class Setting extends Model
         foreach ($values as $k => $v) static::updateOrCreate(['key' => $k], ['value' => $v]);
         Cache::forget('ordino.settings');
     }
+
+    /** Cek apakah kedai sedang buka sekarang berdasarkan jam reservasi/operasional. */
+    public static function isOpenNow(): bool
+    {
+        $now = now()->format('H:i');
+        $open = self::get('res_open', '10:00') ?: '10:00';
+        $close = '22:00';
+        if (preg_match('/(\d{1,2})[.:](\d{2})\s*(?:sampai|[-–])\s*(\d{1,2})[.:](\d{2})/i', (string) self::get('hours'), $m)) {
+            $open = sprintf('%02d:%02d', $m[1], $m[2]);
+            $close = sprintf('%02d:%02d', $m[3], $m[4]);
+        }
+        return $now >= $open && $now < $close;
+    }
 }

@@ -11,8 +11,10 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
+/** Mengelola alur checkout pelanggan: pilihan makan di tempat / bawa pulang, reservasi meja, dan pembuatan pesanan. */
 class CheckoutController extends Controller
 {
+    /** Menampilkan ringkasan keranjang dan opsi metode layanan sebelum pesanan dibuat. */
     public function show(Request $r)
     {
         $cart = $r->user()->cartItems()->with('product.groups.options')->get();
@@ -45,7 +47,7 @@ class CheckoutController extends Controller
                             $place += ['reservation_id' => $rv->id, 'table_id' => $rv->table_id, 'table_number' => (string) $rv->table->number, 'arrival_at' => $rv->arrival_at];
                             break;
                         case 'existing':
-                            $rv = Reservation::where('user_id', $u->id)->where('status', 'aktif')->find($data['reservation_id'] ?? 0);
+                            $rv = Reservation::where('customer_id', $u->id)->where('status', 'aktif')->find($data['reservation_id'] ?? 0);
                             if (! $rv) throw new RuntimeException('Pilih reservasi yang mau dipakai.');
                             $place += ['reservation_id' => $rv->id, 'table_id' => $rv->table_id, 'table_number' => (string) $rv->table->number, 'arrival_at' => $rv->arrival_at];
                             break;

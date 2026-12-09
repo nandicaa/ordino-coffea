@@ -10,11 +10,13 @@ use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
+/** Mengelola pembayaran online Midtrans Snap serta verifikasi webhook notifikasi transaksi. */
 class PaymentController extends Controller
 {
+    /** Membuka halaman pembayaran Midtrans Snap dan membuat snap_token untuk pesanan pelanggan. */
     public function pay(Request $r, Order $order, MidtransService $mt, OrderService $svc)
     {
-        abort_unless($order->user_id === $r->user()->id, 404);
+        abort_unless($order->customer_id === $r->user()->id, 404);
         $svc->autoCancel();
         $order->refresh();
         if ($order->payment_status !== 'menunggu' || $order->payment_method !== 'online') return redirect()->route('pesanan.index');

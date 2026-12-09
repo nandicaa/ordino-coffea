@@ -1,14 +1,24 @@
 @extends('layouts.app', ['title' => 'Masuk'])
 @section('content')
-<div style="max-width:480px;margin:40px auto 0" class="panel">
-  <div class="seg" style="margin-bottom:20px"><a href="{{ route('login') }}" class="btn sm" aria-current="page">Masuk</a><a href="{{ route('register') }}" class="txt sm" style="text-decoration:none">Daftar</a></div>
-  <h1 style="margin-bottom:18px">Masuk</h1>
-  <form method="post" action="{{ route('login') }}">@csrf
-    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="email" required autofocus></div>
-    <div class="field"><label for="password">Kata sandi</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
-    <label class="check"><input type="checkbox" name="remember" value="1"> Ingat saya di perangkat ini</label>
-    <button class="btn wide" style="margin-top:10px">Masuk</button>
-  </form>
-  <p style="margin-top:14px"><a href="{{ route('password.request') }}">Lupa kata sandi?</a></p>
+<div class="auth-shell">
+  <div class="panel auth-card">
+    <div class="auth-brand">@include('partials.logo')<span>Ordino Coffee</span></div>
+    <div class="seg auth-seg"><a href="{{ route('login') }}" class="btn sm" aria-current="page">Masuk</a><a href="{{ route('register') }}" class="txt sm" style="text-decoration:none">Daftar</a></div>
+    <h1>Masuk ke akun</h1>
+    <p class="mute small" style="margin:6px 0 22px">Masukkan email dan kata sandi akunmu untuk melanjutkan.</p>
+    <form method="post" action="{{ route('login') }}" autocomplete="off" data-blank-auth>@csrf
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" value="" autocomplete="off" readonly data-unlock-input placeholder="nama@email.com" required>
+      </div>
+      <div class="field">
+        <label for="password">Kata sandi</label>
+        <input id="password" name="password" type="password" value="" autocomplete="new-password" readonly data-unlock-input placeholder="Masukkan kata sandi" required>
+      </div>
+      <label class="check"><input type="checkbox" name="remember" value="1"> Ingat saya di perangkat ini</label>
+      <button class="btn wide" style="margin-top:14px">Masuk</button>
+    </form>
+    <p class="small" style="margin-top:16px;text-align:center"><a href="{{ route('password.request') }}" class="mute">Lupa kata sandi?</a></p>
+  </div>
 </div>
 @endsection

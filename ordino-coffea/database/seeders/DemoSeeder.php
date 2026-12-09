@@ -2,11 +2,12 @@
 
 namespace Database\Seeders;
 
+use App\Models\Cashier;
+use App\Models\Customer;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\Reservation;
 use App\Models\Shift;
-use App\Models\User;
 use Illuminate\Database\Seeder;
 
 /** Data contoh untuk mencoba: kasir, pelanggan, dan riwayat penjualan 7 hari. Jangan dijalankan di produksi. */
@@ -15,9 +16,9 @@ class DemoSeeder extends Seeder
     public function run(): void
     {
         $this->call(DatabaseSeeder::class);
-        $rina = User::firstOrCreate(['email' => 'rina@ordino.id'], ['name' => 'Rina Anggraini', 'password' => 'kasir1234', 'role' => 'cashier', 'shift' => 'Pagi', 'auto_receipt' => false]);
-        $budi = User::firstOrCreate(['email' => 'budi@ordino.id'], ['name' => 'Budi Hartono', 'password' => 'kasir1234', 'role' => 'cashier', 'shift' => 'Sore', 'auto_receipt' => false]);
-        User::firstOrCreate(['email' => 'sari@contoh.id'], ['name' => 'Sari Wulandari', 'wa' => '081234567890', 'password' => 'rahasia123', 'role' => 'customer']);
+        $ilham = Cashier::firstOrCreate(['email' => 'ilham@gmail.com'], ['name' => 'muhammad ilham habiballah', 'password' => 'kasir123', 'shift' => 'Pagi']);
+        $loisa = Cashier::firstOrCreate(['email' => 'loisa@gmail.com'], ['name' => 'loisa', 'password' => 'kasir123', 'shift' => 'Sore']);
+        Customer::firstOrCreate(['email' => 'sari@contoh.id'], ['name' => 'Sari Wulandari', 'wa' => '081234567890', 'password' => 'rahasia123']);
 
         mt_srand(7);
         $products = Product::with('groups.options')->get();
@@ -25,8 +26,8 @@ class DemoSeeder extends Seeder
         for ($d = 7; $d >= 1; $d--) {
             $day = now()->startOfDay()->subDays($d);
             $shifts = [
-                Shift::create(['cashier_id' => $rina->id, 'opened_at' => $day->copy()->setTime(9, 30), 'closed_at' => $day->copy()->setTime(15, 0), 'opening_cash' => 300000]),
-                Shift::create(['cashier_id' => $budi->id, 'opened_at' => $day->copy()->setTime(15, 0), 'closed_at' => $day->copy()->setTime(21, 30), 'opening_cash' => 300000]),
+                Shift::create(['cashier_id' => $ilham->id, 'opened_at' => $day->copy()->setTime(9, 30), 'closed_at' => $day->copy()->setTime(15, 0), 'opening_cash' => 300000]),
+                Shift::create(['cashier_id' => $loisa->id, 'opened_at' => $day->copy()->setTime(15, 0), 'closed_at' => $day->copy()->setTime(21, 30), 'opening_cash' => 300000]),
             ];
             for ($i = 0, $n = mt_rand(22, 38); $i < $n; $i++) {
                 $t = $day->copy()->setTime([10, 11, 12, 12, 13, 14, 15, 16, 16, 17, 18, 19, 19, 20][mt_rand(0, 13)], mt_rand(0, 59));

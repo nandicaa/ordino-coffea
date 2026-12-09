@@ -27,7 +27,7 @@
 @forelse ($past as $s)
   @php($x = $s->summary())
   @php($d = ($s->counted_cash ?? $x['expected']) - $x['expected'])
-  <tr><td>{{ $s->opened_at->format('j/n/Y') }}</td><td>{{ $s->cashier->name }}</td><td class="mono">{{ $s->opened_at->format('H.i') }}–{{ $s->closed_at->format('H.i') }}</td><td class="num mono">{{ $x['count'] }}</td><td class="num mono">{{ rp($x['total']) }}</td><td class="num mono" style="color:{{ $d ? 'var(--err)' : 'var(--ok)' }}">{{ rp($d) }}</td><td><a class="txt sm" href="{{ route('kasir.shift.pdf', $s) }}">Unduh PDF</a></td></tr>
+  <tr><td data-l="Tanggal">{{ $s->opened_at->format('j/n/Y') }}</td><td data-l="Kasir">{{ $s->cashier->name }}</td><td data-l="Jam" class="mono">{{ $s->opened_at->format('H.i') }}–{{ $s->closed_at->format('H.i') }}</td><td data-l="Pesanan" class="num mono">{{ $x['count'] }}</td><td data-l="Total" class="num mono">{{ rp($x['total']) }}</td><td data-l="Selisih" class="num mono" style="color:{{ $d ? 'var(--err)' : 'var(--ok)' }}">{{ rp($d) }}</td><td data-l="Laporan"><a class="txt sm" href="{{ route('kasir.shift.pdf', $s) }}">Unduh PDF</a></td></tr>
 @empty
   <tr><td colspan="7" class="mute">Belum ada shift yang ditutup.</td></tr>
 @endforelse

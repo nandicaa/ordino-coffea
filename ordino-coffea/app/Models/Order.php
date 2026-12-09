@@ -10,8 +10,9 @@ class Order extends Model
     protected $casts = ['arrival_at' => 'datetime', 'payment_expires_at' => 'datetime', 'paid_at' => 'datetime', 'status_changed_at' => 'datetime', 'receipt_emailed_at' => 'datetime', 'total_price' => 'integer'];
 
     public function items() { return $this->hasMany(OrderItem::class); }
-    public function user() { return $this->belongsTo(User::class); }
-    public function cashier() { return $this->belongsTo(User::class, 'cashier_id'); }
+    public function customer() { return $this->belongsTo(Customer::class, 'customer_id'); }
+    public function user() { return $this->belongsTo(Customer::class, 'customer_id'); }
+    public function cashier() { return $this->belongsTo(Cashier::class, 'cashier_id'); }
     public function table() { return $this->belongsTo(DiningTable::class, 'table_id'); }
     public function reservation() { return $this->belongsTo(Reservation::class); }
     public function shift() { return $this->belongsTo(Shift::class); }

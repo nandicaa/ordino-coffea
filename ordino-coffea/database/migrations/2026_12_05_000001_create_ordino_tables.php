@@ -46,7 +46,7 @@ return new class extends Migration
 
         Schema::create('carts', function (Blueprint $t) {
             $t->id();
-            $t->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $t->foreignId('customer_id')->constrained('customers')->cascadeOnDelete();
             $t->foreignId('product_id')->constrained()->cascadeOnDelete();
             $t->unsignedInteger('quantity');
             $t->json('options')->nullable();
@@ -68,7 +68,7 @@ return new class extends Migration
         Schema::create('reservations', function (Blueprint $t) {
             $t->id();
             $t->string('code', 20)->unique();
-            $t->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
+            $t->foreignId('customer_id')->nullable()->constrained('customers')->nullOnDelete();
             $t->string('name');
             $t->foreignId('table_id')->constrained('tables');
             $t->unsignedSmallInteger('party_size');
@@ -80,7 +80,7 @@ return new class extends Migration
 
         Schema::create('shifts', function (Blueprint $t) {
             $t->id();
-            $t->foreignId('cashier_id')->constrained('users');
+            $t->foreignId('cashier_id')->constrained('cashiers');
             $t->dateTime('opened_at');
             $t->dateTime('closed_at')->nullable();
             $t->unsignedBigInteger('opening_cash');
@@ -91,7 +91,7 @@ return new class extends Migration
 
         Schema::create('orders', function (Blueprint $t) {
             $t->id();
-            $t->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
+            $t->foreignId('customer_id')->nullable()->constrained('customers')->nullOnDelete();
             $t->string('order_code', 20)->unique();
             $t->string('customer_name');
             $t->string('wa', 30)->nullable();
@@ -102,7 +102,7 @@ return new class extends Migration
             $t->foreignId('reservation_id')->nullable()->constrained()->nullOnDelete();
             $t->dateTime('arrival_at')->nullable();
             $t->foreignId('shift_id')->nullable()->constrained()->nullOnDelete();
-            $t->foreignId('cashier_id')->nullable()->constrained('users')->nullOnDelete();
+            $t->foreignId('cashier_id')->nullable()->constrained('cashiers')->nullOnDelete();
             $t->string('payment_method', 20);  // online, cashier
             $t->string('payment_channel', 40)->nullable(); // QRIS, Tunai, QRIS kedai, bca_va, gopay ...
             $t->string('payment_status', 20)->default('menunggu'); // menunggu, lunas, gagal, kedaluwarsa
@@ -134,7 +134,7 @@ return new class extends Migration
         Schema::create('stock_logs', function (Blueprint $t) {
             $t->id();
             $t->foreignId('product_id')->constrained();
-            $t->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
+            $t->nullableMorphs('actor'); // App\Models\Admin atau App\Models\Cashier
             $t->integer('change');
             $t->string('reason');
             $t->timestamps();

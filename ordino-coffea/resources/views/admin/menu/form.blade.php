@@ -21,7 +21,7 @@
       <div id="layers">{!! collect($product->layers ?? [])->map(fn ($l) => $layerRow($l[0], $l[1]))->implode('') !!}</div>
       <button type="button" class="ghost sm" data-add="tpl-layer" data-target="#layers">Tambah lapisan</button>
     </fieldset>
-    <section class="panel" data-food-only><label for="food_kind">Gambar makanan</label><select id="food_kind" name="food_kind">@foreach (['croissant' => 'Roti / pastry', 'wrap' => 'Wrap / sandwich'] as $k => $n)<option value="{{ $k }}" @selected(old('food_kind', $product->food_kind) === $k)>{{ $n }}</option>@endforeach</select><p class="hint">Dipakai kalau menu tidak punya foto.</p></section>
+    <section class="panel" data-food-only><label for="food_kind">Gambar makanan</label><select id="food_kind" name="food_kind">@foreach (['croissant' => 'Roti / pastry', 'wrap' => 'Wrap / sandwich', 'cake' => 'Kue / brownies', 'cookie' => 'Kukis / biskuit', 'toast' => 'Roti panggang'] as $k => $n)<option value="{{ $k }}" @selected(old('food_kind', $product->food_kind) === $k)>{{ $n }}</option>@endforeach</select><p class="hint">Dipakai kalau menu tidak punya foto.</p></section>
     <fieldset class="panel" style="margin:0"><legend style="font-weight:700;padding:0 6px">Grup varian</legend>
       <div id="groups">{!! collect($groups)->map($groupBox)->implode('') !!}</div>
       <button type="button" class="ghost sm" data-add="tpl-group" data-target="#groups">Tambah grup varian</button><p class="hint">Contoh: grup Ukuran dengan pilihan Large tambahan 5000.</p>

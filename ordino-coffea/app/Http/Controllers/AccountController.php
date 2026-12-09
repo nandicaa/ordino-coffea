@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Customer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rule;
 
 class AccountController extends Controller
 {
@@ -13,8 +13,12 @@ class AccountController extends Controller
     public function update(Request $r)
     {
         $u = $r->user();
-        $d = $r->validate(['name' => 'required|string|max:100', 'email' => ['required', 'email', Rule::unique('users')->ignore($u->id)], 'wa' => 'nullable|string|max:20'], ['email.unique' => 'Email ini sudah dipakai akun lain.']);
-        $u->update(['name' => $d['name'], 'email' => strtolower($d['email']), 'wa' => $d['wa'] ?? null, 'auto_receipt' => $r->boolean('auto_receipt')]);
+        $d = $r->validate(['name' => 'required|string|max:100', 'email' => ['required', 'email'], 'wa' => 'nullable|string|max:20']);
+        $email = strtolower($d['email']);
+        if (Customer::emailExists($email, $u)) {
+            return back()->withInput()->withErrors(['email' => 'Email ini sudah dipakai akun lain.']);
+        }
+        $u->update(['name' => $d['name'], 'email' => $email, 'wa' => $d['wa'] ?? null, 'auto_receipt' => $r->boolean('auto_receipt')]);
         return back()->with('flash', 'Profil disimpan.');
     }
 

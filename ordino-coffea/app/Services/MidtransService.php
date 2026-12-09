@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Order;
 use Midtrans\Config;
 use Midtrans\Snap;
+use Midtrans\Transaction;
 
 class MidtransService
 {
@@ -30,6 +31,34 @@ class MidtransService
             'expiry' => ['start_time' => now()->format('Y-m-d H:i:s O'), 'unit' => 'minute', 'duration' => $minutes],
             'callbacks' => ['finish' => route('pesanan.index')],
         ]);
+    }
+
+    /** Sinkron status transaksi langsung dari API Midtrans (berguna di localhost tanpa webhook/ngrok). */
+    public function syncStatus(Order $order, OrderService $svc): ?string
+    {
+        if (! $this->enabled() || $order->payment_method !== 'online' || $order->payment_status !== 'menunggu') {
+            return null;
+        }
+        try {
+            $st = (object) Transaction::status($order->order_code);
+            $tx = (string) ($st->transaction_status ?? '');
+            $fraud = (string) ($st->fraud_status ?? 'accept');
+            if (in_array($tx, ['settlement', 'capture'], true) && $fraud === 'accept') {
+                $svc->markPaid($order, (string) ($st->payment_type ?? 'online'));
+                return 'lunas';
+            }
+            if ($tx === 'expire') {
+                $svc->fail($order, 'kedaluwarsa');
+                return 'kedaluwarsa';
+            }
+            if (in_array($tx, ['deny', 'cancel', 'failure'], true)) {
+                $svc->fail($order, 'gagal');
+                return 'gagal';
+            }
+            return $tx ?: null;
+        } catch (\Throwable $e) {
+            return null; // 404 wajar jika pelanggan belum memilih metode bayar di popup Snap
+        }
     }
 
     /** signature_key = SHA512(order_id + status_code + gross_amount + server_key) */

@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * Daftar rute utama aplikasi Ordino Coffee.
+ * Terbagi menjadi 4 area: Pengunjung publik, Autentikasi (guest),
+ * Pelanggan (customer), Panel Kasir/Barista, dan Panel Admin.
+ */
+
 use App\Http\Controllers;
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Kasir;
@@ -12,7 +18,7 @@ Route::get('/reservasi', [Controllers\ReservationController::class, 'index'])->n
 Route::get('/reservasi/ketersediaan', [Controllers\ReservationController::class, 'availability'])->name('reservasi.availability');
 Route::post('/midtrans/notification', [Controllers\PaymentController::class, 'notification'])->name('midtrans.notification');
 
-Route::middleware('guest')->group(function () {
+Route::middleware('guest:admin,cashier,customer')->group(function () {
     Route::get('/masuk', [Controllers\AuthController::class, 'showLogin'])->name('login');
     Route::post('/masuk', [Controllers\AuthController::class, 'login'])->middleware('throttle:10,1');
     Route::get('/daftar', [Controllers\AuthController::class, 'showRegister'])->name('register');
@@ -23,7 +29,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/atur-ulang-sandi', [Controllers\AuthController::class, 'reset'])->name('password.update');
 });
 
-Route::middleware('auth')->group(function () {
+Route::middleware('auth:admin,cashier,customer')->group(function () {
     Route::post('/keluar', [Controllers\AuthController::class, 'logout'])->name('logout');
     Route::get('/ganti-sandi', [Controllers\AuthController::class, 'showChange'])->name('password.change');
     Route::post('/ganti-sandi', [Controllers\AuthController::class, 'change'])->name('password.change.save');
@@ -82,7 +88,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/meja/qr.svg', [Admin\TableController::class, 'qr'])->name('meja.qr');
         Route::get('/pengguna', [Admin\UserController::class, 'index'])->name('users');
         Route::post('/pengguna', [Admin\UserController::class, 'store'])->name('users.store');
-        Route::post('/pengguna/{user}/aktif', [Admin\UserController::class, 'toggle'])->name('users.toggle');
+        Route::put('/pengguna/{type}/{id}', [Admin\UserController::class, 'update'])->whereIn('type', ['admin', 'cashier'])->name('users.update');
+        Route::post('/pengguna/{type}/{id}/aktif', [Admin\UserController::class, 'toggle'])->whereIn('type', ['admin', 'cashier', 'customer'])->name('users.toggle');
         Route::get('/laporan', [Admin\ReportController::class, 'index'])->name('laporan');
         Route::get('/laporan/excel', [Admin\ReportController::class, 'excel'])->name('laporan.excel');
         Route::get('/laporan/pdf', [Admin\ReportController::class, 'pdf'])->name('laporan.pdf');

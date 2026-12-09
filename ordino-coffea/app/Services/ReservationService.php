@@ -5,7 +5,7 @@ namespace App\Services;
 use App\Models\DiningTable;
 use App\Models\Reservation;
 use App\Models\Setting;
-use App\Models\User;
+use App\Models\Customer;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -65,13 +65,13 @@ class ReservationService
         return $result;
     }
 
-    public function create(User $user, string $name, string $area, int $party, Carbon $at): ?Reservation
+    public function create(Customer $user, string $name, string $area, int $party, Carbon $at): ?Reservation
     {
         return DB::transaction(function () use ($user, $name, $area, $party, $at) {
             $table = $this->freeTables($area, $party, $at)->first();
             if (! $table) return null;
             DiningTable::whereKey($table->id)->lockForUpdate()->first();
-            $r = Reservation::create(['code' => 'R-TMP', 'user_id' => $user->id, 'name' => $name, 'table_id' => $table->id, 'party_size' => $party, 'arrival_at' => $at, 'status' => 'aktif']);
+            $r = Reservation::create(['code' => 'R-TMP', 'customer_id' => $user->id, 'name' => $name, 'table_id' => $table->id, 'party_size' => $party, 'arrival_at' => $at, 'status' => 'aktif']);
             $r->update(['code' => 'R-' . str_pad((string) $r->id, 4, '0', STR_PAD_LEFT)]);
             return $r;
         });

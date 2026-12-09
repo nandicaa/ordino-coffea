@@ -1,4 +1,4 @@
-/* Ordino Coffee: gelas racikan, pengatur racikan, ketersediaan reservasi, polling, grafik. Tanpa build step. */
+/* Ordino Coffee: gelas racikan, menu & keranjang interaktif, ketersediaan reservasi, polling, grafik. Tanpa build step. */
 (function () {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -6,7 +6,7 @@
   const rp = (n) => 'Rp ' + Math.round(n).toLocaleString('id-ID');
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  /* ---------- gelas racikan ---------- */
+  /* ---------- gelas racikan & makanan ---------- */
   const C = { espresso: '#3A2114', crema: '#B07A45', water: '#5C3620', milk: '#CDAA82', milkpale: '#E3CDAE', foam: '#F2E6D3', aren: '#7A3E12', caramel: '#A8641F', matcha: '#7E9B58', syrup: '#C69A5B', choco: '#4A2A1C' };
   const N = { espresso: 'Espresso', crema: 'Crema', water: 'Air', milk: 'Susu', milkpale: 'Susu segar', foam: 'Busa susu', aren: 'Gula aren', caramel: 'Saus karamel', matcha: 'Matcha', syrup: 'Gula', choco: 'Cokelat' };
   const SUGAR = { Normal: 9, Sedikit: 5, Tanpa: 0 }, ICE = { Normal: 4, Sedikit: 2, Tanpa: 0 };
@@ -19,6 +19,9 @@
   function food(kind, w) {
     const h = Math.round(w * 0.75);
     if (kind === 'wrap') return `<svg width="${w}" height="${h}" viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="80" rx="54" ry="6" fill="rgba(0,0,0,.3)"/><rect x="14" y="34" width="92" height="38" rx="19" fill="#E8D3A8" stroke="#F2ECE4" stroke-width="1.6"/><path d="M26 40 q 8 -10 16 0 q 8 -10 16 0 q 8 -10 16 0 q 8 -10 16 0" stroke="#7E9B58" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="98" cy="53" r="12" fill="#B5652E"/></svg>`;
+    if (kind === 'cake') return `<svg width="${w}" height="${h}" viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="80" rx="52" ry="6" fill="rgba(0,0,0,.3)"/><polygon points="18,42 98,26 104,42 18,42" fill="#F2E6D3" stroke="#F2ECE4" stroke-width="1.4"/><rect x="18" y="42" width="86" height="30" rx="3" fill="#5A3320" stroke="#F2ECE4" stroke-width="1.5"/><rect x="18" y="54" width="86" height="6" fill="#E0A56A"/><circle cx="84" cy="24" r="6" fill="#D95D4E" stroke="#F2ECE4" stroke-width="1.2"/></svg>`;
+    if (kind === 'cookie') return `<svg width="${w}" height="${h}" viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="80" rx="46" ry="6" fill="rgba(0,0,0,.3)"/><circle cx="60" cy="48" r="28" fill="#C98A3D" stroke="#F2ECE4" stroke-width="1.6"/><circle cx="48" cy="40" r="4" fill="#3A2114"/><circle cx="68" cy="36" r="3.5" fill="#3A2114"/><circle cx="56" cy="56" r="4.2" fill="#3A2114"/><circle cx="74" cy="54" r="3.8" fill="#3A2114"/><circle cx="44" cy="54" r="3" fill="#3A2114"/></svg>`;
+    if (kind === 'toast') return `<svg width="${w}" height="${h}" viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="80" rx="50" ry="6" fill="rgba(0,0,0,.3)"/><path d="M26 32 C 26 18, 94 18, 94 32 L 90 72 C 90 75, 87 76, 84 76 L 36 76 C 33 76, 30 75, 30 72 Z" fill="#D9A76A" stroke="#F2ECE4" stroke-width="1.6"/><path d="M34 36 C 34 26, 86 26, 86 36 L 83 68 L 37 68 Z" fill="#F2E1C4"/><rect x="48" y="44" width="24" height="14" rx="4" fill="#E0A56A" stroke="#C98A3D" stroke-width="1.2"/></svg>`;
     return `<svg width="${w}" height="${h}" viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="80" rx="54" ry="6" fill="rgba(0,0,0,.3)"/><path d="M12 62 C 20 30, 100 30, 108 62 C 96 74, 24 74, 12 62Z" fill="#C98A3D" stroke="#F2ECE4" stroke-width="1.6"/><path d="M40 40 C 44 52, 44 64, 40 72 M60 34 C 62 48, 62 62, 60 74 M80 40 C 76 52, 76 64, 80 72" stroke="#7A4A1A" stroke-width="2" fill="none"/></svg>`;
   }
   function glass(p, o) {
@@ -46,19 +49,235 @@
   }
   window.OrdinoGlass = { glass, legend, renderGlasses };
 
-  /* ---------- pengatur racikan di menu ---------- */
-  function initRacik() {
-    const f = $('#racik'); if (!f) return;
-    const p = JSON.parse(f.dataset.product);
-    const update = () => {
-      const opts = {}; let price = p.price;
-      p.groups.forEach((g) => { const c = f.querySelector(`input[name="options[${CSS.escape(g.name)}]"]:checked`); if (c) { opts[g.name] = c.value; const o = g.options.find((x) => x.name === c.value); if (o) price += +o.extra; } });
-      $('#racik-glass').innerHTML = glass(p, { opts, w: 140, h: 180, grow: true });
-      $('#racik-legend').innerHTML = legend(p, opts);
-      $('#racik-price').textContent = rp(price);
+  /* ---------- halaman menu: filter langsung, racik instan, keranjang tanpa reload ---------- */
+  function initMenu() {
+    const grid = $('#menu-grid');
+    const racik = $('#racik');
+    const backdrop = $('#racik-backdrop');
+    if (!grid && !racik) return;
+
+    // 1. Live filter kategori, pencarian & sortir harga/nama
+    const qInput = $('#q');
+    const qClear = $('#q-clear');
+    const sortSel = $('#menu-sort');
+    const emptyMsg = $('#menu-empty');
+    const catBtns = $$('[data-cat-btn]');
+    let activeCat = grid?.dataset.cat || 'Semua';
+
+    const applySort = () => {
+      if (!grid || !sortSel) return;
+      const mode = sortSel.value;
+      const cards = $$('.prod[data-id]', grid);
+      cards.sort((a, b) => {
+        if (mode === 'price-asc') return (+a.dataset.price || 0) - (+b.dataset.price || 0);
+        if (mode === 'price-desc') return (+b.dataset.price || 0) - (+a.dataset.price || 0);
+        if (mode === 'name-asc') return (a.dataset.name || '').localeCompare(b.dataset.name || '');
+        return (+a.dataset.order || 0) - (+b.dataset.order || 0);
+      });
+      cards.forEach((c) => grid.appendChild(c));
     };
-    f.addEventListener('change', update); update();
-    if (window.innerWidth < 900) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    const applyFilter = (syncUrl = true) => {
+      if (!grid) return;
+      const q = (qInput?.value || '').trim().toLowerCase();
+      if (qClear) qClear.hidden = q === '';
+      let visible = 0;
+      $$('.prod[data-cat]', grid).forEach((card) => {
+        const matchCat = activeCat === 'Semua' || card.dataset.cat === activeCat;
+        const matchQ = q === '' || (card.dataset.name || '').includes(q) || (card.dataset.desc || '').includes(q);
+        const show = matchCat && matchQ;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      if (emptyMsg) emptyMsg.hidden = visible > 0;
+      catBtns.forEach((b) => {
+        const on = b.dataset.catBtn === activeCat;
+        b.setAttribute('aria-current', on ? 'true' : 'false');
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (syncUrl && history.replaceState) {
+        const u = new URL(location.href);
+        if (activeCat === 'Semua') u.searchParams.delete('kategori'); else u.searchParams.set('kategori', activeCat);
+        if (q === '') u.searchParams.delete('q'); else u.searchParams.set('q', qInput.value.trim());
+        history.replaceState(null, '', u);
+      }
+    };
+
+    if (qInput) {
+      qInput.closest('form')?.addEventListener('submit', (e) => { e.preventDefault(); applyFilter(); });
+      qInput.addEventListener('input', () => applyFilter());
+    }
+    if (qClear) qClear.addEventListener('click', () => { qInput.value = ''; applyFilter(); qInput.focus(); });
+    if (sortSel) sortSel.addEventListener('change', applySort);
+    catBtns.forEach((b) => b.addEventListener('click', (e) => {
+      e.preventDefault();
+      activeCat = b.dataset.catBtn;
+      applyFilter();
+    }));
+    if (emptyMsg) {
+      emptyMsg.querySelector('[data-reset-filter]')?.addEventListener('click', () => {
+        activeCat = 'Semua';
+        if (qInput) qInput.value = '';
+        applyFilter();
+      });
+    }
+    if (grid) applyFilter(false);
+
+    // 2. Pengatur racikan instan
+    let currentProduct = null;
+    const updateRacik = () => {
+      if (!racik || !currentProduct) return;
+      const p = currentProduct, opts = {}; let price = p.price;
+      (p.groups || []).forEach((g) => {
+        const c = racik.querySelector(`input[name="options[${CSS.escape(g.name)}]"]:checked`);
+        if (c) {
+          opts[g.name] = c.value;
+          const o = g.options.find((x) => x.name === c.value);
+          if (o) price += +o.extra;
+        }
+      });
+      const gBox = $('#racik-glass', racik);
+      if (gBox) {
+        gBox.style.minHeight = p.food ? '90px' : '190px';
+        const sim = Object.assign({}, p, { image: null });
+        gBox.innerHTML = glass(sim, { opts, w: 120, h: 160, grow: true });
+      }
+      const lBox = $('#racik-legend', racik);
+      if (lBox) lBox.innerHTML = legend(Object.assign({}, p, { image: null }), opts);
+      const thumb = $('#racik-thumb', racik);
+      if (thumb) {
+        if (p.image) { thumb.src = p.image; thumb.alt = p.name; thumb.hidden = false; }
+        else { thumb.hidden = true; }
+      }
+      const pr = $('#racik-price', racik);
+      if (pr) pr.textContent = rp(price);
+    };
+
+    const closeRacik = () => {
+      if (!racik) return;
+      racik.hidden = true;
+      racik.classList.remove('sheet-open');
+      if (backdrop) backdrop.classList.remove('open');
+      $$('.prod.sel').forEach((c) => c.classList.remove('sel'));
+      if (history.replaceState) {
+        const u = new URL(location.href);
+        u.searchParams.delete('pilih');
+        history.replaceState(null, '', u);
+      }
+    };
+
+    const openRacik = (p, autoSheet = true) => {
+      if (!racik || !p) return;
+      currentProduct = p;
+      racik.hidden = false;
+      racik.setAttribute('aria-label', 'Atur racikan ' + p.name);
+      const pid = $('input[name="product_id"]', racik);
+      if (pid) pid.value = p.id;
+      const title = $('#racik-title', racik);
+      if (title) title.textContent = p.name;
+      const notes = $('#notes', racik);
+      if (notes) notes.value = '';
+      const groupsEl = $('#racik-groups', racik);
+      if (groupsEl) {
+        if (p.groups && p.groups.length) {
+          groupsEl.innerHTML = p.groups.map((g) => `<fieldset class="field" style="border:0;padding:0;margin:0 0 16px"><legend style="font-weight:600;font-size:15px;margin-bottom:6px">${esc(g.name)}</legend><div class="seg">${g.options.map((o, i) => `<label><input type="radio" name="options[${esc(g.name)}]" value="${esc(o.name)}"${i === 0 ? ' checked' : ''}>${esc(o.name)}${o.extra ? ', +' + rp(o.extra) : ''}</label>`).join('')}</div></fieldset>`).join('');
+        } else {
+          groupsEl.innerHTML = '<p class="mute small" style="margin-bottom:14px">Menu ini tidak punya varian.</p>';
+        }
+      }
+      $$('.prod').forEach((c) => c.classList.toggle('sel', +c.dataset.id === +p.id));
+      updateRacik();
+      if (autoSheet && window.innerWidth <= 900) {
+        racik.classList.add('sheet-open');
+        if (backdrop) backdrop.classList.add('open');
+      } else if (autoSheet) {
+        racik.classList.remove('sheet-open');
+        if (backdrop) backdrop.classList.remove('open');
+      }
+    };
+
+    if (racik) {
+      racik.addEventListener('change', updateRacik);
+      $('#racik-close', racik)?.addEventListener('click', (e) => { e.preventDefault(); closeRacik(); });
+      if (backdrop) backdrop.addEventListener('click', closeRacik);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && racik.classList.contains('sheet-open')) closeRacik(); });
+      if (!racik.hidden && racik.dataset.product) {
+        try {
+          currentProduct = JSON.parse(racik.dataset.product);
+          updateRacik();
+        } catch (e) { }
+      }
+    }
+
+    if (grid) {
+      grid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-pick]');
+        if (!btn) return;
+        const card = btn.closest('.prod');
+        if (!card || !card.dataset.product) return;
+        e.preventDefault();
+        try {
+          const p = JSON.parse(card.dataset.product);
+          openRacik(p, true);
+          if (history.replaceState) {
+            const u = new URL(location.href);
+            u.searchParams.set('pilih', p.id);
+            history.replaceState(null, '', u);
+          }
+        } catch (err) { location.href = btn.href; }
+      });
+    }
+
+    // 3. AJAX submit untuk racik & keranjang agar tidak reload penuh
+    document.addEventListener('submit', async (e) => {
+      const form = e.target.closest('form[data-cart-ajax]');
+      if (!form) return;
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"], button:not([type])');
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'X-Requested-With': 'XMLHttpRequest' },
+          redirect: 'follow',
+        });
+        if (res.redirected && !res.url.includes('/menu')) {
+          location.href = res.url;
+          return;
+        }
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const newCart = doc.querySelector('#keranjang');
+        const curCart = $('#keranjang');
+        if (newCart && curCart) curCart.innerHTML = newCart.innerHTML;
+        const newBadge = doc.querySelector('.cartbtn .badge');
+        const curBadge = $('.cartbtn .badge');
+        if (newBadge && curBadge) curBadge.textContent = newBadge.textContent;
+        const newMbar = doc.querySelector('.mbar');
+        const curMbar = $('.mbar');
+        if (newMbar && curMbar) curMbar.replaceWith(newMbar);
+        else if (newMbar && !curMbar) $('main.wrap')?.appendChild(newMbar);
+        else if (!newMbar && curMbar) curMbar.remove();
+        const fl = doc.querySelector('.flash-text');
+        if (fl && fl.textContent.trim()) toast(fl.textContent.trim());
+        if (form.id === 'racik' && racik.classList.contains('sheet-open')) closeRacik();
+      } catch (err) {
+        form.removeAttribute('data-cart-ajax');
+        form.submit();
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+
+    // Klik tombol Keranjang di header saat sudah di /menu -> gulir halus ke #keranjang
+    $('.cartbtn')?.addEventListener('click', (e) => {
+      const k = $('#keranjang');
+      if (!k) return;
+      e.preventDefault();
+      if (racik?.classList.contains('sheet-open')) closeRacik();
+      k.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   }
 
   /* ---------- ketersediaan reservasi ---------- */
@@ -84,7 +303,7 @@
     box.addEventListener('click', (e) => {
       const t = e.target.closest('[data-t]'); if (t) { time.value = t.dataset.t; load(); return; }
       const a = e.target.closest('[data-area]'); if (a) { const r = box.querySelector(`[data-r="area"][value="${a.dataset.area}"]`); if (r) r.checked = true; load(); return; }
-      const s = e.target.closest('[data-step]'); if (s) { party.value = Math.max(1, Math.min(100, +party.value + +s.dataset.step)); q('party-label').textContent = party.value; time.value = time.value; load(); }
+      const s = e.target.closest('[data-step]'); if (s) { party.value = Math.max(1, Math.min(100, +party.value + +s.dataset.step)); q('party-label').textContent = party.value; load(); }
     });
     box.addEventListener('change', (e) => { if (e.target === date) time.value = ''; clearTimeout(timer); timer = setTimeout(load, 150); });
     load();
@@ -131,22 +350,54 @@
       if (ready) { sessionStorage.removeItem('ordino-ready'); toast('Pesanan #' + ready + ' siap!'); try { navigator.vibrate && navigator.vibrate(200); } catch (e) { } }
     }
   }
-  function toast(msg) { const t = $('#toast'); if (!t) return; t.innerHTML = `<div class="toast">${esc(msg)}</div>`; setTimeout(() => (t.innerHTML = ''), 4000); }
+  function toast(msg) { const t = $('#toast'); if (!t) return; t.innerHTML = `<div class="toast">${esc(msg)}</div>`; clearTimeout(t._tm); t._tm = setTimeout(() => (t.innerHTML = ''), 3800); }
 
-  /* ---------- grafik penjualan ---------- */
+  /* ---------- grafik penjualan interaktif ---------- */
   function initChart() {
     const s = $('#chart'); if (!s) return;
     const days = JSON.parse(s.dataset.points), n = days.length;
+    const wrap = s.parentElement;
+    let tip = wrap.querySelector('.chart-tip');
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.className = 'chart-tip';
+      tip.hidden = true;
+      wrap.appendChild(tip);
+    }
     let drawn = false;
     const draw = () => {
       const W = s.clientWidth, H = s.clientHeight; if (!W) return;
-      const L = W < 520 ? 8 : 64, R = 14, T = 16, B = 30, max = Math.max(1, ...days.map((d) => d.value)) * 1.1;
+      const L = W < 520 ? 14 : 64, R = 16, T = 18, B = 32, max = Math.max(1, ...days.map((d) => d.value)) * 1.12;
       const x = (i) => L + (W - L - R) * (n === 1 ? 0.5 : i / (n - 1)), y = (v) => T + (H - T - B) * (1 - v / max);
-      const ticks = W < 520 ? '' : [0, 0.5, 1].map((f) => { const v = max / 1.1 * f; return `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(242,236,228,.12)"/><text x="${L - 8}" y="${y(v) + 4}" fill="#C9BFB3" font-size="12" text-anchor="end" font-family="JetBrains Mono">${Math.round(v / 1000)}rb</text>`; }).join('');
+      const baseY = H - B;
+      const pts = days.map((d, i) => [x(i), y(d.value)]);
+      const linePts = pts.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+      const areaPath = pts.length ? `M ${pts[0][0].toFixed(1)},${baseY} L ${pts.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' L ')} L ${pts[pts.length - 1][0].toFixed(1)},${baseY} Z` : '';
+      const ticks = W < 520 ? '' : [0, 0.5, 1].map((f) => { const v = max / 1.12 * f; return `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(242,236,228,.12)"/><text x="${L - 8}" y="${y(v) + 4}" fill="#C9BFB3" font-size="12" text-anchor="end" font-family="JetBrains Mono">${Math.round(v / 1000)}rb</text>`; }).join('');
       const step = n > 7 ? Math.ceil(n / (W < 520 ? 4 : 8)) : 1;
       const labels = days.map((d, i) => (i % step === 0 || i === n - 1) ? `<text x="${x(i)}" y="${H - 8}" fill="#C9BFB3" font-size="12" text-anchor="${i === n - 1 ? 'end' : 'middle'}">${esc(d.label)}</text>` : '').join('');
-      s.innerHTML = `${ticks}<polyline points="${days.map((d, i) => x(i).toFixed(1) + ',' + y(d.value).toFixed(1)).join(' ')}" fill="none" stroke="#E0A56A" stroke-width="2.5" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:${drawn ? 0 : 1};transition:stroke-dashoffset 1.2s ease"/>${days.map((d, i) => `<circle cx="${x(i)}" cy="${y(d.value)}" r="${n > 7 ? 2.5 : 4}" fill="#F2ECE4"><title>${esc(d.date)}: ${rp(d.value)}</title></circle>`).join('')}${labels}`;
+      const dots = days.map((d, i) => `<g data-pt="${i}" style="cursor:pointer"><circle cx="${x(i)}" cy="${y(d.value)}" r="14" fill="transparent"/><circle class="pt-dot" cx="${x(i)}" cy="${y(d.value)}" r="${n > 7 ? 3 : 4.5}" fill="#F2ECE4" stroke="#241E1A" stroke-width="1.5"/></g>`).join('');
+      s.innerHTML = `<defs><linearGradient id="ordArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E0A56A" stop-opacity=".34"/><stop offset="100%" stop-color="#E0A56A" stop-opacity="0"/></linearGradient></defs>${ticks}<path d="${areaPath}" fill="url(#ordArea)"/><polyline points="${linePts}" fill="none" stroke="#E0A56A" stroke-width="2.5" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:${drawn ? 0 : 1};transition:stroke-dashoffset 1s ease"/>${dots}${labels}`;
       if (!drawn) requestAnimationFrame(() => { const p = s.querySelector('polyline'); if (p) p.style.strokeDashoffset = 0; drawn = true; });
+
+      const showTip = (i) => {
+        const d = days[i]; if (!d) return;
+        const px = x(i), py = y(d.value);
+        tip.innerHTML = `<span class="mute">${esc(d.date)}</span><b>${rp(d.value)}</b>`;
+        tip.style.left = Math.max(58, Math.min(W - 58, px)) + 'px';
+        tip.style.top = Math.max(46, py) + 'px';
+        tip.hidden = false;
+        $$('.pt-dot', s).forEach((c, idx) => c.setAttribute('fill', idx === i ? '#E0A56A' : '#F2ECE4'));
+      };
+      s.onpointermove = (e) => {
+        const g = e.target.closest('[data-pt]');
+        if (g) showTip(+g.dataset.pt);
+      };
+      s.onclick = (e) => {
+        const g = e.target.closest('[data-pt]');
+        if (g) showTip(+g.dataset.pt);
+      };
+      s.onpointerleave = () => { tip.hidden = true; $$('.pt-dot', s).forEach((c) => c.setAttribute('fill', '#F2ECE4')); };
     };
     const chartObserver = new ResizeObserver(draw); chartObserver.observe(s);
   }
@@ -179,6 +430,89 @@
     reindex(); preview();
   }
 
+  /* ---------- navigasi mobile & drawer staf ---------- */
+  function initNavDrawers() {
+    const navBtn = $('[data-nav-toggle]');
+    const nav = $('.top .nav');
+    if (navBtn && nav) {
+      navBtn.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+    const sideBtn = $('[data-side-toggle]');
+    const side = $('.side');
+    const back = $('.side-backdrop');
+    if (sideBtn && side) {
+      const setOpen = (open) => {
+        side.classList.toggle('open', open);
+        if (back) back.classList.toggle('open', open);
+        sideBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+      sideBtn.addEventListener('click', () => setOpen(!side.classList.contains('open')));
+      if (back) back.addEventListener('click', () => setOpen(false));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && side.classList.contains('open')) setOpen(false); });
+    }
+  }
+
+  /* ---------- tutup flash notifikasi ---------- */
+  function initFlash() {
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-dismiss]');
+      if (btn) btn.closest('.flash')?.remove();
+    });
+  }
+
+  /* ---------- tombol tampil/sembunyikan kata sandi ---------- */
+  function initPasswordToggles() {
+    const eye = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const eyeOff = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.7 5.1A10.7 10.7 0 0 1 12 5c6.5 0 10 7 10 7a18.5 18.5 0 0 1-3.2 4.3M6.6 6.6A18.2 18.2 0 0 0 2 12s3.5 7 10 7a10.4 10.4 0 0 0 5.4-1.5"/><line x1="2" y1="2" x2="22" y2="22"/></svg>';
+    $$('input[type="password"]').forEach((input) => {
+      if (input.closest('.pw-wrap')) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'pw-wrap';
+      input.parentNode.insertBefore(wrap, input);
+      wrap.appendChild(input);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pw-toggle';
+      btn.setAttribute('aria-label', 'Tampilkan kata sandi');
+      btn.innerHTML = eye;
+      btn.addEventListener('click', () => {
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.innerHTML = show ? eyeOff : eye;
+        btn.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  /* ---------- pastikan form login selalu kosong (cegah autofill browser) ---------- */
+  function initBlankAuth() {
+    const f = $('[data-blank-auth]');
+    if (!f) return;
+    const inputs = $$('[data-unlock-input]', f);
+    inputs.forEach((inp) => {
+      inp.value = '';
+      const unlock = () => inp.removeAttribute('readonly');
+      inp.addEventListener('focus', unlock, { once: true });
+      inp.addEventListener('pointerdown', unlock, { once: true });
+      inp.addEventListener('keydown', unlock, { once: true });
+    });
+    setTimeout(() => { inputs.forEach((inp) => { if (document.activeElement !== inp && inp.hasAttribute('readonly')) inp.value = ''; }); }, 150);
+  }
+
+  /* ---------- tombol kembali ke atas ---------- */
+  function initBackToTop() {
+    const btn = $('#btt');
+    if (!btn) return;
+    const sync = () => { btn.hidden = window.scrollY < 320; };
+    window.addEventListener('scroll', sync, { passive: true });
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    sync();
+  }
+
   /* ---------- konfirmasi aksi ---------- */
   document.addEventListener('submit', (e) => { const m = e.target.dataset.confirm; if (m && !confirm(m)) e.preventDefault(); });
 
@@ -204,16 +538,16 @@
     const main = $('main.wrap');
     if (!main || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const els = $$(':scope > section, :scope > .panel, .hero > *, .how > *, .prods > *, .cols2 > *, .panel', main)
-      .filter((el, i, a) => a.indexOf(el) === i && !el.closest('[data-poll]') && !el.parentElement.closest('.rv-skip'));
+      .filter((el, i, a) => a.indexOf(el) === i && !el.closest('[data-poll]') && !el.closest('#racik') && !el.parentElement.closest('.rv-skip'));
     const io = new IntersectionObserver((ents) => ents.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }), { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
     els.forEach((el) => {
       const i = Array.from(el.parentElement.children).indexOf(el);
-      el.style.setProperty('--d', Math.min(i, 6) * 0.08 + 's');
+      el.style.setProperty('--d', Math.min(i, 6) * 0.06 + 's');
       el.classList.add('rv'); io.observe(el);
     });
   }
 
-  renderGlasses(); initRacik(); $$('[data-res]').forEach(initRes); initShowWhen(); initPolling(); initChart(); initMenuForm(); initShiftDiff(); initCountdown(); initReveal();
+  renderGlasses(); initMenu(); $$('[data-res]').forEach(initRes); initShowWhen(); initPolling(); initChart(); initMenuForm(); initNavDrawers(); initFlash(); initPasswordToggles(); initBlankAuth(); initBackToTop(); initShiftDiff(); initCountdown(); initReveal();
 })();

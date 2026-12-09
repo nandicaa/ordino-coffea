@@ -24,7 +24,7 @@ class CartController extends Controller
 
     public function update(Request $r, Cart $cart)
     {
-        abort_unless($cart->user_id === $r->user()->id, 404);
+        abort_unless($cart->customer_id === $r->user()->id, 404);
         $delta = $r->input('delta') === '-1' ? -1 : 1;
         if ($delta > 0) {
             $inCart = (int) $r->user()->cartItems()->where('product_id', $cart->product_id)->sum('quantity');
@@ -36,7 +36,7 @@ class CartController extends Controller
 
     public function destroy(Request $r, Cart $cart)
     {
-        abort_unless($cart->user_id === $r->user()->id, 404);
+        abort_unless($cart->customer_id === $r->user()->id, 404);
         $cart->delete();
         return back();
     }

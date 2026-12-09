@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class StockLog extends Model
 {
-    protected $fillable = ['product_id', 'user_id', 'change', 'reason'];
+    protected $fillable = ['product_id', 'actor_type', 'actor_id', 'change', 'reason'];
     public function product() { return $this->belongsTo(Product::class)->withTrashed(); }
-    public function user() { return $this->belongsTo(User::class); }
+    public function actor() { return $this->morphTo(); }
 }

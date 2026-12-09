@@ -8,7 +8,7 @@ class Shift extends Model
 {
     protected $fillable = ['cashier_id', 'opened_at', 'closed_at', 'opening_cash', 'counted_cash', 'note'];
     protected $casts = ['opened_at' => 'datetime', 'closed_at' => 'datetime', 'opening_cash' => 'integer', 'counted_cash' => 'integer'];
-    public function cashier() { return $this->belongsTo(User::class, 'cashier_id'); }
+    public function cashier() { return $this->belongsTo(Cashier::class, 'cashier_id'); }
     public function orders() { return $this->hasMany(Order::class); }
 
     /** Rekap: pesanan lunas, online, tunai, QRIS kedai, dan uang yang seharusnya di laci. */

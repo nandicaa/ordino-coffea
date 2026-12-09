@@ -40,7 +40,7 @@ class ProductController extends Controller
             'sugar_kind' => 'nullable|in:syrup,aren,caramel', 'layers' => 'array', 'layers.*.kind' => ['required', Rule::in(array_keys(self::LAYERS))], 'layers.*.pct' => 'required|integer|min:0|max:92',
             'groups' => 'array', 'groups.*.name' => 'required|string|max:40', 'groups.*.is_active' => 'nullable|boolean', 'groups.*.options' => 'required|array|min:1',
             'groups.*.options.*.name' => 'required|string|max:40', 'groups.*.options.*.extra_price' => 'nullable|integer|min:0',
-            'food_kind' => 'nullable|in:croissant,wrap',
+            'food_kind' => 'nullable|in:croissant,wrap,cake,cookie,toast',
         ], ['name.required' => 'Isi nama menu.', 'price.*' => 'Isi harga dengan angka, misalnya 24000.', 'groups.*.options.required' => 'Setiap grup varian butuh minimal satu pilihan.', 'groups.*.*.required' => 'Setiap grup varian dan pilihannya perlu nama.', 'image.*' => 'Foto harus gambar dengan ukuran di bawah 2 MB.']);
 
         DB::transaction(function () use ($r, $d, $p) {
@@ -65,7 +65,7 @@ class ProductController extends Controller
                 $grp = $p->groups()->create(['name' => $g['name'], 'is_active' => ! empty($g['is_active']), 'sort' => $gi]);
                 foreach (array_values($g['options']) as $oi => $o) $grp->options()->create(['name' => $o['name'], 'extra_price' => (int) ($o['extra_price'] ?? 0), 'sort' => $oi]);
             }
-            if ($isNew && $p->stock > 0) StockLog::create(['product_id' => $p->id, 'user_id' => $r->user()->id, 'change' => $p->stock, 'reason' => 'Stok awal']);
+            if ($isNew && $p->stock > 0) StockLog::create(['product_id' => $p->id, 'actor_type' => $r->user()::class, 'actor_id' => $r->user()->id, 'change' => $p->stock, 'reason' => 'Stok awal']);
         });
         return redirect()->route('admin.menu.index')->with('flash', "Menu {$p->name} disimpan.");
     }

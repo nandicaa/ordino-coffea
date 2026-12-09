@@ -1,7 +1,7 @@
 <p class="mute small" style="margin:-12px 0 14px">{{ $done }} pesanan selesai hari ini · diperbarui {{ now()->format('H.i.s') }}</p>
 <div class="board">
 @foreach ($cols as $c)
-  <section class="col" aria-label="{{ $c['title'] }}">
+  <section class="col col-{{ $c['key'] }}" aria-label="{{ $c['title'] }}">
     <div class="between"><h2 style="font-size:19px">{{ $c['title'] }}</h2><span class="badge">{{ $c['orders']->count() }}</span></div>
     <p class="mute small">{{ $c['hint'] }}</p>
     @forelse ($c['orders'] as $o)

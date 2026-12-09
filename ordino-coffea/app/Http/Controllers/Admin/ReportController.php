@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
+use App\Models\Cashier;
 use App\Services\ReportService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
@@ -23,7 +23,7 @@ class ReportController extends Controller
     public function index(Request $r, ReportService $rep)
     {
         [$range, $from, $to, $cashier] = $this->params($r, $rep);
-        return view('admin.report', ['s' => $rep->summary($from, $to, $cashier), 'range' => $range, 'from' => $from, 'to' => $to, 'cashier' => $cashier, 'cashiers' => User::where('role', 'cashier')->orderBy('name')->get()]);
+        return view('admin.report', ['s' => $rep->summary($from, $to, $cashier), 'range' => $range, 'from' => $from, 'to' => $to, 'cashier' => $cashier, 'cashiers' => Cashier::orderBy('name')->get()]);
     }
 
     public function excel(Request $r, ReportService $rep)
@@ -44,7 +44,7 @@ class ReportController extends Controller
     public function pdf(Request $r, ReportService $rep)
     {
         [, $from, $to, $cashier] = $this->params($r, $rep);
-        return Pdf::loadView('pdf.report', ['s' => $rep->summary($from, $to, $cashier), 'from' => $from, 'to' => $to, 'cashierName' => $cashier ? User::find($cashier)?->name : null])
+        return Pdf::loadView('pdf.report', ['s' => $rep->summary($from, $to, $cashier), 'from' => $from, 'to' => $to, 'cashierName' => $cashier ? Cashier::find($cashier)?->name : null])
             ->download('laporan-ordino-' . $from->format('Ymd') . '.pdf');
     }
 }

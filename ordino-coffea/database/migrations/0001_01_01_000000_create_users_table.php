@@ -11,17 +11,37 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('users', function (Blueprint $table) {
+        Schema::create('admins', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('email')->unique();
+            $table->string('password');
+            $table->boolean('is_active')->default(true);
+            $table->boolean('must_change_password')->default(false);
+            $table->rememberToken();
+            $table->timestamps();
+        });
+
+        Schema::create('cashiers', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('email')->unique();
+            $table->string('password');
+            $table->string('shift', 20)->nullable(); // Pagi, Sore, Malam
+            $table->boolean('is_active')->default(true);
+            $table->boolean('must_change_password')->default(false);
+            $table->rememberToken();
+            $table->timestamps();
+        });
+
+        Schema::create('customers', function (Blueprint $table) {
             $table->id();
             $table->string('name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('wa', 30)->nullable();
             $table->string('password');
-            $table->string('role', 20)->default('customer'); // customer, cashier, admin
             $table->boolean('is_active')->default(true);
-            $table->string('shift', 20)->nullable();
-            $table->boolean('must_change_password')->default(false);
             $table->boolean('auto_receipt')->default(true);
             $table->rememberToken();
             $table->timestamps();
@@ -48,6 +68,9 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::dropIfExists('customers');
+        Schema::dropIfExists('cashiers');
+        Schema::dropIfExists('admins');
         Schema::dropIfExists('users');
         Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');

@@ -12,7 +12,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias(['role' => \App\Http\Middleware\EnsureRole::class]);
-        $middleware->web(append: [\App\Http\Middleware\ForcePasswordChange::class]);
+        $middleware->web(append: [
+            \App\Http\Middleware\ResolveActiveGuard::class,
+            \App\Http\Middleware\ForcePasswordChange::class,
+        ]);
         $middleware->validateCsrfTokens(except: ['midtrans/notification']);
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn ($r) => route($r->user()->homeRoute()));

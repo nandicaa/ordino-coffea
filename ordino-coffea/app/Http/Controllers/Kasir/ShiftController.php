@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Kasir;
 
 use App\Http\Controllers\Controller;
+use App\Http\Middleware\ResolveActiveGuard;
 use App\Models\Shift;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
@@ -34,7 +35,7 @@ class ShiftController extends Controller
         $diff = $d['counted'] - $sum['expected'];
         if ($diff !== 0 && ! trim($d['note'] ?? '')) return back()->withInput()->withErrors(['note' => 'Ada selisih ' . rp($diff) . '. Tulis alasannya dulu.']);
         $shift->update(['counted_cash' => $d['counted'], 'note' => $d['note'] ?? null, 'closed_at' => now()]);
-        Auth::logout();
+        foreach (ResolveActiveGuard::GUARDS as $g) Auth::guard($g)->logout();
         $r->session()->invalidate();
         $r->session()->regenerateToken();
         return redirect()->route('login')->with('flash', 'Shift ditutup. Laporan shift bisa diunduh setelah masuk lagi. Kasir berikutnya masuk dengan akunnya sendiri.');

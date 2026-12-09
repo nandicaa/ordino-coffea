@@ -2,21 +2,36 @@
 
 namespace Database\Seeders;
 
+use App\Models\Admin;
+use App\Models\Cashier;
 use App\Models\DiningTable;
 use App\Models\Product;
 use App\Models\Setting;
-use App\Models\StockLog;
-use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /** Data dasar: akun admin, menu awal, meja, dan pengaturan. Jalankan: php artisan db:seed */
+    /** Data bersih: akun admin & kasir (tanpa pelanggan/transaksi dummy), menu berfoto asli, meja, dan pengaturan. */
     public function run(): void
     {
-        $admin = User::firstOrCreate(['email' => env('ADMIN_EMAIL', 'admin@ordino.id')], [
-            'name' => 'Admin Ordino', 'password' => env('ADMIN_PASSWORD', 'admin1234'), 'role' => 'admin', 'auto_receipt' => false,
-            'must_change_password' => (bool) env('ADMIN_PASSWORD') === false,
+        Admin::firstOrCreate(['email' => env('ADMIN_EMAIL') ?: 'admin@gmail.com'], [
+            'name' => 'Admin Ordino',
+            'password' => env('ADMIN_PASSWORD') ?: 'admin123',
+            'must_change_password' => false,
+        ]);
+
+        Cashier::firstOrCreate(['email' => 'ilham@gmail.com'], [
+            'name' => 'muhammad ilham habiballah',
+            'password' => 'kasir123',
+            'shift' => 'Pagi',
+            'must_change_password' => false,
+        ]);
+
+        Cashier::firstOrCreate(['email' => 'loisa@gmail.com'], [
+            'name' => 'loisa',
+            'password' => 'kasir123',
+            'shift' => 'Sore',
+            'must_change_password' => false,
         ]);
 
         $drink = fn (bool $iced) => array_filter([
@@ -24,26 +39,31 @@ class DatabaseSeeder extends Seeder
             ['Gula', [['Normal', 0], ['Sedikit', 0], ['Tanpa', 0]]],
             $iced ? ['Es', [['Normal', 0], ['Sedikit', 0], ['Tanpa', 0]]] : null,
         ]);
+
         $menu = [
-            ['Americano', 'Panas', 22000, 40, 'Espresso dan air panas.', false, 'syrup', [['water', 72], ['crema', 8]], null, $drink(false)],
-            ['Cappuccino', 'Panas', 28000, 32, 'Susu dengan busa tebal.', false, 'syrup', [['espresso', 24], ['milk', 32], ['foam', 26]], null, $drink(false)],
-            ['Latte', 'Panas', 28000, 30, 'Lebih banyak susu, lembut.', false, 'syrup', [['espresso', 20], ['milk', 52], ['foam', 10]], null, $drink(false)],
-            ['Caramel Macchiato', 'Panas', 32000, 8, 'Vanila, susu, saus karamel.', false, 'caramel', [['milk', 48], ['espresso', 16], ['foam', 10]], null, $drink(false)],
-            ['Es Kopi Susu', 'Dingin', 24000, 55, 'Gula aren, susu segar, es.', true, 'aren', [['milkpale', 46], ['espresso', 26]], null, $drink(true)],
-            ['Matcha Latte', 'Dingin', 30000, 20, 'Matcha dan susu, dingin.', true, 'syrup', [['milkpale', 46], ['matcha', 36]], null, $drink(true)],
-            ['Es Americano', 'Dingin', 23000, 25, 'Segar, tanpa susu.', true, 'syrup', [['water', 80]], null, $drink(true)],
-            ['Es Cokelat', 'Dingin', 26000, 18, 'Cokelat pekat dan susu.', true, 'syrup', [['choco', 34], ['milkpale', 44]], null, $drink(true)],
-            ['Croissant', 'Makanan', 20000, 14, 'Butter, dipanggang hangat.', false, 'syrup', [], 'croissant', [['Penyajian', [['Biasa', 0], ['Hangatkan', 0]]]]],
-            ['Chicken Wrap', 'Makanan', 35000, 12, 'Ayam, sayur, saus.', false, 'syrup', [], 'wrap', []],
+            ['Americano', 'Panas', 22000, 40, 'Espresso double shot dan air panas murni.', false, 'syrup', [['water', 72], ['crema', 8]], null, 'menu/americano.jpg', $drink(false)],
+            ['Cappuccino', 'Panas', 28000, 32, 'Espresso pekat dengan susu hangat dan microfoam lembut.', false, 'syrup', [['espresso', 24], ['milk', 32], ['foam', 26]], null, 'menu/cappuccino.jpg', $drink(false)],
+            ['Latte', 'Panas', 28000, 30, 'Perpaduan espresso seimbang dan susu segar creamy.', false, 'syrup', [['espresso', 20], ['milk', 52], ['foam', 10]], null, 'menu/latte.jpg', $drink(false)],
+            ['Caramel Macchiato', 'Panas', 32000, 20, 'Susu hangat, vanila lembut, espresso, dan saus karamel.', false, 'caramel', [['milk', 48], ['espresso', 16], ['foam', 10]], null, 'menu/caramel-macchiato.jpg', $drink(false)],
+            ['Es Kopi Susu', 'Dingin', 24000, 55, 'Gula aren asli, susu segar dingin, dan espresso pilihan.', true, 'aren', [['milkpale', 46], ['espresso', 26]], null, 'menu/es-kopi-susu.jpg', $drink(true)],
+            ['Matcha Latte', 'Dingin', 30000, 25, 'Matcha seremonial Jepang berpadu susu segar dingin.', true, 'syrup', [['milkpale', 46], ['matcha', 36]], null, 'menu/matcha-latte.jpg', $drink(true)],
+            ['Es Americano', 'Dingin', 23000, 30, 'Espresso dingin yang bersih dan menyegarkan tanpa susu.', true, 'syrup', [['water', 80]], null, 'menu/es-americano.jpg', $drink(true)],
+            ['Es Cokelat', 'Dingin', 26000, 24, 'Cokelat hitam pekat berpadu susu segar dingin.', true, 'syrup', [['choco', 34], ['milkpale', 44]], null, 'menu/es-cokelat.jpg', $drink(true)],
+            ['Croissant', 'Makanan', 20000, 18, 'Butter croissant renyah, dipanggang hangat setiap hari.', false, 'syrup', [], 'croissant', 'menu/croissant.jpg', [['Penyajian', [['Biasa', 0], ['Hangatkan', 0]]]]],
+            ['Chicken Wrap', 'Makanan', 35000, 15, 'Tortilla panggang isi ayam panggang herbal, sayur segar, dan saus.', false, 'syrup', [], 'wrap', 'menu/chicken-wrap.jpg', []],
         ];
+
         if (Product::count() === 0) {
-            foreach ($menu as [$name, $cat, $price, $stock, $desc, $iced, $sugar, $layers, $food, $groups]) {
-                $p = Product::create(['name' => $name, 'category' => $cat, 'price' => $price, 'stock' => $stock, 'description' => $desc, 'iced' => $iced, 'sugar_kind' => $sugar, 'layers' => $layers, 'food_kind' => $food]);
+            foreach ($menu as [$name, $cat, $price, $stock, $desc, $iced, $sugar, $layers, $food, $image, $groups]) {
+                $p = Product::create([
+                    'name' => $name, 'category' => $cat, 'price' => $price, 'stock' => $stock,
+                    'description' => $desc, 'iced' => $iced, 'sugar_kind' => $sugar,
+                    'layers' => $layers, 'food_kind' => $food, 'image' => $image,
+                ]);
                 foreach (array_values($groups) as $gi => [$gname, $opts]) {
                     $g = $p->groups()->create(['name' => $gname, 'sort' => $gi]);
                     foreach ($opts as $oi => [$oname, $extra]) $g->options()->create(['name' => $oname, 'extra_price' => $extra, 'sort' => $oi]);
                 }
-                StockLog::create(['product_id' => $p->id, 'user_id' => $admin->id, 'change' => $stock, 'reason' => 'Stok awal']);
             }
         }
 

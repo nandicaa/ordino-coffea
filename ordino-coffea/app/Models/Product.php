@@ -20,7 +20,12 @@ class Product extends Model
     public function scopeCatalog($q) { return $q->where('is_visible', true); }
     public function isFood(): bool { return $this->category === 'Makanan'; }
     public function isLow(): bool { return $this->stock > 0 && $this->stock <= $this->low_stock_threshold; }
-    public function imageUrl(): ?string { return $this->image ? asset('uploads/' . $this->image) : null; }
+    public function imageUrl(): ?string
+    {
+        if (! $this->image) return null;
+        if (is_file(public_path('uploads/' . $this->image))) return asset('uploads/' . $this->image);
+        return asset('storage/' . $this->image);
+    }
 
     /** Opsi yang valid dari input pelanggan: ['Ukuran' => 'Large', ...]. Pilihan tidak dikenal dibuang, grup kosong diisi pilihan pertama. */
     public function normalizeOptions(array $input): array

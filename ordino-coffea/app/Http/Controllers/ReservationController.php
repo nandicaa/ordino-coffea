@@ -36,7 +36,7 @@ class ReservationController extends Controller
 
     public function cancel(Request $r, Reservation $reservation)
     {
-        abort_unless($reservation->user_id === $r->user()->id, 404);
+        abort_unless($reservation->customer_id === $r->user()->id, 404);
         if ($reservation->status !== 'aktif' || $reservation->arrival_at->isPast()) return back()->with('flash', 'Reservasi ini sudah tidak bisa dibatalkan.');
         $reservation->update(['status' => 'batal']);
         return back()->with('flash', 'Reservasi dibatalkan. Meja langsung dilepas.');

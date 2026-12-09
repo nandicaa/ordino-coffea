@@ -26,7 +26,7 @@
 @if ($today->isEmpty())<p class="mute">Belum ada reservasi hari ini.</p>
 @else
 <table class="stack"><thead><tr><th>Nomor</th><th>Atas nama</th><th>Meja</th><th class="num">Orang</th><th>Tiba</th><th>Ditahan sampai</th><th>Status</th></tr></thead><tbody>
-@foreach ($today as $r)<tr><td class="mono">#{{ $r->code }}</td><td>{{ $r->name }}</td><td>{{ $r->table->number }}</td><td class="num">{{ $r->party_size }}</td><td class="mono">{{ $r->arrival_at->format('H.i') }}</td><td class="mono">{{ $r->holdUntil()->format('H.i') }}</td><td><span class="tag {{ $r->statusTone() }}">{{ $r->statusLabel() }}</span></td></tr>@endforeach
+@foreach ($today as $r)<tr><td data-l="Nomor" class="mono">#{{ $r->code }}</td><td data-l="Atas nama">{{ $r->name }}</td><td data-l="Meja">{{ $r->table->number }}</td><td data-l="Orang" class="num">{{ $r->party_size }}</td><td data-l="Tiba" class="mono">{{ $r->arrival_at->format('H.i') }}</td><td data-l="Ditahan" class="mono">{{ $r->holdUntil()->format('H.i') }}</td><td data-l="Status"><span class="tag {{ $r->statusTone() }}">{{ $r->statusLabel() }}</span></td></tr>@endforeach
 </tbody></table>
 @endif
 </div>
