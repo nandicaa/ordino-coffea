@@ -36,6 +36,7 @@
       <p class="side-group">Admin</p>
       {!! $link('admin.dashboard', 'Ringkasan', 'dashboard') !!}
       {!! $link('admin.menu.index', 'Menu & varian', 'menu') !!}
+      {!! $link('admin.ingredients', 'Bahan baku & resep', 'stock') !!}
       {!! $link('admin.stok', 'Stok menu', 'stock') !!}
       {!! $link('admin.meja', 'Meja', 'table') !!}
       {!! $link('admin.users', 'Pengguna & staf', 'users') !!}

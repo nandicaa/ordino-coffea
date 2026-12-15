@@ -33,9 +33,10 @@ class ReportController extends Controller
         $path = tempnam(sys_get_temp_dir(), 'lap') . '.xlsx';
         $w = new Writer();
         $w->openToFile($path);
-        $w->addRow(Row::fromValues(['Nomor', 'Tanggal', 'Jam', 'Pelanggan', 'Cara pesan', 'Cara bayar', 'Kanal', 'Kasir', 'Item', 'Total']));
+        $w->addRow(Row::fromValues(['Nomor', 'Tanggal', 'Jam', 'Pelanggan', 'Cara pesan', 'Cara bayar', 'Kanal', 'Kasir', 'Item', 'Total', 'HPP bahan', 'Laba kotor estimasi']));
         foreach ($orders as $o) {
-            $w->addRow(Row::fromValues(['#' . $o->order_code, $o->paid_at->format('Y-m-d'), $o->paid_at->format('H:i'), $o->customer_name, $o->order_type === 'dine_in' ? 'Makan di tempat' : 'Bawa pulang', $o->payment_method === 'online' ? 'Online' : 'Kasir', $o->payment_channel, $o->cashier?->name ?? '-', $o->items->map(fn ($i) => $i->quantity . 'x ' . $i->product_name)->implode('; '), $o->total_price]));
+            $cost = (int) $o->items->sum(fn ($item) => $item->ingredient_cost * $item->quantity);
+            $w->addRow(Row::fromValues(['#' . $o->order_code, $o->paid_at->format('Y-m-d'), $o->paid_at->format('H:i'), $o->customer_name, $o->order_type === 'dine_in' ? 'Makan di tempat' : 'Bawa pulang', $o->payment_method === 'online' ? 'Online' : 'Kasir', $o->payment_channel, $o->cashier?->name ?? '-', $o->items->map(fn ($i) => $i->quantity . 'x ' . $i->product_name)->implode('; '), $o->total_price, $cost, $o->total_price - $cost]));
         }
         $w->close();
         return response()->download($path, 'laporan-ordino-' . $from->format('Ymd') . '-' . $to->copy()->subDay()->format('Ymd') . '.xlsx')->deleteFileAfterSend();

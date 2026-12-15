@@ -14,10 +14,13 @@
 </form>
 <div class="kpis">
   <div class="panel light kpi"><span class="mute small">Omzet</span><b>{{ rp($s['sales']) }}</b></div>
+  <div class="panel kpi"><span class="mute small">HPP bahan (estimasi)</span><b>{{ rp($s['ingredient_cost']) }}</b></div>
+  <div class="panel light kpi"><span class="mute small">Laba kotor (estimasi)</span><b>{{ rp($s['gross_profit']) }}</b></div>
   <div class="panel kpi"><span class="mute small">Pesanan lunas</span><b>{{ $s['count'] }}</b></div>
   <div class="panel kpi"><span class="mute small">Rata-rata per pesanan</span><b>{{ rp($s['avg']) }}</b></div>
   <div class="panel kpi"><span class="mute small">Reservasi, tidak datang</span><b>{{ $s['reservations'] }}, {{ $s['noshow'] }}</b></div>
 </div>
+<p class="hint">Laba kotor = omzet dikurangi biaya bahan dari resep. Belum termasuk biaya operasional. {{ $s['unpriced_items'] }} item tidak memiliki snapshot HPP, biasanya karena transaksi lama atau resep belum diatur.</p>
 <div class="cols2" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
   <section class="panel"><h2 style="margin-bottom:14px">Cara bayar</h2>@include('partials.bars', ['rows' => $s['pay'], 'money' => true])</section>
   <section class="panel"><h2 style="margin-bottom:14px">Menu terlaris</h2>@include('partials.bars', ['rows' => $s['top'], 'unit' => ' item'])</section>

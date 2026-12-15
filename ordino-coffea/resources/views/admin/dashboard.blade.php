@@ -3,6 +3,7 @@
 <div class="head"><div><h1>Ringkasan hari ini</h1><p class="mute row" style="margin-top:6px"><span class="dot"></span>{{ tgl(now()) }}, data sampai {{ now()->format('H.i') }}</p></div><div class="row"><a class="ghost sm" href="{{ route('admin.users') }}">Tambah staf</a><a class="btn sm" href="{{ route('admin.menu.create') }}">Tambah menu</a></div></div>
 <div class="kpis">
   <div class="panel light kpi"><span class="mute small">Penjualan hari ini</span><b>{{ rp($today['sales']) }}</b></div>
+  <div class="panel kpi"><span class="mute small">Laba kotor (estimasi)</span><b>{{ rp($today['gross_profit']) }}</b></div>
   <div class="panel kpi"><span class="mute small">Pesanan</span><b>{{ $today['count'] }}</b></div>
   <div class="panel kpi"><span class="mute small">Item terjual</span><b>{{ $today['items'] }}</b></div>
   <div class="panel kpi"><span class="mute small">Rata-rata per pesanan</span><b>{{ rp($today['avg']) }}</b></div>

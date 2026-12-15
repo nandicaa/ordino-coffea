@@ -20,7 +20,7 @@ class CheckoutController extends Controller
         $cart = $r->user()->cartItems()->with('product.groups.options')->get();
         if ($cart->isEmpty()) return redirect()->route('menu')->with('flash', 'Keranjangmu masih kosong. Pilih menu dulu.');
         $myReservations = $r->user()->reservations()->with('table')->where('status', 'aktif')->where('arrival_at', '>', now())->orderBy('arrival_at')->get();
-        return view('checkout', ['cart' => $cart, 'myReservations' => $myReservations, 'total' => $cart->sum(fn ($c) => $c->lineTotal())]);
+        return view('checkout', ['cart' => $cart, 'myReservations' => $myReservations, 'total' => $cart->sum(fn ($c) => $c->lineTotal()), 'tableNumber' => $r->session()->get('ordino_table_number')]);
     }
 
     public function store(Request $r, OrderService $orders, ReservationService $res)
@@ -66,6 +66,7 @@ class CheckoutController extends Controller
         } catch (RuntimeException $e) {
             return back()->withInput()->withErrors(['checkout' => $e->getMessage()]);
         }
+        $r->session()->forget('ordino_table_number');
 
         if ($order->payment_method === 'online') return redirect()->route('pesanan.pay', $order);
         return redirect()->route('pesanan.index')->with('flash', "Pesanan #{$order->order_code} dibuat. Bayar di kasir sebelum " . $order->payment_expires_at->format('H.i') . '.');

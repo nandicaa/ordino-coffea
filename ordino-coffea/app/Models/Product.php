@@ -15,6 +15,7 @@ class Product extends Model
 
     public function groups() { return $this->hasMany(ProductOptionGroup::class)->orderBy('sort'); }
     public function activeGroups() { return $this->groups()->where('is_active', true)->with('options'); }
+    public function ingredients() { return $this->belongsToMany(Ingredient::class, 'product_ingredients')->withPivot('amount_per_product')->withTimestamps(); }
     public function stockLogs() { return $this->hasMany(StockLog::class); }
 
     public function scopeCatalog($q) { return $q->where('is_visible', true); }

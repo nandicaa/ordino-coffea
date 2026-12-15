@@ -6,7 +6,7 @@
   <div class="grid">
     <div class="panel scroll"><table class="stack"><thead><tr><th>Nomor</th><th>Area</th><th class="num">Kapasitas</th><th>Bisa direservasi</th><th>Status</th><th></th></tr></thead><tbody>
     @foreach ($tables as $t)<tr><td data-l="Nomor" class="mono"><b>{{ $t->number }}</b></td><td data-l="Area">{{ $t->area }}</td><td data-l="Kapasitas" class="num">{{ $t->capacity }} orang</td><td data-l="Reservasi">{{ $t->is_reservable ? 'Ya' : 'Tidak' }}</td><td data-l="Status">@if($t->isOccupied())<span class="tag err">Terisi</span>@else<span class="tag ok">Kosong</span>@endif</td>
-      <td data-l="Aksi"><div class="row" style="flex-wrap:nowrap;gap:2px"><a class="txt sm" href="?ubah={{ $t->id }}#form-meja">Ubah</a><form method="post" action="{{ route('admin.meja.destroy', $t) }}" class="inline" data-confirm="Hapus meja {{ $t->number }}?">@csrf @method('delete')<button class="txt sm danger">Hapus</button></form></div></td></tr>@endforeach
+      <td data-l="Aksi"><div class="row" style="flex-wrap:nowrap;gap:2px"><a class="txt sm" href="?ubah={{ $t->id }}#form-meja">Ubah</a><a class="txt sm" href="{{ route('admin.meja.qr.table', $t) }}" download="qr-meja-{{ $t->number }}.svg">QR</a><form method="post" action="{{ route('admin.meja.destroy', $t) }}" class="inline" data-confirm="Hapus meja {{ $t->number }}?">@csrf @method('delete')<button class="txt sm danger">Hapus</button></form></div></td></tr>@endforeach
     </tbody></table></div>
     <form class="panel" id="form-meja" method="post" action="{{ $edit ? route('admin.meja.update', $edit) : route('admin.meja.store') }}">@csrf @if($edit) @method('put') @endif
       <h2 style="margin-bottom:14px">{{ $edit ? 'Ubah meja ' . $edit->number : 'Tambah meja' }}</h2>

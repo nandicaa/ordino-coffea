@@ -4,6 +4,8 @@ namespace App\Services;
 
 use App\Mail\ReceiptMail;
 use App\Models\Customer;
+use App\Models\Ingredient;
+use App\Models\IngredientStockLog;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\Reservation;
@@ -36,8 +38,14 @@ class OrderService
                 if (! $p || $p->trashed() || ! $p->is_visible) throw new RuntimeException("Menu {$p?->name} sudah tidak tersedia. Hapus dari keranjang.");
                 $need[$p->id] = ($need[$p->id] ?? 0) + $c->quantity;
             }
-            foreach (Product::whereIn('id', array_keys($need))->get() as $p) {
+            foreach (Product::with('ingredients')->whereIn('id', array_keys($need))->get() as $p) {
                 if ($p->stock < $need[$p->id]) throw new RuntimeException("Stok {$p->name} tinggal {$p->stock}. Kurangi jumlahnya atau hapus dari keranjang.");
+                foreach ($p->ingredients as $ingredient) {
+                    $required = round((float) $ingredient->pivot->amount_per_product * $need[$p->id], 3);
+                    if ((float) $ingredient->stock < $required) {
+                        throw new RuntimeException("Stok bahan {$ingredient->name} tidak cukup untuk {$p->name}.");
+                    }
+                }
             }
             $now = now();
             $arrival = $place['arrival_at'] ?? null;
@@ -51,7 +59,18 @@ class OrderService
             foreach ($cart as $c) {
                 $opts = $c->product->normalizeOptions($c->options ?? []);
                 $price = $c->product->unitPrice($opts);
-                $order->items()->create(['product_id' => $c->product_id, 'product_name' => $c->product->name, 'quantity' => $c->quantity, 'price' => $price, 'options' => $opts, 'notes' => $c->notes]);
+                $ingredientUsage = [];
+                $ingredientCost = 0;
+                foreach ($c->product->ingredients as $ingredient) {
+                    $amount = (float) $ingredient->pivot->amount_per_product;
+                    $ingredientUsage[] = ['id' => $ingredient->id, 'amount' => round($amount * $c->quantity, 3)];
+                    $ingredientCost += $amount * $ingredient->cost_per_unit;
+                }
+                $order->items()->create([
+                    'product_id' => $c->product_id, 'product_name' => $c->product->name, 'quantity' => $c->quantity,
+                    'price' => $price, 'options' => $opts, 'notes' => $c->notes,
+                    'ingredient_cost' => (int) round($ingredientCost), 'ingredient_usage' => $ingredientUsage,
+                ]);
                 $total += $price * $c->quantity;
             }
             $order->update(['total_price' => $total, 'order_code' => 'OD' . str_pad((string) $order->id, 4, '0', STR_PAD_LEFT)]);
@@ -73,6 +92,16 @@ class OrderService
                 $p = Product::withTrashed()->whereKey($it->product_id)->lockForUpdate()->first();
                 $p->update(['stock' => max(0, $p->stock - $it->quantity)]);
                 StockLog::create(['product_id' => $p->id, 'actor_type' => $cashier ? $cashier::class : null, 'actor_id' => $cashier?->id, 'change' => -$it->quantity, 'reason' => "Pesanan #{$o->order_code} lunas"]);
+                foreach ($it->ingredient_usage ?? [] as $usage) {
+                    $ingredient = Ingredient::whereKey($usage['id'])->lockForUpdate()->first();
+                    if (! $ingredient) continue;
+                    $amount = round((float) $usage['amount'], 3);
+                    $ingredient->decrement('stock', $amount);
+                    IngredientStockLog::create([
+                        'ingredient_id' => $ingredient->id, 'actor_type' => $cashier ? $cashier::class : null,
+                        'actor_id' => $cashier?->id, 'change' => -$amount, 'reason' => "Pesanan #{$o->order_code} lunas",
+                    ]);
+                }
             }
             return true;
         });

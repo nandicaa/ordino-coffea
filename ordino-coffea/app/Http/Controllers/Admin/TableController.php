@@ -57,7 +57,18 @@ class TableController extends Controller
 
     public function qr()
     {
-        $svg = (new QRCode(new QROptions(['outputInterface' => \chillerlan\QRCode\Output\QRMarkupSVG::class, 'outputBase64' => false, 'eccLevel' => \chillerlan\QRCode\Common\EccLevel::M, 'addQuietzone' => true])))->render(Setting::get('site_url') ?: url('/'));
-        return response($svg, 200, ['Content-Type' => 'image/svg+xml', 'Content-Disposition' => 'inline; filename="qr-meja-ordino.svg"']);
+        return $this->renderQr(Setting::get('site_url') ?: url('/'), 'qr-meja-ordino.svg');
+    }
+
+    public function tableQr(DiningTable $table)
+    {
+        $base = rtrim(Setting::get('site_url') ?: url('/'), '/');
+        return $this->renderQr($base . '/menu?meja=' . $table->number, "qr-meja-{$table->number}.svg");
+    }
+
+    private function renderQr(string $url, string $filename)
+    {
+        $svg = (new QRCode(new QROptions(['outputInterface' => \chillerlan\QRCode\Output\QRMarkupSVG::class, 'outputBase64' => false, 'eccLevel' => \chillerlan\QRCode\Common\EccLevel::M, 'addQuietzone' => true])))->render($url);
+        return response($svg, 200, ['Content-Type' => 'image/svg+xml', 'Content-Disposition' => 'inline; filename="' . $filename . '"']);
     }
 }

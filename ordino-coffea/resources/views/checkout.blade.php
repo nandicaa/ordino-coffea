@@ -8,17 +8,17 @@
       <div class="radios" style="margin-top:12px">{!! $rc('mode', 'dine', 'Makan di tempat', 'Reservasi, datang langsung, atau sudah di meja.', 'dine') !!}{!! $rc('mode', 'take', 'Bawa pulang', 'Diambil di kasir saat siap.', 'dine') !!}</div>
       <div data-show-when="mode=dine">
         <div class="radios" style="margin-top:12px">
-          {!! $rc('dine', 'new', 'Reservasi meja', 'Pesan meja sekaligus menu.', 'new') !!}
-          @if ($myReservations->isNotEmpty()){!! $rc('dine', 'existing', 'Pakai reservasi saya', $myReservations->count() . ' reservasi aktif.', 'new') !!}@endif
-          {!! $rc('dine', 'walkin', 'Datang tanpa reservasi', 'Pilih meja kosong saat sampai.', 'new') !!}
-          {!! $rc('dine', 'seated', 'Sudah di meja', 'Kamu sedang duduk di kedai.', 'new') !!}
+          {!! $rc('dine', 'new', 'Reservasi meja', 'Pesan meja sekaligus menu.', $tableNumber ? 'seated' : 'new') !!}
+          @if ($myReservations->isNotEmpty()){!! $rc('dine', 'existing', 'Pakai reservasi saya', $myReservations->count() . ' reservasi aktif.', $tableNumber ? 'seated' : 'new') !!}@endif
+          {!! $rc('dine', 'walkin', 'Datang tanpa reservasi', 'Pilih meja kosong saat sampai.', $tableNumber ? 'seated' : 'new') !!}
+          {!! $rc('dine', 'seated', 'Sudah di meja', 'Kamu sedang duduk di kedai.', $tableNumber ? 'seated' : 'new') !!}
         </div>
         <div style="margin-top:18px" data-show-when="dine=new">@include('partials.res-picker', ['prefix' => 'cr', 'names' => ['date' => 'res_date', 'party' => 'res_party', 'area' => 'res_area', 'time' => 'res_time']])</div>
         <div style="margin-top:18px" data-show-when="dine=existing">@foreach ($myReservations as $r)<label class="rcard" style="margin-bottom:8px"><input type="radio" name="reservation_id" value="{{ $r->id }}" @checked((int) old('reservation_id', $loop->first ? $r->id : 0) === $r->id)><span><b class="mono">#{{ $r->code }}</b><span>Meja {{ $r->table->number }}, {{ $r->party_size }} orang, {{ tgl($r->arrival_at) }} tiba {{ $r->arrival_at->format('H.i') }}</span></span></label>@endforeach</div>
         <div style="margin-top:18px" data-show-when="dine=walkin"><fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;font-size:15px;margin-bottom:6px">Kira-kira kapan kamu sampai?</legend>
           <div class="seg">@foreach ([15, 30, 45, 60] as $m)<label><input type="radio" name="eta" value="{{ $m }}" @checked((int) old('eta', 30) === $m)>{{ $m }} menit <span class="mono small" style="margin-left:4px">({{ now()->addMinutes($m)->format('H.i') }})</span></label>@endforeach</div></fieldset>
           <p class="hint">Pilih meja yang kosong saat kamu sampai, lalu sebut nomor pesananmu di kasir. Meja yang sedang direservasi tidak bisa dipakai.</p></div>
-        <div style="margin-top:18px" data-show-when="dine=seated"><div class="field" style="max-width:220px"><label for="table_number">Nomor meja</label><input id="table_number" name="table_number" inputmode="numeric" value="{{ old('table_number', request('meja')) }}" placeholder="Misalnya 7"></div><p class="hint">Isi juga nama di bagian Atas nama. Barista mengantar pesanan ke meja ini dan memanggil nama itu.</p></div>
+        <div style="margin-top:18px" data-show-when="dine=seated"><div class="field" style="max-width:220px"><label for="table_number">Nomor meja</label><input id="table_number" name="table_number" inputmode="numeric" value="{{ old('table_number', $tableNumber) }}" placeholder="Misalnya 7"></div><p class="hint">Isi juga nama di bagian Atas nama. Barista mengantar pesanan ke meja ini dan memanggil nama itu.</p></div>
       </div>
       <p class="mute" style="margin-top:12px" data-show-when="mode=take">Ambil pesananmu di kasir saat statusnya siap. Kami tidak melayani pengantaran.</p>
     </section>

@@ -10,12 +10,15 @@ Laravel 12, PHP 8.2+, MySQL 8. Tanpa build step (CSS dan JS statis di `public/`)
 | Pengunjung | Beranda, Masuk/Daftar, Lupa kata sandi |
 | Pelanggan | Menu + atur racikan + keranjang, Checkout, Reservasi meja, Pesanan (status langsung + struk PDF), Akun saya |
 | Kasir/Barista | Pesanan masuk (papan 4 kolom, polling 4 detik), Meja & reservasi, Stok menu, Shift & laporan (PDF) |
-| Admin | Ringkasan, Menu & varian (foto, komposisi gelas, grup varian), Stok menu, Meja (QR + aturan reservasi), Pengguna & staf, Laporan (Excel + PDF) |
+| Admin | Ringkasan, Menu & varian (foto, komposisi gelas, grup varian), Stok menu dan bahan baku, Resep & biaya bahan, Meja (QR unik + aturan reservasi), Pengguna & staf, Laporan omzet/HPP/laba kotor (Excel + PDF) |
 
 Sistem otomatis:
 - Webhook Midtrans `POST /midtrans/notification`: verifikasi signature SHA-512, cek nominal, notifikasi ganda diabaikan (tabel `payment_notifications`).
 - Stok berkurang saat lunas dan tercatat di `stock_logs`.
 - Struk dikirim ke email saat lunas kalau pelanggan memilihnya (Resend).
+- QR unik tiap meja membuka menu dengan nomor meja terisi otomatis. QR bisa diunduh di Admin > Meja.
+- Stok bahan dipotong saat pesanan lunas berdasarkan resep yang diatur di Admin > Bahan baku & resep. Biaya bahan disalin ke pesanan untuk menjaga laporan historis.
+- Laporan laba kotor adalah omzet dikurangi HPP bahan; belum termasuk biaya operasional. Transaksi lama sebelum resep/biaya bahan diatur tidak memiliki HPP.
 - `php artisan ordino:auto-cancel` tiap menit: batalkan pembayaran lewat 15 menit (bayar di kasir dihitung dari jam tiba) dan reservasi yang lewat 15 menit dari jam tiba.
 - Middleware `role:` mencegah pelanggan membuka panel kasir/admin. Kasir baru wajib ganti kata sandi sementara.
 
