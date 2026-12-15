@@ -22,6 +22,35 @@
     </div>
   </form>
 </div>
+<section id="mood-matcher" class="panel matcher" data-url="{{ route('menu.match') }}" aria-label="Coffee Mood Matcher">
+  <div class="between" style="flex-wrap:wrap">
+    <div>
+      <span class="small" style="color:var(--car);font-weight:700;letter-spacing:.05em;text-transform:uppercase">Asisten Racikan Cerdas</span>
+      <h2 style="margin-top:2px">Bingung pilih kopi? Pilih suasana hatimu</h2>
+    </div>
+    <span class="tag car">Weighted Scoring &middot; Kafein &amp; Nutrisi</span>
+  </div>
+  <div class="mood-pills" role="group" aria-label="Pilih suasana atau kebutuhan">
+    @foreach ($moods as $key => $m)
+      <button type="button" class="mood-btn" data-mood="{{ $key }}" aria-pressed="false">
+        <b>{{ $m['label'] }}</b>
+        <span>{{ $m['desc'] }}</span>
+      </button>
+    @endforeach
+  </div>
+  <div class="match-filters">
+    <div class="row" style="gap:8px">
+      <span class="mute small">Suhu:</span>
+      <div class="seg"><label><input type="radio" name="m_temp" value="bebas" checked>Bebas</label><label><input type="radio" name="m_temp" value="panas">Panas</label><label><input type="radio" name="m_temp" value="dingin">Dingin</label></div>
+    </div>
+    <div class="row" style="gap:8px">
+      <span class="mute small">Kafein:</span>
+      <div class="seg"><label><input type="radio" name="m_caff" value="bebas" checked>Bebas</label><label><input type="radio" name="m_caff" value="ringan">Ringan (&le;90 mg)</label><label><input type="radio" name="m_caff" value="rendah">Sangat rendah (&le;30 mg)</label></div>
+    </div>
+  </div>
+  <div id="mood-results" aria-live="polite" hidden></div>
+</section>
+
 <div class="cols2">
   <div>
     <div class="cats-bar">
@@ -76,6 +105,7 @@
         <div id="racik-glass" style="min-height:{{ $selActive?->isFood() ? 90 : 190 }}px;display:flex;align-items:flex-end"></div>
         <div id="racik-legend"></div>
       </div>
+      <div id="racik-nutrition" class="nut-box" aria-live="polite"></div>
       <div id="racik-groups">
         @if ($selActive)
           @forelse ($selActive->groups->where('is_active', true) as $g)
@@ -108,6 +138,15 @@
               <form method="post" action="{{ route('cart.update', $c) }}" class="inline" data-cart-ajax>@csrf @method('patch')<input type="hidden" name="delta" value="1"><button aria-label="Tambah {{ $c->product->name }}">+</button></form></div>
               <form method="post" action="{{ route('cart.destroy', $c) }}" class="inline" data-cart-ajax>@csrf @method('delete')<button class="txt sm danger">Hapus</button></form></div></li>
         @endforeach</ul>
+        @php($totalCaff = $cart->sum(fn ($c) => $c->product->estimateNutrition($c->options ?? [])['caffeine'] * $c->quantity))
+        @php($caffPct = min(100, (int) round(($totalCaff / 400) * 100)))
+        @if ($totalCaff > 0)
+          <div class="cart-caff{{ $totalCaff > 400 ? ' warn' : '' }}">
+            <div class="between"><span>Total kafein pesanan</span><b class="mono">{{ $totalCaff }} mg ({{ $caffPct }}%)</b></div>
+            <div class="caff-bar"><i class="{{ $totalCaff > 300 ? 'high' : '' }}" style="width:{{ $caffPct }}%"></i></div>
+            @if ($totalCaff > 400)<span style="color:var(--err);font-size:12px">Melebihi anjuran batas harian 400 mg/hari per orang.</span>@endif
+          </div>
+        @endif
         <div class="between" style="margin-bottom:16px"><span>Subtotal</span><b class="mono" style="font-size:18px;color:var(--car)">{{ rp($cart->sum(fn ($c) => $c->lineTotal())) }}</b></div>
         <a class="btn wide" href="{{ route('checkout') }}">Lanjut ke checkout</a>
       @endif

@@ -53,15 +53,29 @@ class AuthController extends Controller
         $data = $r->validate([
             'name' => 'required|string|max:100', 'email' => 'required|email|max:150',
             'wa' => 'nullable|string|max:20', 'password' => 'required|string|min:8',
-        ], ['password.min' => 'Kata sandi terlalu pendek. Pakai minimal 8 karakter.']);
+            'photo' => 'nullable|image|max:10240',
+        ], [
+            'password.min' => 'Kata sandi terlalu pendek. Pakai minimal 8 karakter.',
+            'photo.uploaded' => 'Foto profil gagal diunggah. Pastikan ukurannya di bawah 10 MB.',
+            'photo.image' => 'File foto profil harus berupa gambar (JPG, PNG, WebP).',
+            'photo.max' => 'Ukuran foto profil maksimal 10 MB.',
+        ]);
 
         $email = strtolower($data['email']);
         if (Customer::emailExists($email)) {
             return back()->withInput($r->except('password'))->withErrors(['email' => 'Email ini sudah terdaftar. Masuk, atau pakai Lupa kata sandi.']);
         }
 
+        $photoPath = $r->hasFile('photo') ? Customer::storeAvatar($r->file('photo'), 'customer') : null;
+
         foreach (ResolveActiveGuard::GUARDS as $g) Auth::guard($g)->logout();
-        $u = Customer::create(['name' => $data['name'], 'email' => $email, 'wa' => $data['wa'] ?? null, 'password' => $data['password']]);
+        $u = Customer::create([
+            'name' => $data['name'],
+            'email' => $email,
+            'photo' => $photoPath,
+            'wa' => $data['wa'] ?? null,
+            'password' => $data['password'],
+        ]);
         Auth::guard('customer')->login($u);
         Auth::shouldUse('customer');
         $r->session()->regenerate();
@@ -80,31 +94,51 @@ class AuthController extends Controller
 
     public function sendReset(Request $r)
     {
-        $r->validate(['email' => 'required|email']);
-        $found = Customer::findByEmailAcrossTables($r->email);
-        if ($found) {
-            [$broker] = $found;
-            Password::broker($broker)->sendResetLink(['email' => strtolower($r->email)]);
+        $r->validate(['email' => 'required|email'], ['email.email' => 'Format email belum benar. Contoh: nama@email.com']);
+        $email = strtolower(trim($r->email));
+        $found = Customer::findByEmailAcrossTables($email);
+        if (! $found) {
+            return back()->withInput()->withErrors(['email' => 'Email tersebut belum terdaftar di Ordino Coffee.']);
         }
-        return back()->with('status', 'Kalau ' . $r->email . ' terdaftar, tautan atur ulang sudah dikirim. Cek kotak masuk dan folder spam.');
+
+        [$broker, $acc] = $found;
+        $mailer = (string) config('mail.default', 'log');
+
+        // Di mode lokal (MAIL_MAILER=log/array), langsung arahkan ke halaman atur ulang dengan token resmi Laravel
+        if (in_array($mailer, ['log', 'array'], true)) {
+            $token = Password::broker($broker)->createToken($acc);
+            return redirect()
+                ->route('password.reset', ['token' => $token, 'email' => $email])
+                ->with('flash', 'Akun ditemukan. Silakan buat kata sandi baru kamu di bawah ini.');
+        }
+
+        Password::broker($broker)->sendResetLink(['email' => $email]);
+        return back()->with('status', 'Tautan atur ulang kata sandi sudah dikirim ke ' . $email . '. Cek kotak masuk atau folder spam.');
     }
 
     public function showReset(Request $r, string $token) { return view('auth.reset', ['token' => $token, 'email' => $r->query('email')]); }
 
     public function reset(Request $r)
     {
-        $r->validate(['token' => 'required', 'email' => 'required|email', 'password' => 'required|min:8|confirmed'], ['password.confirmed' => 'Kedua kata sandi belum sama.', 'password.min' => 'Pakai minimal 8 karakter.']);
-        $found = Customer::findByEmailAcrossTables($r->email);
+        $r->validate(
+            ['token' => 'required', 'email' => 'required|email', 'password' => 'required|min:8|confirmed'],
+            ['password.confirmed' => 'Kedua kata sandi belum sama.', 'password.min' => 'Kata sandi minimal 8 karakter.']
+        );
+        $email = strtolower(trim($r->email));
+        $found = Customer::findByEmailAcrossTables($email);
         $broker = $found ? $found[0] : 'customers';
-        $status = Password::broker($broker)->reset($r->only('email', 'password', 'password_confirmation', 'token'), function (Authenticatable $u, string $pw) {
-            $attrs = ['password' => $pw, 'remember_token' => Str::random(60)];
-            if (array_key_exists('must_change_password', $u->getAttributes())) $attrs['must_change_password'] = false;
-            $u->forceFill($attrs)->save();
-            event(new PasswordReset($u));
-        });
+        $status = Password::broker($broker)->reset(
+            ['email' => $email, 'password' => $r->password, 'password_confirmation' => $r->password_confirmation, 'token' => $r->token],
+            function (Authenticatable $u, string $pw) {
+                $attrs = ['password' => $pw, 'remember_token' => Str::random(60)];
+                if (array_key_exists('must_change_password', $u->getAttributes())) $attrs['must_change_password'] = false;
+                $u->forceFill($attrs)->save();
+                event(new PasswordReset($u));
+            }
+        );
         return $status === Password::PASSWORD_RESET
-            ? redirect()->route('login')->with('flash', 'Kata sandi baru disimpan. Silakan masuk.')
-            : back()->withErrors(['email' => 'Tautan sudah tidak berlaku. Minta tautan baru dari halaman Lupa kata sandi.']);
+            ? redirect()->route('login')->with('flash', 'Kata sandi baru berhasil disimpan. Silakan masuk dengan kata sandi baru kamu.')
+            : back()->withErrors(['email' => 'Tautan atur ulang sudah tidak berlaku. Silakan ajukan ulang dari halaman Lupa Kata Sandi.']);
     }
 
     public function showChange() { return view('auth.change'); }

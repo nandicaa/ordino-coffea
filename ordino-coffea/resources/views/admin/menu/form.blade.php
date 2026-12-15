@@ -22,6 +22,19 @@
       <button type="button" class="ghost sm" data-add="tpl-layer" data-target="#layers">Tambah lapisan</button>
     </fieldset>
     <section class="panel" data-food-only><label for="food_kind">Gambar makanan</label><select id="food_kind" name="food_kind">@foreach (['croissant' => 'Roti / pastry', 'wrap' => 'Wrap / sandwich', 'cake' => 'Kue / brownies', 'cookie' => 'Kukis / biskuit', 'toast' => 'Roti panggang'] as $k => $n)<option value="{{ $k }}" @selected(old('food_kind', $product->food_kind) === $k)>{{ $n }}</option>@endforeach</select><p class="hint">Dipakai kalau menu tidak punya foto.</p></section>
+    <fieldset class="panel" style="margin:0"><legend style="font-weight:700;padding:0 6px">Profil rasa &amp; nutrisi (Mood Matcher)</legend>
+      <p class="hint" style="margin:0 0 12px">Nilai dasar untuk ukuran Regular gula Normal. Dipakai oleh Coffee Mood Matcher dan kalkulator kafein/kalori real-time.</p>
+      <div class="row" style="gap:12px">
+        <div class="field" style="flex:1 1 110px"><label for="caffeine_mg">Kafein (mg)</label><input id="caffeine_mg" name="caffeine_mg" type="number" min="0" max="600" value="{{ old('caffeine_mg', $product->caffeine_mg ?? 0) }}"></div>
+        <div class="field" style="flex:1 1 110px"><label for="calories_kcal">Kalori (kkal)</label><input id="calories_kcal" name="calories_kcal" type="number" min="0" max="2000" value="{{ old('calories_kcal', $product->calories_kcal ?? 0) }}"></div>
+        <div class="field" style="flex:1 1 110px"><label for="sugar_g">Gula (gram)</label><input id="sugar_g" name="sugar_g" type="number" min="0" max="200" value="{{ old('sugar_g', $product->sugar_g ?? 0) }}"></div>
+      </div>
+      <div class="row" style="gap:12px">
+        <div class="field" style="flex:1 1 110px"><label for="bitter_level">Pahit (1–5)</label><select id="bitter_level" name="bitter_level">@for ($lv = 1; $lv <= 5; $lv++)<option value="{{ $lv }}" @selected((int) old('bitter_level', $product->bitter_level ?? 2) === $lv)>{{ $lv }} / 5</option>@endfor</select></div>
+        <div class="field" style="flex:1 1 110px"><label for="sweet_level">Manis (1–5)</label><select id="sweet_level" name="sweet_level">@for ($lv = 1; $lv <= 5; $lv++)<option value="{{ $lv }}" @selected((int) old('sweet_level', $product->sweet_level ?? 2) === $lv)>{{ $lv }} / 5</option>@endfor</select></div>
+        <div class="field" style="flex:1 1 110px"><label for="creamy_level">Creamy (1–5)</label><select id="creamy_level" name="creamy_level">@for ($lv = 1; $lv <= 5; $lv++)<option value="{{ $lv }}" @selected((int) old('creamy_level', $product->creamy_level ?? 2) === $lv)>{{ $lv }} / 5</option>@endfor</select></div>
+      </div>
+    </fieldset>
     <fieldset class="panel" style="margin:0"><legend style="font-weight:700;padding:0 6px">Grup varian</legend>
       <div id="groups">{!! collect($groups)->map($groupBox)->implode('') !!}</div>
       <button type="button" class="ghost sm" data-add="tpl-group" data-target="#groups">Tambah grup varian</button><p class="hint">Contoh: grup Ukuran dengan pilihan Large tambahan 5000.</p>

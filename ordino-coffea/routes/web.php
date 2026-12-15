@@ -14,8 +14,24 @@ use Illuminate\Support\Facades\Route;
 // Pengunjung
 Route::get('/', [Controllers\HomeController::class, 'index'])->name('home');
 Route::get('/menu', [Controllers\MenuController::class, 'index'])->name('menu');
+Route::get('/menu/rekomendasi', [Controllers\MenuController::class, 'match'])->name('menu.match');
 Route::get('/reservasi', [Controllers\ReservationController::class, 'index'])->name('reservasi.index');
 Route::get('/reservasi/ketersediaan', [Controllers\ReservationController::class, 'availability'])->name('reservasi.availability');
+
+// Live Chat "Ordino Barista Lounge" — Umum (publik), Kasir/Barista & Admin (privat), Grup Staf (internal)
+Route::get('/chat', [Controllers\ChatController::class, 'index'])->name('chat.index');
+Route::get('/chat/state', [Controllers\ChatController::class, 'state'])->name('chat.state');
+Route::post('/chat/messages', [Controllers\ChatController::class, 'store'])->name('chat.send');
+Route::patch('/chat/messages/{message}', [Controllers\ChatController::class, 'updateMessage'])->name('chat.update');
+Route::delete('/chat/messages/{message}', [Controllers\ChatController::class, 'destroyMessage'])->name('chat.destroy');
+Route::post('/chat/messages/{message}/react', [Controllers\ChatController::class, 'react'])->name('chat.react');
+Route::post('/chat/typing', [Controllers\ChatController::class, 'typing'])->name('chat.typing');
+Route::post('/chat/nickname', [Controllers\ChatController::class, 'nickname'])->name('chat.nickname');
+Route::post('/chat/reconnect', [Controllers\ChatController::class, 'reconnect'])->name('chat.reconnect');
+Route::get('/chat/export', [Controllers\ChatController::class, 'export'])->name('chat.export');
+Route::post('/chat/grup-staf/invite', [Controllers\ChatController::class, 'inviteToGroup'])->name('chat.group.invite');
+Route::delete('/chat/grup-staf/members/{cashier}', [Controllers\ChatController::class, 'removeFromGroup'])->name('chat.group.remove');
+Route::get('/chat/{room}', [Controllers\ChatController::class, 'index'])->whereIn('room', ['umum', 'barista', 'admin', 'grup-staf'])->name('chat.room');
 Route::post('/midtrans/notification', [Controllers\PaymentController::class, 'notification'])->name('midtrans.notification');
 
 Route::middleware('guest:admin,cashier,customer')->group(function () {
@@ -90,6 +106,7 @@ Route::middleware('auth:admin,cashier,customer')->group(function () {
         Route::post('/pengguna', [Admin\UserController::class, 'store'])->name('users.store');
         Route::put('/pengguna/{type}/{id}', [Admin\UserController::class, 'update'])->whereIn('type', ['admin', 'cashier'])->name('users.update');
         Route::post('/pengguna/{type}/{id}/aktif', [Admin\UserController::class, 'toggle'])->whereIn('type', ['admin', 'cashier', 'customer'])->name('users.toggle');
+        Route::delete('/pengguna/{type}/{id}', [Admin\UserController::class, 'destroy'])->whereIn('type', ['admin', 'cashier', 'customer'])->name('users.destroy');
         Route::get('/laporan', [Admin\ReportController::class, 'index'])->name('laporan');
         Route::get('/laporan/excel', [Admin\ReportController::class, 'excel'])->name('laporan.excel');
         Route::get('/laporan/pdf', [Admin\ReportController::class, 'pdf'])->name('laporan.pdf');

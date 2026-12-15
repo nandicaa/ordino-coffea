@@ -13,12 +13,28 @@ class AccountController extends Controller
     public function update(Request $r)
     {
         $u = $r->user();
-        $d = $r->validate(['name' => 'required|string|max:100', 'email' => ['required', 'email'], 'wa' => 'nullable|string|max:20']);
+        $d = $r->validate([
+            'name' => 'required|string|max:100',
+            'email' => ['required', 'email'],
+            'wa' => 'nullable|string|max:20',
+            'photo' => 'nullable|image|max:10240',
+        ], [
+            'photo.uploaded' => 'Foto profil gagal diunggah. Pastikan ukurannya di bawah 10 MB.',
+            'photo.image' => 'File foto profil harus berupa gambar (JPG, PNG, WebP).',
+            'photo.max' => 'Ukuran foto profil maksimal 10 MB.',
+        ]);
         $email = strtolower($d['email']);
         if (Customer::emailExists($email, $u)) {
             return back()->withInput()->withErrors(['email' => 'Email ini sudah dipakai akun lain.']);
         }
-        $u->update(['name' => $d['name'], 'email' => $email, 'wa' => $d['wa'] ?? null, 'auto_receipt' => $r->boolean('auto_receipt')]);
+        $attrs = ['name' => $d['name'], 'email' => $email, 'wa' => $d['wa'] ?? null, 'auto_receipt' => $r->boolean('auto_receipt')];
+        if ($r->hasFile('photo')) {
+            $attrs['photo'] = Customer::storeAvatar($r->file('photo'), 'customer', $u->photo);
+        } elseif ($r->boolean('remove_photo') && $u->photo) {
+            Customer::deleteAvatar($u->photo);
+            $attrs['photo'] = null;
+        }
+        $u->update($attrs);
         return back()->with('flash', 'Profil disimpan.');
     }
 

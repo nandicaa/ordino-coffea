@@ -4,11 +4,23 @@
   ! empty($u->birth_date) ? 'Lahir ' . $u->birth_date->format('d/m/Y') : null,
   ! empty($u->joined_at) ? 'Gabung ' . $u->joined_at->format('d/m/Y') : null,
 ]))
+@php($avatar = $u->photoUrl())
 <tr>
   <td data-l="Nama">
-    <b>{{ $u->name }}</b>
-    @if ($bio)<div class="mute small">{{ implode(' · ', $bio) }}</div>@endif
-    @if (! empty($u->address))<div class="mute small">{{ $u->address }}</div>@endif
+    <div class="row" style="gap:11px;flex-wrap:nowrap;align-items:flex-start">
+      <span class="av-circle" aria-hidden="true">
+        @if ($avatar)
+          <img src="{{ $avatar }}" alt="{{ $u->name }}">
+        @else
+          {{ $u->initials() }}
+        @endif
+      </span>
+      <div style="min-width:0">
+        <b>{{ $u->name }}</b>
+        @if ($bio)<div class="mute small">{{ implode(' · ', $bio) }}</div>@endif
+        @if (! empty($u->address))<div class="mute small">{{ $u->address }}</div>@endif
+      </div>
+    </div>
   </td>
   <td data-l="Email">{{ $u->email }}</td>
   <td data-l="Shift">{{ $u->shift ?? '-' }}</td>
@@ -22,6 +34,7 @@
         <span class="mute small">Akun kamu</span>
       @else
         <form method="post" action="{{ route('admin.users.toggle', ['type' => $u->roleKey(), 'id' => $u->id]) }}" class="inline">@csrf<button class="txt sm {{ $u->is_active ? 'danger' : '' }}">{{ $u->is_active ? 'Nonaktifkan' : 'Aktifkan lagi' }}</button></form>
+        <form method="post" action="{{ route('admin.users.destroy', ['type' => $u->roleKey(), 'id' => $u->id]) }}" class="inline" data-confirm="Hapus permanen akun {{ $u->name }} ({{ $u->roleLabel() }})? Tindakan ini tidak bisa dibatalkan.">@csrf @method('delete')<button class="txt sm danger">Hapus</button></form>
       @endif
     </div>
   </td>
