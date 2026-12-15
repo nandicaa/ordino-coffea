@@ -8,6 +8,8 @@ use App\Models\Customer;
 use App\Models\Shift;
 use App\Notifications\ResetPasswordNotification;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Str;
 
 trait OrdinoAccount
 {
@@ -42,6 +44,51 @@ trait OrdinoAccount
     public function openShift(): ?Shift
     {
         return null;
+    }
+
+    public function photoUrl(): ?string
+    {
+        return ! empty($this->photo) ? asset($this->photo) : null;
+    }
+
+    public function initials(): string
+    {
+        $parts = preg_split('/\s+/', trim((string) $this->name)) ?: [];
+        $letters = array_map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)), array_slice(array_filter($parts), 0, 2));
+        return implode('', $letters) ?: '?';
+    }
+
+    /** Simpan foto profil ke public/uploads/avatars dan hapus foto lama bila ada. */
+    public static function storeAvatar(UploadedFile $file, string $prefix, ?string $oldPath = null): string
+    {
+        $dir = public_path('uploads/avatars');
+        if (! is_dir($dir)) {
+            @mkdir($dir, 0775, true);
+        }
+
+        $ext = strtolower($file->getClientOriginalExtension() ?: $file->guessExtension() ?: 'jpg');
+        if ($ext === 'jfif' || ! in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true)) {
+            $ext = 'jpg';
+        }
+        $filename = $prefix . '_' . now()->format('YmdHis') . '_' . Str::lower(Str::random(6)) . '.' . $ext;
+        $file->move($dir, $filename);
+
+        if ($oldPath) {
+            self::deleteAvatar($oldPath);
+        }
+
+        return 'uploads/avatars/' . $filename;
+    }
+
+    public static function deleteAvatar(?string $path): void
+    {
+        if (! $path || ! str_starts_with($path, 'uploads/avatars/')) {
+            return;
+        }
+        $full = public_path($path);
+        if (is_file($full)) {
+            @unlink($full);
+        }
     }
 
     public function sendPasswordResetNotification($token): void

@@ -11,7 +11,7 @@ class Customer extends Authenticatable
     use Notifiable, OrdinoAccount;
 
     protected $table = 'customers';
-    protected $fillable = ['name', 'email', 'wa', 'password', 'is_active', 'auto_receipt'];
+    protected $fillable = ['name', 'email', 'photo', 'wa', 'password', 'is_active', 'auto_receipt'];
     protected $hidden = ['password', 'remember_token'];
 
     protected function casts(): array

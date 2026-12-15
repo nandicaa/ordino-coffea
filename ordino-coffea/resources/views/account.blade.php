@@ -2,8 +2,9 @@
 @section('content')
 <div class="head"><h1>Akun saya</h1></div>
 <div class="cols2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
-  <form class="panel" method="post" action="{{ route('akun.update') }}">@csrf @method('put')
+  <form class="panel" method="post" action="{{ route('akun.update') }}" enctype="multipart/form-data">@csrf @method('put')
     <h2 style="margin-bottom:16px">Profil</h2>
+    @include('partials.avatar-picker', ['label' => 'Foto profil', 'photoUrl' => $user->photoUrl(), 'initials' => $user->initials(), 'allowRemove' => true, 'id' => 'acc-photo'])
     <div class="field"><label for="name">Nama</label><input id="name" name="name" value="{{ old('name', $user->name) }}" required></div>
     <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" value="{{ old('email', $user->email) }}" required></div>
     <div class="field"><label for="wa">Nomor WhatsApp <span class="mute">(boleh kosong)</span></label><input id="wa" name="wa" value="{{ old('wa', $user->wa) }}"></div>

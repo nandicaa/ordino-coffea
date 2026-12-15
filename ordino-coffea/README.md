@@ -26,16 +26,20 @@ Sistem otomatis:
 
 ```bash
 composer install
-cp .env.example .env          # untuk coba cepat: ganti DB_CONNECTION=sqlite dan hapus baris DB_ lain
+cp .env.example .env
 php artisan key:generate
-php artisan migrate --seed    # atau --seeder=DemoSeeder untuk data contoh 7 hari
+php artisan migrate --seed
 
+# Terminal 1 — Web server Laravel (http://127.0.0.1:8000)
 php artisan serve
+
+# Terminal 2 — TCP Chat Server internal + bridge 2-arah ke /chat (port 5050)
+php artisan ordino:tcp-server
 ```
 
-Akun demo (DemoSeeder): pelanggan `sari@contoh.id` / `rahasia123`, kasir `rina@ordino.id` / `kasir1234`, admin `admin@ordino.id` / isi `ADMIN_PASSWORD` di .env sebelum seed (kalau kosong, kata sandinya `admin1234` dan wajib diganti saat masuk pertama).
+Live Chat **Ordino Barista Lounge** tersedia di `http://127.0.0.1:8000/chat` (dan widget floating di seluruh halaman). Seluruh log aktivitas TCP dicatat otomatis di `storage/logs/chat_tcp.log`. Jika `ordino:tcp-server` belum dijalankan, Live Chat tetap berjalan rapi di mode lokal (tersimpan di database) dengan tombol **Hubungkan ulang**.
 
-Tes: `php artisan test` (17 tes alur utama).
+Tes otomatis: `php artisan test`.
 
 ## Pasang di hosting (cPanel / VPS)
 

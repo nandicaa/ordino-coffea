@@ -5,8 +5,12 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Admin;
 use App\Models\Cashier;
+use App\Models\ChatMessage;
+use App\Models\ChatPresence;
 use App\Models\Customer;
+use App\Models\Order;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class UserController extends Controller
 {
@@ -40,11 +44,15 @@ class UserController extends Controller
             'birth_date' => 'nullable|date',
             'address' => 'nullable|string|max:255',
             'joined_at' => 'nullable|date',
+            'photo' => 'nullable|image|max:10240',
         ], [
             'name.required' => 'Isi nama staf.',
             'email.required' => 'Isi email staf.',
             'password.required' => 'Isi kata sandi untuk akun staf.',
             'password.min' => 'Kata sandi minimal 6 karakter.',
+            'photo.uploaded' => 'Foto staf gagal diunggah. Pastikan ukurannya di bawah 10 MB.',
+            'photo.image' => 'Foto staf harus berupa file gambar.',
+            'photo.max' => 'Ukuran foto staf maksimal 10 MB.',
         ]);
 
         $email = strtolower($d['email']);
@@ -52,10 +60,13 @@ class UserController extends Controller
             return back()->withInput($r->except('password'))->withErrors(['email' => 'Email ini sudah punya akun.']);
         }
 
+        $photoPath = $r->hasFile('photo') ? Admin::storeAvatar($r->file('photo'), $d['role']) : null;
+
         if ($d['role'] === 'admin') {
             $u = Admin::create([
                 'name' => $d['name'],
                 'email' => $email,
+                'photo' => $photoPath,
                 'phone' => $d['phone'] ?? null,
                 'address' => $d['address'] ?? null,
                 'password' => $d['password'],
@@ -65,6 +76,7 @@ class UserController extends Controller
             $u = Cashier::create([
                 'name' => $d['name'],
                 'email' => $email,
+                'photo' => $photoPath,
                 'password' => $d['password'],
                 'shift' => $d['shift'] ?? 'Pagi',
                 'phone' => $d['phone'] ?? null,
@@ -94,8 +106,12 @@ class UserController extends Controller
             'birth_date' => 'nullable|date',
             'address' => 'nullable|string|max:255',
             'joined_at' => 'nullable|date',
+            'photo' => 'nullable|image|max:10240',
         ], [
             'password.min' => 'Kata sandi baru minimal 6 karakter.',
+            'photo.uploaded' => 'Foto staf gagal diunggah. Pastikan ukurannya di bawah 10 MB.',
+            'photo.image' => 'Foto staf harus berupa file gambar.',
+            'photo.max' => 'Ukuran foto staf maksimal 10 MB.',
         ]);
 
         $email = strtolower($d['email']);
@@ -109,6 +125,12 @@ class UserController extends Controller
             'phone' => $d['phone'] ?? null,
             'address' => $d['address'] ?? null,
         ];
+        if ($r->hasFile('photo')) {
+            $attrs['photo'] = Admin::storeAvatar($r->file('photo'), $type, $u->photo);
+        } elseif ($r->boolean('remove_photo') && $u->photo) {
+            Admin::deleteAvatar($u->photo);
+            $attrs['photo'] = null;
+        }
         if ($type === 'cashier') {
             $attrs += [
                 'shift' => $d['shift'] ?? $u->shift,
@@ -140,5 +162,43 @@ class UserController extends Controller
         }
         $user->update(['is_active' => ! $user->is_active]);
         return back()->with('flash', $user->name . ($user->is_active ? ' aktif lagi.' : ' dinonaktifkan. Riwayatnya tetap tersimpan.'));
+    }
+
+    public function destroy(Request $r, string $type, int $id)
+    {
+        $model = match ($type) {
+            'admin' => Admin::class,
+            'cashier' => Cashier::class,
+            'customer' => Customer::class,
+            default => abort(404),
+        };
+
+        $user = $model::findOrFail($id);
+        if ($r->user()->roleKey() === $type && $r->user()->id === $user->id) {
+            return back()->withErrors(['delete' => 'Kamu tidak bisa menghapus akunmu sendiri.']);
+        }
+
+        $name = $user->name;
+        $roleLabel = $user->roleLabel();
+        $photo = $user->photo;
+        $accountKey = "{$type}:{$user->id}";
+
+        DB::transaction(function () use ($type, $user, $accountKey) {
+            if ($type === 'cashier') {
+                $shiftIds = $user->shifts()->pluck('id');
+                if ($shiftIds->isNotEmpty()) {
+                    Order::whereIn('shift_id', $shiftIds)->update(['shift_id' => null]);
+                    $user->shifts()->delete();
+                }
+            }
+
+            ChatPresence::where('session_key', $accountKey)->delete();
+            ChatMessage::where('thread_key', $accountKey)->delete();
+            $user->delete();
+        });
+
+        Admin::deleteAvatar($photo);
+
+        return redirect()->route('admin.users')->with('flash', "Akun {$roleLabel} {$name} berhasil dihapus permanen.");
     }
 }

@@ -17,6 +17,7 @@
   'report' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>',
   'board' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>',
   'shift' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  'chat' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>',
 ])
 @php($link = fn ($route, $label, $icon, $badge = null) => '<a href="' . route($route) . '"' . (request()->routeIs($route) ? ' aria-current="page"' : '') . '><span class="nav-l">' . ($icons[$icon] ?? '') . '<span>' . e($label) . '</span></span>' . ($badge ? '<span class="badge">' . $badge . '</span>' : '') . '</a>')
 <div class="staff-bar">
@@ -45,15 +46,25 @@
       {!! $link('kasir.board', 'Pesanan masuk', 'board', $pending) !!}
       {!! $link('kasir.meja', 'Meja & reservasi', 'table', $resToday) !!}
       {!! $link('kasir.shift', 'Shift & laporan', 'shift') !!}
+      <a href="{{ route('chat.index') }}"><span class="nav-l">{!! $icons['chat'] !!}<span>Live Chat</span></span><span class="row" style="gap:6px"><span class="c-dot off" data-chat-dot></span><span class="badge" data-chat-unread hidden>0</span></span></a>
     @else
       <p class="side-group">Kasir dan barista</p>
       {!! $link('kasir.board', 'Pesanan masuk', 'board', $pending) !!}
       {!! $link('kasir.meja', 'Meja & reservasi', 'table', $resToday) !!}
       {!! $link('kasir.stok', 'Stok menu', 'stock') !!}
       {!! $link('kasir.shift', 'Shift & laporan', 'shift') !!}
+      <a href="{{ route('chat.index') }}"><span class="nav-l">{!! $icons['chat'] !!}<span>Live Chat</span></span><span class="row" style="gap:6px"><span class="c-dot off" data-chat-dot></span><span class="badge" data-chat-unread hidden>0</span></span></a>
     @endif
-    <div class="who"><b>{{ $u->name }}</b>
-      <div class="mute small">{{ $u->isAdmin() ? 'Pemilik kedai' : ($shift ? 'Shift dibuka ' . $shift->opened_at->format('H.i') : 'Shift belum dibuka') }}</div>
+    <div class="who">
+      <div class="row" style="gap:10px;flex-wrap:nowrap">
+        <span class="av-circle sm" aria-hidden="true">
+          @if ($u->photoUrl())<img src="{{ $u->photoUrl() }}" alt="{{ $u->name }}">@else{{ $u->initials() }}@endif
+        </span>
+        <div style="min-width:0">
+          <b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ $u->name }}</b>
+          <div class="mute small">{{ $u->isAdmin() ? 'Pemilik kedai' : ($shift ? 'Shift dibuka ' . $shift->opened_at->format('H.i') : 'Shift belum dibuka') }}</div>
+        </div>
+      </div>
       <div class="row" style="margin-top:8px"><a class="txt sm" href="{{ route('home') }}" style="padding:0;min-height:32px">Lihat website</a>
       <form method="post" action="{{ route('logout') }}" class="inline">@csrf<button class="txt sm" style="min-height:32px">Keluar</button></form></div>
     </div>
@@ -63,8 +74,9 @@
     @yield('content')
   </main>
 </div>
+@include('partials.chat-widget')
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="{{ asset('js/ordino.js') }}?v=5" defer></script>
+<script src="{{ asset('js/ordino.js') }}?v=13" defer></script>
 @stack('scripts')
 </body>
 </html>

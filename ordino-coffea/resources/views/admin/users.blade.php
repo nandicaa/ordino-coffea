@@ -10,13 +10,14 @@
     <section class="panel scroll"><h2 style="margin-bottom:10px">Kasir / Barista</h2><table class="stack"><thead><tr><th>Nama &amp; Biodata</th><th>Email</th><th>Shift</th><th>Status</th><th></th></tr></thead><tbody>@forelse ($cashiers as $u){!! $row($u) !!}@empty<tr><td colspan="5" class="mute">Belum ada kasir.</td></tr>@endforelse</tbody></table></section>
     <section class="panel scroll"><h2 style="margin-bottom:10px">Pelanggan</h2><table class="stack"><thead><tr><th>Nama &amp; Biodata</th><th>Email</th><th>Shift</th><th>Status</th><th></th></tr></thead><tbody>@forelse ($customers as $u){!! $row($u) !!}@empty<tr><td colspan="5" class="mute">Belum ada pelanggan.</td></tr>@endforelse</tbody></table></section>
   </div>
-  <form id="form-staf" class="panel" method="post" action="{{ $editing ? route('admin.users.update', ['type' => $editType, 'id' => $editing->id]) : route('admin.users.store') }}" autocomplete="off" style="align-self:start">
+  <form id="form-staf" class="panel" method="post" enctype="multipart/form-data" action="{{ $editing ? route('admin.users.update', ['type' => $editType, 'id' => $editing->id]) : route('admin.users.store') }}" autocomplete="off" style="align-self:start">
     @csrf
     @if ($editing) @method('put') @endif
     <div class="between" style="margin-bottom:14px">
       <h2>{{ $editing ? 'Ubah staf: ' . $editing->name : 'Buat akun staf' }}</h2>
       @if ($editing)<a class="txt sm" href="{{ route('admin.users') }}">Batal</a>@endif
     </div>
+    @include('partials.avatar-picker', ['label' => 'Foto profil staf', 'photoUrl' => $editing?->photoUrl(), 'initials' => $editing ? $editing->initials() : 'ST', 'allowRemove' => (bool) $editing, 'id' => 'staff-photo'])
     <div class="field"><label for="name">Nama lengkap</label><input id="name" name="name" value="{{ old('name', $editing?->name) }}" placeholder="Contoh: Aira Putri" required></div>
     <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" value="{{ old('email', $editing?->email) }}" placeholder="aira@gmail.com" required></div>
     <div class="field">

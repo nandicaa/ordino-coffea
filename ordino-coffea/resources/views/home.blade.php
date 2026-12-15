@@ -5,11 +5,12 @@
   <div class="grid" style="gap:22px">
     @php($openNow = \App\Models\Setting::isOpenNow())
     <span class="eyebrow"><span class="dot" style="background:{{ $openNow ? 'var(--ok)' : 'var(--err)' }}"></span>{{ $openNow ? 'Sedang Buka' : 'Sedang Tutup' }} &middot; Specialty Coffee Diseduh Segar</span>
-    <h1>Racik sendiri.<br>Kami yang menyeduh.</h1>
-    <p class="hero-lead">Atur ukuran, kadar gula, dan es langsung dari HP. Pesananmu sampai ke meja barista, diracik segar persis seperti pilihanmu.</p>
+    <h1>Racik Sendiri.<br>Kami yang Menyeduh.</h1>
+    <p class="hero-lead">Atur ukuran gelas, kadar gula, dan tingkat es langsung dari perangkatmu. Pesananmu langsung masuk ke meja barista dan diracik segar persis sesuai pilihanmu.</p>
     <div class="row" style="gap:12px">
-      <a class="btn" href="{{ route('menu') }}" style="min-height:54px;padding:0 28px;font-size:16px">Jelajahi menu</a>
-      <a class="ghost" href="{{ route('reservasi.index') }}" style="min-height:54px">Reservasi meja</a>
+      <a class="btn" href="{{ route('menu') }}" style="min-height:54px;padding:0 28px;font-size:16px">Jelajahi Menu</a>
+      <a class="ghost" href="{{ route('menu') }}#mood-matcher" style="min-height:54px">Cari Sesuai Mood</a>
+      <a class="ghost" href="{{ route('reservasi.index') }}" style="min-height:54px">Reservasi Meja</a>
     </div>
     <div class="hero-meta">
       <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>{{ \App\Models\Setting::get('hours') }}</span>
@@ -46,8 +47,8 @@
 
 <section style="margin-bottom:56px">
   <div class="head" style="margin-top:0">
-    <div><span class="small" style="color:var(--car);font-weight:700;letter-spacing:.05em;text-transform:uppercase">Pilihan Barista</span><h2 style="margin-top:4px">Yang paling sering dipesan</h2></div>
-    <a href="{{ route('menu') }}" class="ghost sm">Lihat semua menu &rarr;</a>
+    <div><span class="small" style="color:var(--car);font-weight:700;letter-spacing:.05em;text-transform:uppercase">Pilihan Barista</span><h2 style="margin-top:4px">Menu Favorit Pelanggan</h2></div>
+    <a href="{{ route('menu') }}" class="ghost sm">Lihat Semua Menu &rarr;</a>
   </div>
   <div class="prods">
     @foreach ($favorites as $p)
@@ -97,12 +98,12 @@
 </section>
 
 <section id="cara-pesan" style="margin-bottom:56px">
-  <div class="head" style="margin-top:0"><div><span class="small" style="color:var(--car);font-weight:700;letter-spacing:.05em;text-transform:uppercase">Cepat &amp; Tanpa Antre</span><h2 style="margin-top:4px">Cara pesan di Ordino</h2></div></div>
+  <div class="head" style="margin-top:0"><div><span class="small" style="color:var(--car);font-weight:700;letter-spacing:.05em;text-transform:uppercase">Cepat &amp; Tanpa Antre</span><h2 style="margin-top:4px">Cara Pesan di Ordino</h2></div></div>
   <div class="how">
-    <div><b>01</b><h3 style="margin:12px 0 6px">Pilih &amp; racik</h3><p class="mute small">Saring menu panas, dingin, atau makanan. Atur ukuran, gula, dan es dengan pratinjau gelas langsung.</p></div>
-    <div><b>02</b><h3 style="margin:12px 0 6px">Dine-in atau takeaway</h3><p class="mute small">Sudah duduk di kedai? Pindai kode QR di meja, lalu tulis nomor meja dan namamu saat checkout.</p></div>
-    <div><b>03</b><h3 style="margin:12px 0 6px">Bayar praktis</h3><p class="mute small">Online lewat QRIS, virtual account, e-wallet, atau kartu. Bisa juga bayar langsung di kasir.</p></div>
-    <div><b>04</b><h3 style="margin:12px 0 6px">Pantau langsung</h3><p class="mute small">Diracik segera setelah lunas. Pantau statusnya secara langsung sampai siap diambil atau diantar.</p></div>
+    <div><b>01</b><h3 style="margin:12px 0 6px">Pilih &amp; Racik</h3><p class="mute small">Saring menu panas, dingin, atau makanan. Atur ukuran, gula, dan es dengan pratinjau gelas langsung.</p></div>
+    <div><b>02</b><h3 style="margin:12px 0 6px">Dine-in atau Takeaway</h3><p class="mute small">Sudah duduk di kedai? Pindai kode QR di meja, lalu tulis nomor meja dan namamu saat checkout.</p></div>
+    <div><b>03</b><h3 style="margin:12px 0 6px">Bayar Praktis</h3><p class="mute small">Mendukung pembayaran online via QRIS, Virtual Account, e-wallet, atau bayar langsung di kasir.</p></div>
+    <div><b>04</b><h3 style="margin:12px 0 6px">Pantau Langsung</h3><p class="mute small">Diracik segera setelah lunas. Pantau status pesanan secara real-time sampai siap dinikmati.</p></div>
   </div>
 </section>
 

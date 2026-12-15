@@ -41,6 +41,8 @@ class ProductController extends Controller
             'groups' => 'array', 'groups.*.name' => 'required|string|max:40', 'groups.*.is_active' => 'nullable|boolean', 'groups.*.options' => 'required|array|min:1',
             'groups.*.options.*.name' => 'required|string|max:40', 'groups.*.options.*.extra_price' => 'nullable|integer|min:0',
             'food_kind' => 'nullable|in:croissant,wrap,cake,cookie,toast',
+            'caffeine_mg' => 'nullable|integer|min:0|max:600', 'calories_kcal' => 'nullable|integer|min:0|max:2000', 'sugar_g' => 'nullable|integer|min:0|max:200',
+            'bitter_level' => 'nullable|integer|min:1|max:5', 'sweet_level' => 'nullable|integer|min:1|max:5', 'creamy_level' => 'nullable|integer|min:1|max:5',
         ], ['name.required' => 'Isi nama menu.', 'price.*' => 'Isi harga dengan angka, misalnya 24000.', 'groups.*.options.required' => 'Setiap grup varian butuh minimal satu pilihan.', 'groups.*.*.required' => 'Setiap grup varian dan pilihannya perlu nama.', 'image.*' => 'Foto harus gambar dengan ukuran di bawah 2 MB.']);
 
         DB::transaction(function () use ($r, $d, $p) {
@@ -50,6 +52,8 @@ class ProductController extends Controller
                 'is_visible' => $r->boolean('is_visible'), 'iced' => $d['category'] !== 'Makanan' && $r->boolean('iced'), 'sugar_kind' => $d['sugar_kind'] ?? 'syrup',
                 'layers' => $d['category'] === 'Makanan' ? [] : collect($d['layers'] ?? [])->map(fn ($l) => [$l['kind'], (int) $l['pct']])->values()->all(),
                 'food_kind' => $d['category'] === 'Makanan' ? ($d['food_kind'] ?? 'croissant') : null,
+                'caffeine_mg' => (int) ($d['caffeine_mg'] ?? 0), 'calories_kcal' => (int) ($d['calories_kcal'] ?? 0), 'sugar_g' => (int) ($d['sugar_g'] ?? 0),
+                'bitter_level' => (int) ($d['bitter_level'] ?? 2), 'sweet_level' => (int) ($d['sweet_level'] ?? 2), 'creamy_level' => (int) ($d['creamy_level'] ?? 2),
             ]);
             if ($isNew) $p->stock = (int) $d['stock'];
             if ($r->hasFile('image')) {

@@ -123,7 +123,39 @@
     }
     if (grid) applyFilter(false);
 
-    // 2. Pengatur racikan instan
+    // 2. Pengatur racikan instan + Kalkulator Kafein, Gula & Kalori Live
+    const calcNutrition = (p, opts) => {
+      const n = p.nutrition || { caffeine: 0, calories: 0, sugar: 0, bitter: 2, sweet: 2, creamy: 2 };
+      if (p.food) return { caffeine: n.caffeine, calories: n.calories, sugar: n.sugar, bitter: n.bitter, sweet: n.sweet, creamy: n.creamy };
+      const large = opts.Ukuran === 'Large';
+      const gula = opts.Gula || 'Normal';
+      const es = opts.Es || 'Normal';
+      const baseSugar = Math.round(n.sugar * (large ? 1.2 : 1));
+      const adjSugar = gula === 'Sedikit' ? Math.round(baseSugar * 0.5) : (gula === 'Tanpa' ? (n.creamy >= 4 ? Math.min(4, Math.round(baseSugar * 0.15)) : 0) : baseSugar);
+      const savedSugar = Math.max(0, baseSugar - adjSugar);
+      const iceBonus = (p.iced && n.creamy >= 3) ? (es === 'Tanpa' ? 28 : (es === 'Sedikit' ? 14 : 0)) : 0;
+      return {
+        caffeine: Math.round(n.caffeine * (large ? 1.35 : 1)),
+        calories: Math.max(5, Math.round(n.calories * (large ? 1.3 : 1)) - savedSugar * 4 + iceBonus),
+        sugar: adjSugar,
+        bitter: n.bitter,
+        sweet: gula === 'Tanpa' ? Math.max(1, n.sweet - 2) : (gula === 'Sedikit' ? Math.max(1, n.sweet - 1) : n.sweet),
+        creamy: n.creamy,
+      };
+    };
+
+    const renderNutrition = (p, opts) => {
+      const box = $('#racik-nutrition', racik);
+      if (!box) return;
+      const nut = calcNutrition(p, opts);
+      const pct = Math.min(100, Math.round((nut.caffeine / 400) * 100));
+      const caffNote = nut.caffeine === 0 ? 'Bebas kafein' : (nut.caffeine <= 80 ? 'Ringan · ramah sore/malam' : (nut.caffeine <= 150 ? 'Sedang · pas untuk fokus' : 'Kuat · cocok untuk lembur'));
+      const dots = (val) => Array.from({ length: 5 }, (_, i) => `<i class="${i < val ? 'on' : ''}"></i>`).join('');
+      box.innerHTML = `<div class="nut-grid"><div class="nut-stat caff"><span>Kafein</span><b>${nut.caffeine} mg</b></div><div class="nut-stat"><span>Gula</span><b>${nut.sugar} g</b></div><div class="nut-stat"><span>Kalori</span><b>${nut.calories} kkal</b></div></div>`
+        + `<div class="caff-meter"><div class="between small"><span class="mute">Batas kafein harian (400 mg)</span><b class="mono" style="color:${pct >= 45 ? 'var(--car)' : 'var(--ok)'}">${pct}%</b></div><div class="caff-bar"><i class="${pct >= 45 ? 'high' : ''}" style="width:${pct}%"></i></div><span class="mute" style="font-size:12px">${caffNote}</span></div>`
+        + `<div class="taste-bars"><div class="tbar"><span>Pahit ${nut.bitter}/5</span><div class="dots">${dots(nut.bitter)}</div></div><div class="tbar"><span>Manis ${nut.sweet}/5</span><div class="dots">${dots(nut.sweet)}</div></div><div class="tbar"><span>Creamy ${nut.creamy}/5</span><div class="dots">${dots(nut.creamy)}</div></div></div>`;
+    };
+
     let currentProduct = null;
     const updateRacik = () => {
       if (!racik || !currentProduct) return;
@@ -149,6 +181,7 @@
         if (p.image) { thumb.src = p.image; thumb.alt = p.name; thumb.hidden = false; }
         else { thumb.hidden = true; }
       }
+      renderNutrition(p, opts);
       const pr = $('#racik-price', racik);
       if (pr) pr.textContent = rp(price);
     };
@@ -166,7 +199,7 @@
       }
     };
 
-    const openRacik = (p, autoSheet = true) => {
+    const openRacik = (p, autoSheet = true, presetOpts = null) => {
       if (!racik || !p) return;
       currentProduct = p;
       racik.hidden = false;
@@ -180,7 +213,11 @@
       const groupsEl = $('#racik-groups', racik);
       if (groupsEl) {
         if (p.groups && p.groups.length) {
-          groupsEl.innerHTML = p.groups.map((g) => `<fieldset class="field" style="border:0;padding:0;margin:0 0 16px"><legend style="font-weight:600;font-size:15px;margin-bottom:6px">${esc(g.name)}</legend><div class="seg">${g.options.map((o, i) => `<label><input type="radio" name="options[${esc(g.name)}]" value="${esc(o.name)}"${i === 0 ? ' checked' : ''}>${esc(o.name)}${o.extra ? ', +' + rp(o.extra) : ''}</label>`).join('')}</div></fieldset>`).join('');
+          groupsEl.innerHTML = p.groups.map((g) => {
+            const want = presetOpts && presetOpts[g.name];
+            const hasWant = want && g.options.some((x) => x.name === want);
+            return `<fieldset class="field" style="border:0;padding:0;margin:0 0 14px"><legend style="font-weight:600;font-size:14px;margin-bottom:6px;color:#E7DDD1">${esc(g.name)}</legend><div class="seg">${g.options.map((o, i) => `<label><input type="radio" name="options[${esc(g.name)}]" value="${esc(o.name)}"${(hasWant ? o.name === want : i === 0) ? ' checked' : ''}>${esc(o.name)}${o.extra ? ', +' + rp(o.extra) : ''}</label>`).join('')}</div></fieldset>`;
+          }).join('');
         } else {
           groupsEl.innerHTML = '<p class="mute small" style="margin-bottom:14px">Menu ini tidak punya varian.</p>';
         }
@@ -193,8 +230,66 @@
       } else if (autoSheet) {
         racik.classList.remove('sheet-open');
         if (backdrop) backdrop.classList.remove('open');
+        if (presetOpts) racik.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     };
+
+    // 2b. Coffee Mood Matcher (Weighted Scoring API)
+    const matcher = $('#mood-matcher');
+    if (matcher && grid) {
+      const mOut = $('#mood-results', matcher);
+      const url = matcher.dataset.url;
+      let activeMood = '';
+      const loadMatch = async () => {
+        if (!activeMood || !mOut) return;
+        const temp = ($('[name="m_temp"]:checked', matcher) || {}).value || 'bebas';
+        const caff = ($('[name="m_caff"]:checked', matcher) || {}).value || 'bebas';
+        mOut.hidden = false;
+        mOut.innerHTML = '<p class="mute small" style="padding:12px 0">Menghitung kecocokan rasa &amp; nutrisi...</p>';
+        try {
+          const u = new URL(url, location.href);
+          u.search = new URLSearchParams({ mood: activeMood, temp, caffeine: caff });
+          const r = await fetch(u, { headers: { Accept: 'application/json' } });
+          const d = await r.json();
+          const list = d.results || [];
+          if (!list.length) {
+            mOut.innerHTML = '<p class="mute small" style="padding:12px 0">Belum ada menu tersedia untuk filter ini.</p>';
+            return;
+          }
+          mOut.innerHTML = '<div class="match-grid">' + list.map((item, idx) => `<article class="mcard">`
+            + `<div class="mcard-top">${item.image ? `<img class="mcard-img" src="${esc(item.image)}" alt="${esc(item.name)}">` : ''}`
+            + `<div style="flex:1"><div class="between" style="gap:6px"><span class="match-pct">${idx === 0 ? '★ ' : ''}${item.match_pct}% Cocok</span><span class="price small">${rp(item.price)}</span></div><h3 style="margin-top:4px;font-size:17px">${esc(item.name)}</h3><span class="mute" style="font-size:12.5px">${esc(item.suggested_text || item.category)}</span></div></div>`
+            + `<p class="mute small" style="line-height:1.45">${esc(item.reason)}</p>`
+            + `<div class="row" style="gap:6px;font-size:12px"><span class="tag car">${item.nutrition.caffeine} mg kafein</span><span class="tag mu">${item.nutrition.sugar}g gula</span><span class="tag mu">${item.nutrition.calories} kkal</span></div>`
+            + `<button type="button" class="${idx === 0 ? 'btn' : 'ghost'} sm wide" data-apply-match="${item.id}" data-opts="${esc(JSON.stringify(item.suggested_options || {}))}">Langsung racik ini &rarr;</button>`
+            + `</article>`).join('') + '</div>';
+        } catch (err) {
+          mOut.innerHTML = '<p class="err">Gagal memuat rekomendasi. Coba lagi.</p>';
+        }
+      };
+      matcher.addEventListener('click', (e) => {
+        const mb = e.target.closest('[data-mood]');
+        if (mb) {
+          activeMood = mb.dataset.mood;
+          $$('[data-mood]', matcher).forEach((b) => b.setAttribute('aria-pressed', b === mb ? 'true' : 'false'));
+          loadMatch();
+          return;
+        }
+        const ap = e.target.closest('[data-apply-match]');
+        if (ap) {
+          const card = $(`.prod[data-id="${ap.dataset.applyMatch}"]`, grid);
+          if (card && card.dataset.product) {
+            try {
+              const p = JSON.parse(card.dataset.product);
+              const preset = JSON.parse(ap.dataset.opts || '{}');
+              openRacik(p, true, preset);
+              toast('Racikan ' + p.name + ' diterapkan sesuai mood!');
+            } catch (err) { }
+          }
+        }
+      });
+      matcher.addEventListener('change', (e) => { if (e.target.matches('input[name="m_temp"],input[name="m_caff"]') && activeMood) loadMatch(); });
+    }
 
     if (racik) {
       racik.addEventListener('change', updateRacik);
@@ -549,5 +644,20 @@
     });
   }
 
-  renderGlasses(); initMenu(); $$('[data-res]').forEach(initRes); initShowWhen(); initPolling(); initChart(); initMenuForm(); initNavDrawers(); initFlash(); initPasswordToggles(); initBlankAuth(); initBackToTop(); initShiftDiff(); initCountdown(); initReveal();
+  /* ---------- pratinjau foto profil ---------- */
+  function initAvatarUpload() {
+    $$('[data-av-upload]').forEach((wrap) => {
+      const inp = $('[data-av-input]', wrap);
+      const prev = $('[data-av-preview]', wrap);
+      if (!inp || !prev) return;
+      inp.addEventListener('change', () => {
+        const file = inp.files && inp.files[0];
+        if (!file || !file.type.startsWith('image/')) return;
+        const url = URL.createObjectURL(file);
+        prev.innerHTML = `<img src="${url}" alt="Pratinjau foto profil">`;
+      });
+    });
+  }
+
+  renderGlasses(); initMenu(); $$('[data-res]').forEach(initRes); initShowWhen(); initPolling(); initChart(); initMenuForm(); initNavDrawers(); initFlash(); initPasswordToggles(); initBlankAuth(); initBackToTop(); initShiftDiff(); initCountdown(); initReveal(); initAvatarUpload();
 })();

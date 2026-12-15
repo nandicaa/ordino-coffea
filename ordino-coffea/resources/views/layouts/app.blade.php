@@ -10,12 +10,17 @@
   <a class="brand" href="{{ route('home') }}" aria-label="Ordino, beranda">@include('partials.logo')Ordino</a>
   <nav class="nav" id="main-nav" aria-label="Navigasi utama">
     <a href="{{ route('menu') }}" @if(request()->routeIs('menu')) aria-current="page" @endif>Menu</a>
-    <a href="{{ route('reservasi.index') }}" @if(request()->routeIs('reservasi.*')) aria-current="page" @endif>Reservasi meja</a>
+    <a href="{{ route('reservasi.index') }}" @if(request()->routeIs('reservasi.*')) aria-current="page" @endif>Reservasi</a>
+    <a href="{{ route('chat.index') }}" class="nav-chat" @if(request()->routeIs('chat.*')) aria-current="page" @endif>
+      <span class="c-dot off" data-chat-dot></span>
+      <span>Live Chat</span>
+      <span class="badge nav-chat-badge" data-chat-unread hidden>0</span>
+    </a>
     @if ($u && ! $u->isStaff())
       <a href="{{ route('pesanan.index') }}" @if(request()->routeIs('pesanan.*')) aria-current="page" @endif>Pesanan</a>
-      <a href="{{ route('akun') }}" @if(request()->routeIs('akun')) aria-current="page" @endif>Akun saya</a>
+      <a href="{{ route('akun') }}" @if(request()->routeIs('akun')) aria-current="page" @endif>Akun Saya</a>
     @else
-      <a href="{{ route('home') }}#cara-pesan">Cara pesan</a>
+      <a href="{{ route('home') }}#cara-pesan">Cara Pesan</a>
     @endif
   </nav>
   <div class="top-actions">
@@ -28,6 +33,9 @@
       </a>
     @endif
     @if ($u)
+      <a href="{{ $u->isStaff() ? route($u->homeRoute()) : route('akun') }}" class="av-circle xs" title="{{ $u->name }}" aria-label="Profil {{ $u->name }}" style="text-decoration:none">
+        @if ($u->photoUrl())<img src="{{ $u->photoUrl() }}" alt="{{ $u->name }}">@else{{ $u->initials() }}@endif
+      </a>
       <form method="post" action="{{ route('logout') }}" class="inline">@csrf<button class="txt sm">Keluar</button></form>
     @else
       <a class="btn sm" href="{{ route('login') }}">Masuk</a>
@@ -52,6 +60,7 @@
       <ul class="foot-links">
         <li><a href="{{ route('menu') }}">Lihat menu</a></li>
         <li><a href="{{ route('reservasi.index') }}">Reservasi meja</a></li>
+        <li><a href="{{ route('chat.index') }}">Barista Lounge (Live Chat)</a></li>
         <li><a href="{{ route('home') }}#cara-pesan">Cara pesan</a></li>
         @if ($u && ! $u->isStaff())
           <li><a href="{{ route('pesanan.index') }}">Pesanan saya</a></li>
@@ -77,8 +86,9 @@
   </div>
 </div></footer>
 <button type="button" id="btt" class="btt" aria-label="Kembali ke atas" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+@include('partials.chat-widget')
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="{{ asset('js/ordino.js') }}?v=5" defer></script>
+<script src="{{ asset('js/ordino.js') }}?v=13" defer></script>
 @stack('scripts')
 </body>
 </html>
