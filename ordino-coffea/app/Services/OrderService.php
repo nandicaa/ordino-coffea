@@ -128,8 +128,14 @@ class OrderService
 
     public function advance(Order $order, string $from, string $to): bool
     {
+        $updates = ['order_status' => $to, 'status_changed_at' => now()];
+        if ($to === 'diracik') {
+            $itemCount = (int) $order->items()->sum('quantity');
+            $minutes = max(5, min(30, 5 + ($itemCount * 2)));
+            $updates['estimated_ready_at'] = now()->addMinutes($minutes);
+        }
         return Order::whereKey($order->id)->where('payment_status', 'lunas')->where('order_status', $from)
-            ->update(['order_status' => $to, 'status_changed_at' => now()]) === 1;
+            ->update($updates) === 1;
     }
 
     public function fail(Order $order, string $paymentStatus): void

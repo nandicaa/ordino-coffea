@@ -17,6 +17,7 @@
       </span>
       <div style="min-width:0">
         <b>{{ $u->name }}</b>
+        @if ($u->isStaff())<div class="mute small">{{ $u->roleLabel() }}</div>@endif
         @if ($bio)<div class="mute small">{{ implode(' · ', $bio) }}</div>@endif
         @if (! empty($u->address))<div class="mute small">{{ $u->address }}</div>@endif
       </div>

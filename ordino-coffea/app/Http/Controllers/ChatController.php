@@ -26,7 +26,7 @@ class ChatController extends Controller
     {
         $u = $r->user();
         if ($u) {
-            $role = $u->isAdmin() ? 'Admin' : ($u->isCashier() ? 'Barista' : 'Pelanggan');
+            $role = $u->isAdmin() ? 'Admin' : ($u->isBarista() ? 'Barista' : ($u->isCashier() ? 'Kasir' : 'Pelanggan'));
             return [
                 'id' => (int) $u->id,
                 'key' => $u->roleKey() . ':' . $u->id,

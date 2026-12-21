@@ -628,6 +628,19 @@
     });
   }
 
+  function initEta() {
+    $$('[data-eta]').forEach((el) => {
+      const end = new Date(el.dataset.eta).getTime();
+      if (!Number.isFinite(end)) return;
+      const tick = () => {
+        const minutes = Math.max(0, Math.ceil((end - Date.now()) / 60000));
+        el.textContent = minutes ? `(${minutes} menit lagi)` : '(segera)';
+        if (minutes) setTimeout(tick, 15000);
+      };
+      tick();
+    });
+  }
+
   /* ---------- animasi gulir ---------- */
   function initReveal() {
     const main = $('main.wrap');
@@ -659,5 +672,5 @@
     });
   }
 
-  renderGlasses(); initMenu(); $$('[data-res]').forEach(initRes); initShowWhen(); initPolling(); initChart(); initMenuForm(); initNavDrawers(); initFlash(); initPasswordToggles(); initBlankAuth(); initBackToTop(); initShiftDiff(); initCountdown(); initReveal(); initAvatarUpload();
+  renderGlasses(); initMenu(); $$('[data-res]').forEach(initRes); initShowWhen(); initPolling(); initChart(); initMenuForm(); initNavDrawers(); initFlash(); initPasswordToggles(); initBlankAuth(); initBackToTop(); initShiftDiff(); initCountdown(); initEta(); initReveal(); initAvatarUpload();
 })();

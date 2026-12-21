@@ -3,11 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
-<<<<<<< HEAD
 use App\Models\DiningTable;
-=======
 use App\Services\CoffeeMatcherService;
->>>>>>> aa9bb9f23f6305c269b7d801c8a1386d7f4b6c42
 use Illuminate\Http\Request;
 
 class MenuController extends Controller

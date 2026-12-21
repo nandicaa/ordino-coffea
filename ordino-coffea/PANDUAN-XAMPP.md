@@ -74,7 +74,7 @@ MAIL_MAILER=log
 ```
 
 - Jika MySQL XAMPP Anda memakai password, isi `DB_PASSWORD`.
-- `MAIL_MAILER=log` berarti email (struk, reset password) tidak benar-benar dikirim, tapi ditulis ke `storage/logs/laravel.log`. Untuk kirim sungguhan, isi `RESEND_KEY` dan ubah ke `MAIL_MAILER=resend`.
+- `MAIL_MAILER=log` berarti email (struk, reset password) tidak benar-benar dikirim; alur reset lokal akan langsung membuka form buat kata sandi baru. Untuk kirim email sungguhan, isi `RESEND_API_KEY` dan ubah ke `MAIL_MAILER=resend`.
 - Pembayaran Midtrans: isi `MIDTRANS_SERVER_KEY` dan `MIDTRANS_CLIENT_KEY` (sandbox) dari dashboard Midtrans. Tanpa itu, tombol bayar tidak bisa membuka Snap. Notifikasi Midtrans juga tidak bisa sampai ke localhost kecuali memakai ngrok.
 
 ## Fitur batal otomatis (opsional)

@@ -9,7 +9,8 @@ Laravel 12, PHP 8.2+, MySQL 8. Tanpa build step (CSS dan JS statis di `public/`)
 |---|---|
 | Pengunjung | Beranda, Masuk/Daftar, Lupa kata sandi |
 | Pelanggan | Menu + atur racikan + keranjang, Checkout, Reservasi meja, Pesanan (status langsung + struk PDF), Akun saya |
-| Kasir/Barista | Pesanan masuk (papan 4 kolom, polling 4 detik), Meja & reservasi, Stok menu, Shift & laporan (PDF) |
+| Kasir | Penerimaan pembayaran, pemantauan progres barista, konfirmasi pesanan siap ke pelanggan, meja & reservasi, stok menu, shift & laporan (PDF) |
+| Barista | Antrean pesanan lunas dengan aksi Terima, Mulai diproses, dan Selesai diracik; board diperbarui otomatis |
 | Admin | Ringkasan, Menu & varian (foto, komposisi gelas, grup varian), Stok menu dan bahan baku, Resep & biaya bahan, Meja (QR unik + aturan reservasi), Pengguna & staf, Laporan omzet/HPP/laba kotor (Excel + PDF) |
 
 Sistem otomatis:
@@ -19,6 +20,9 @@ Sistem otomatis:
 - QR unik tiap meja membuka menu dengan nomor meja terisi otomatis. QR bisa diunduh di Admin > Meja.
 - Stok bahan dipotong saat pesanan lunas berdasarkan resep yang diatur di Admin > Bahan baku & resep. Biaya bahan disalin ke pesanan untuk menjaga laporan historis.
 - Laporan laba kotor adalah omzet dikurangi HPP bahan; belum termasuk biaya operasional. Transaksi lama sebelum resep/biaya bahan diatur tidak memiliki HPP.
+- Barista dan kasir memakai panel terpisah. Setelah barista menandai selesai diracik, kasir memeriksa lalu menandai siap agar status siap baru terlihat oleh pelanggan.
+- Estimasi siap tampil saat peracikan berlangsung: 5 menit dasar + 2 menit per item, dibatasi 5–30 menit. Ini perkiraan antrean, bukan jaminan waktu.
+- Untuk database yang sudah ada, jalankan `php artisan migrate` setelah pencadangan agar role barista dan kolom estimasi siap ditambahkan. Akun staf lama tetap berperan sebagai kasir.
 - `php artisan ordino:auto-cancel` tiap menit: batalkan pembayaran lewat 15 menit (bayar di kasir dihitung dari jam tiba) dan reservasi yang lewat 15 menit dari jam tiba.
 - Middleware `role:` mencegah pelanggan membuka panel kasir/admin. Kasir baru wajib ganti kata sandi sementara.
 
@@ -52,7 +56,7 @@ Syarat: PHP 8.2+ dengan ekstensi pdo_mysql, mbstring, gd, zip, intl; MySQL 8; ak
    ```bash
    cd ~/ordino
    composer install --no-dev --optimize-autoloader
-   cp .env.example .env    # lalu isi APP_URL, DB_*, MIDTRANS_*, RESEND_KEY, MAIL_*, ADMIN_*
+   cp .env.example .env    # lalu isi APP_URL, DB_*, MIDTRANS_*, RESEND_API_KEY, MAIL_*, ADMIN_*
    php artisan key:generate
    php artisan migrate --force
    php artisan db:seed --force      # admin pertama, menu awal, meja, pengaturan
@@ -65,7 +69,7 @@ Syarat: PHP 8.2+ dengan ekstensi pdo_mysql, mbstring, gd, zip, intl; MySQL 8; ak
    * * * * * cd ~/ordino && php artisan schedule:run >> /dev/null 2>&1
    ```
 5. Midtrans (dashboard.midtrans.com): salin Server Key dan Client Key ke `.env`. Di Settings > Payment > Notification URL isi `https://domainmu/midtrans/notification`. Coba dulu dengan `MIDTRANS_PRODUCTION=false` (sandbox), baru ganti ke `true`.
-6. Resend (resend.com): verifikasi domain pengirim, buat API key, isi `RESEND_KEY`, set `MAIL_MAILER=resend` dan `MAIL_FROM_ADDRESS` dengan alamat di domain itu.
+6. Resend (resend.com): verifikasi domain pengirim, buat API key, isi `RESEND_API_KEY`, set `MAIL_MAILER=resend` dan `MAIL_FROM_ADDRESS` dengan alamat di domain itu.
 7. Masuk sebagai admin, ganti kata sandi, isi alamat kedai dan alamat website di layar Meja, lalu unduh dan cetak kode QR meja.
 
 ## Keputusan yang dipakai

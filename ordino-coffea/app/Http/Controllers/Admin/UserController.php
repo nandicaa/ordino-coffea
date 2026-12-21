@@ -20,7 +20,7 @@ class UserController extends Controller
         if ($ubah = (string) $r->query('ubah')) {
             [$type, $id] = array_pad(explode(':', $ubah, 2), 2, null);
             if ($type === 'admin' && is_numeric($id)) $edit = Admin::find((int) $id);
-            elseif ($type === 'cashier' && is_numeric($id)) $edit = Cashier::find((int) $id);
+            elseif (in_array($type, ['cashier', 'barista'], true) && is_numeric($id)) $edit = Cashier::find((int) $id);
         }
 
         return view('admin.users', [
@@ -37,7 +37,7 @@ class UserController extends Controller
             'name' => 'required|string|max:100',
             'email' => 'required|email|max:150',
             'password' => 'required|string|min:6|max:100',
-            'role' => 'required|in:cashier,admin',
+            'role' => 'required|in:cashier,barista,admin',
             'shift' => 'nullable|in:Pagi,Sore,Malam',
             'phone' => 'nullable|string|max:30',
             'gender' => 'nullable|in:Laki-laki,Perempuan',
@@ -78,6 +78,7 @@ class UserController extends Controller
                 'email' => $email,
                 'photo' => $photoPath,
                 'password' => $d['password'],
+                'staff_role' => $d['role'],
                 'shift' => $d['shift'] ?? 'Pagi',
                 'phone' => $d['phone'] ?? null,
                 'gender' => $d['gender'] ?? null,
@@ -100,6 +101,7 @@ class UserController extends Controller
             'name' => 'required|string|max:100',
             'email' => 'required|email|max:150',
             'password' => 'nullable|string|min:6|max:100',
+            'staff_role' => 'nullable|in:cashier,barista',
             'shift' => 'nullable|in:Pagi,Sore,Malam',
             'phone' => 'nullable|string|max:30',
             'gender' => 'nullable|in:Laki-laki,Perempuan',
@@ -131,8 +133,9 @@ class UserController extends Controller
             Admin::deleteAvatar($u->photo);
             $attrs['photo'] = null;
         }
-        if ($type === 'cashier') {
+        if (in_array($type, ['cashier', 'barista'], true)) {
             $attrs += [
+            'staff_role' => $d['staff_role'] ?? $type,
                 'shift' => $d['shift'] ?? $u->shift,
                 'gender' => $d['gender'] ?? null,
                 'birth_date' => $d['birth_date'] ?? null,
@@ -153,6 +156,7 @@ class UserController extends Controller
         $model = match ($type) {
             'admin' => Admin::class,
             'cashier' => Cashier::class,
+            'barista' => Cashier::class,
             'customer' => Customer::class,
             default => abort(404),
         };
@@ -169,6 +173,7 @@ class UserController extends Controller
         $model = match ($type) {
             'admin' => Admin::class,
             'cashier' => Cashier::class,
+            'barista' => Cashier::class,
             'customer' => Customer::class,
             default => abort(404),
         };
@@ -184,7 +189,7 @@ class UserController extends Controller
         $accountKey = "{$type}:{$user->id}";
 
         DB::transaction(function () use ($type, $user, $accountKey) {
-            if ($type === 'cashier') {
+            if (in_array($type, ['cashier', 'barista'], true)) {
                 $shiftIds = $user->shifts()->pluck('id');
                 if ($shiftIds->isNotEmpty()) {
                     Order::whereIn('shift_id', $shiftIds)->update(['shift_id' => null]);

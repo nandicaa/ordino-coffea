@@ -14,20 +14,22 @@ use Illuminate\Support\Str;
 trait OrdinoAccount
 {
     public function isAdmin(): bool { return $this instanceof Admin; }
-    public function isCashier(): bool { return $this instanceof Cashier; }
+    public function isCashier(): bool { return $this instanceof Cashier && ! $this->isBarista(); }
+    public function isBarista(): bool { return $this instanceof Cashier && $this->staff_role === 'barista'; }
     public function isCustomer(): bool { return $this instanceof Customer; }
-    public function isStaff(): bool { return $this->isAdmin() || $this->isCashier(); }
+    public function isStaff(): bool { return $this->isAdmin() || $this->isCashier() || $this->isBarista(); }
 
     public function roleKey(): string
     {
-        return $this->isAdmin() ? 'admin' : ($this->isCashier() ? 'cashier' : 'customer');
+        return $this->isAdmin() ? 'admin' : ($this->isBarista() ? 'barista' : ($this->isCashier() ? 'cashier' : 'customer'));
     }
 
     public function roleLabel(): string
     {
         return match ($this->roleKey()) {
             'admin' => 'Admin',
-            'cashier' => 'Kasir/Barista',
+            'cashier' => 'Kasir',
+            'barista' => 'Barista',
             default => 'Pelanggan',
         };
     }
@@ -37,6 +39,7 @@ trait OrdinoAccount
         return match ($this->roleKey()) {
             'admin' => 'admin.dashboard',
             'cashier' => 'kasir.board',
+            'barista' => 'barista.board',
             default => 'menu',
         };
     }

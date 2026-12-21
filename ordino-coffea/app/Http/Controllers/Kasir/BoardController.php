@@ -27,13 +27,12 @@ class BoardController extends Controller
         $live = Order::with('items')->whereNotIn('order_status', ['selesai', 'dibatalkan'])->orderBy('created_at')->get();
         $cols = [
             ['key' => 'pay', 'title' => 'Bayar di kasir', 'hint' => 'Belum dibayar. Terima tunai atau QRIS kedai dulu, baru pesanan masuk antrean racik.', 'btn' => 'Terima pembayaran', 'orders' => $live->where('payment_status', 'menunggu')->where('payment_method', 'cashier')],
-            ['key' => 'start', 'title' => 'Baru', 'hint' => 'Sudah dibayar. Mulai racik dari yang paling lama menunggu.', 'btn' => 'Mulai racik', 'orders' => $live->where('payment_status', 'lunas')->where('order_status', 'baru')->sortBy('paid_at')],
-            ['key' => 'ready', 'title' => 'Diracik', 'hint' => 'Tandai siap begitu semua item sudah jadi.', 'btn' => 'Tandai siap', 'orders' => $live->where('payment_status', 'lunas')->where('order_status', 'diracik')],
-            ['key' => 'done', 'title' => 'Siap', 'hint' => 'Tekan setelah diambil di kasir atau diantar ke meja.', 'btn' => 'Sudah diambil', 'orders' => $live->where('payment_status', 'lunas')->where('order_status', 'siap')],
+            ['key' => 'processing', 'title' => 'Dikerjakan barista', 'hint' => 'Pantau pesanan yang sudah diterima dan sedang diracik.', 'orders' => $live->where('payment_status', 'lunas')->filter(fn ($o) => in_array($o->order_status, ['baru', 'diterima', 'diracik'], true))],
+            ['key' => 'confirm', 'title' => 'Selesai diracik', 'hint' => 'Periksa pesanan, lalu beri tahu pelanggan bahwa pesanan siap.', 'btn' => 'Tandai siap & kabari pelanggan', 'orders' => $live->where('payment_status', 'lunas')->where('order_status', 'barista_selesai')],
+            ['key' => 'done', 'title' => 'Siap diambil / diantar', 'hint' => 'Tandai selesai setelah pesanan diserahkan.', 'btn' => 'Pesanan sudah diserahkan', 'orders' => $live->where('payment_status', 'lunas')->where('order_status', 'siap')],
         ];
-        $oldest = $cols[1]['orders']->first();
         $done = Order::where('order_status', 'selesai')->where('status_changed_at', '>=', today())->count();
-        return compact('cols', 'oldest', 'done');
+        return compact('cols', 'done');
     }
 
     public function pay(Request $r, Order $order, OrderService $svc)
@@ -45,7 +44,6 @@ class BoardController extends Controller
         return back()->with('flash', "Pembayaran #{$order->order_code} diterima, {$ch}.");
     }
 
-    public function start(Order $order, OrderService $svc) { $svc->advance($order, 'baru', 'diracik'); return back(); }
-    public function ready(Order $order, OrderService $svc) { $svc->advance($order, 'diracik', 'siap'); return back()->with('flash', "#{$order->order_code} siap. Pelanggan dikabari."); }
+    public function ready(Order $order, OrderService $svc) { $svc->advance($order, 'barista_selesai', 'siap'); return back()->with('flash', "#{$order->order_code} siap. Status pelanggan diperbarui."); }
     public function done(Order $order, OrderService $svc) { $svc->advance($order, 'siap', 'selesai'); return back(); }
 }

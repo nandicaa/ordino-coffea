@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Order extends Model
 {
     protected $guarded = ['id'];
-    protected $casts = ['arrival_at' => 'datetime', 'payment_expires_at' => 'datetime', 'paid_at' => 'datetime', 'status_changed_at' => 'datetime', 'receipt_emailed_at' => 'datetime', 'total_price' => 'integer'];
+    protected $casts = ['arrival_at' => 'datetime', 'payment_expires_at' => 'datetime', 'paid_at' => 'datetime', 'status_changed_at' => 'datetime', 'estimated_ready_at' => 'datetime', 'receipt_emailed_at' => 'datetime', 'total_price' => 'integer'];
 
     public function items() { return $this->hasMany(OrderItem::class); }
     public function customer() { return $this->belongsTo(Customer::class, 'customer_id'); }
@@ -19,7 +19,7 @@ class Order extends Model
 
     public function isPaid(): bool { return $this->payment_status === 'lunas'; }
 
-    /** Tahap gabungan untuk tampilan: menunggu, baru, diracik, siap, selesai, dibatalkan. */
+    /** Tahap gabungan untuk tampilan pelanggan, pembayaran menunggu atau tahap dapur aktif. */
     public function stage(): string
     {
         if ($this->order_status === 'dibatalkan') return 'dibatalkan';
@@ -30,14 +30,15 @@ class Order extends Model
     {
         return match ($this->stage()) {
             'menunggu' => $this->payment_method === 'cashier' ? 'Menunggu bayar di kasir' : 'Menunggu bayar',
-            'baru' => 'Dibayar, antre racik', 'diracik' => 'Diracik', 'siap' => 'Siap', 'selesai' => 'Selesai',
+            'baru' => 'Menunggu barista', 'diterima' => 'Diterima barista', 'diracik' => 'Sedang diracik',
+            'barista_selesai' => 'Menunggu konfirmasi kasir', 'siap' => 'Siap', 'selesai' => 'Selesai',
             'dibatalkan' => $this->payment_status === 'kedaluwarsa' ? 'Dibatalkan, waktu bayar habis' : 'Dibatalkan',
         };
     }
 
     public function stageTone(): string
     {
-        return ['menunggu' => 'car', 'baru' => 'ok', 'diracik' => 'car', 'siap' => 'ok', 'selesai' => 'mu', 'dibatalkan' => 'err'][$this->stage()];
+        return ['menunggu' => 'car', 'baru' => 'ok', 'diterima' => 'car', 'diracik' => 'car', 'barista_selesai' => 'car', 'siap' => 'ok', 'selesai' => 'mu', 'dibatalkan' => 'err'][$this->stage()];
     }
 
     public function howText(): string

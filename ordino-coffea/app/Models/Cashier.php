@@ -11,7 +11,7 @@ class Cashier extends Authenticatable
     use Notifiable, OrdinoAccount;
 
     protected $table = 'cashiers';
-    protected $fillable = ['name', 'email', 'photo', 'password', 'shift', 'phone', 'gender', 'birth_date', 'address', 'joined_at', 'is_active', 'must_change_password'];
+    protected $fillable = ['name', 'email', 'photo', 'password', 'shift', 'staff_role', 'phone', 'gender', 'birth_date', 'address', 'joined_at', 'is_active', 'must_change_password'];
     protected $hidden = ['password', 'remember_token'];
 
     protected function casts(): array

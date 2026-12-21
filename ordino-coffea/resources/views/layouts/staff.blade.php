@@ -7,7 +7,7 @@
 @php($u = auth()->user())
 @php($pending = \App\Models\Order::whereNotIn('order_status', ['selesai', 'dibatalkan'])->count())
 @php($resToday = \App\Models\Reservation::where('status', 'aktif')->whereDate('arrival_at', today())->count())
-@php($shift = $u->openShift())
+@php($shift = $u->isCashier() ? $u->openShift() : null)
 @php($icons = [
   'dashboard' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>',
   'menu' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>',
@@ -23,7 +23,7 @@
 <div class="staff-bar">
   <a class="brand" href="{{ route($u->homeRoute()) }}">@include('partials.logo')Ordino</a>
   <div class="row" style="gap:8px">
-    @if ($pending > 0)<a class="ghost sm" href="{{ route('kasir.board') }}" aria-label="{{ $pending }} pesanan aktif">Pesanan <span class="badge">{{ $pending }}</span></a>@endif
+    @if ($pending > 0)<a class="ghost sm" href="{{ route($u->isBarista() ? 'barista.board' : 'kasir.board') }}" aria-label="{{ $pending }} pesanan aktif">Pesanan <span class="badge">{{ $pending }}</span></a>@endif
     <button type="button" class="menu-toggle" data-side-toggle aria-controls="staff-side" aria-expanded="false" aria-label="Buka menu panel">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
     </button>
@@ -44,11 +44,16 @@
       {!! $link('admin.laporan', 'Laporan penjualan', 'report') !!}
       <p class="side-group">Panel kasir</p>
       {!! $link('kasir.board', 'Pesanan masuk', 'board', $pending) !!}
+      {!! $link('barista.board', 'Antrean racik', 'board', $pending) !!}
       {!! $link('kasir.meja', 'Meja & reservasi', 'table', $resToday) !!}
       {!! $link('kasir.shift', 'Shift & laporan', 'shift') !!}
       <a href="{{ route('chat.index') }}"><span class="nav-l">{!! $icons['chat'] !!}<span>Live Chat</span></span><span class="row" style="gap:6px"><span class="c-dot off" data-chat-dot></span><span class="badge" data-chat-unread hidden>0</span></span></a>
+    @elseif ($u->isBarista())
+      <p class="side-group">Barista</p>
+      {!! $link('barista.board', 'Antrean racik', 'board', $pending) !!}
+      <a href="{{ route('chat.index') }}"><span class="nav-l">{!! $icons['chat'] !!}<span>Live Chat</span></span><span class="row" style="gap:6px"><span class="c-dot off" data-chat-dot></span><span class="badge" data-chat-unread hidden>0</span></span></a>
     @else
-      <p class="side-group">Kasir dan barista</p>
+      <p class="side-group">Kasir</p>
       {!! $link('kasir.board', 'Pesanan masuk', 'board', $pending) !!}
       {!! $link('kasir.meja', 'Meja & reservasi', 'table', $resToday) !!}
       {!! $link('kasir.stok', 'Stok menu', 'stock') !!}
@@ -62,7 +67,7 @@
         </span>
         <div style="min-width:0">
           <b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ $u->name }}</b>
-          <div class="mute small">{{ $u->isAdmin() ? 'Pemilik kedai' : ($shift ? 'Shift dibuka ' . $shift->opened_at->format('H.i') : 'Shift belum dibuka') }}</div>
+          <div class="mute small">{{ $u->isAdmin() ? 'Pemilik kedai' : ($u->isBarista() ? 'Barista' : ($shift ? 'Shift dibuka ' . $shift->opened_at->format('H.i') : 'Shift belum dibuka')) }}</div>
         </div>
       </div>
       <div class="row" style="margin-top:8px"><a class="txt sm" href="{{ route('home') }}" style="padding:0;min-height:32px">Lihat website</a>

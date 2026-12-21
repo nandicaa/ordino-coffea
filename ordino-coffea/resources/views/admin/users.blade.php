@@ -27,9 +27,12 @@
     </div>
     <div class="row" style="gap:12px">
       @unless ($editing)
-      <div class="field" style="flex:1 1 130px"><label for="role">Peran</label><select id="role" name="role"><option value="cashier" @selected(old('role', 'cashier') === 'cashier')>Kasir/Barista</option><option value="admin" @selected(old('role') === 'admin')>Admin</option></select></div>
+      <div class="field" style="flex:1 1 130px"><label for="role">Peran</label><select id="role" name="role"><option value="cashier" @selected(old('role', 'cashier') === 'cashier')>Kasir</option><option value="barista" @selected(old('role') === 'barista')>Barista</option><option value="admin" @selected(old('role') === 'admin')>Admin</option></select></div>
       @endunless
-      @if (! $editing || $editType === 'cashier')
+      @if ($editing && in_array($editType, ['cashier', 'barista'], true))
+      <div class="field" style="flex:1 1 130px"><label for="staff_role">Peran staf</label><select id="staff_role" name="staff_role"><option value="cashier" @selected(old('staff_role', $editing->staff_role) === 'cashier')>Kasir</option><option value="barista" @selected(old('staff_role', $editing->staff_role) === 'barista')>Barista</option></select></div>
+      @endif
+      @if (! $editing || in_array($editType, ['cashier', 'barista'], true))
       <div class="field" style="flex:1 1 130px"><label for="shift">Shift</label><select id="shift" name="shift">@foreach (['Pagi', 'Sore', 'Malam'] as $sh)<option @selected(old('shift', $editing?->shift ?? 'Pagi') === $sh)>{{ $sh }}</option>@endforeach</select></div>
       @endif
     </div>
@@ -37,11 +40,11 @@
     <p class="small" style="color:var(--car);font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px">Biodata Staf</p>
     <div class="row" style="gap:12px">
       <div class="field" style="flex:1 1 140px"><label for="phone">No. HP / WhatsApp</label><input id="phone" name="phone" inputmode="tel" value="{{ old('phone', $editing?->phone) }}" placeholder="08xxxxxxxxxx"></div>
-      @if (! $editing || $editType === 'cashier')
+      @if (! $editing || in_array($editType, ['cashier', 'barista'], true))
       <div class="field" style="flex:1 1 130px"><label for="gender">Jenis kelamin</label><select id="gender" name="gender"><option value="">Pilih</option><option value="Laki-laki" @selected(old('gender', $editing?->gender) === 'Laki-laki')>Laki-laki</option><option value="Perempuan" @selected(old('gender', $editing?->gender) === 'Perempuan')>Perempuan</option></select></div>
       @endif
     </div>
-    @if (! $editing || $editType === 'cashier')
+    @if (! $editing || in_array($editType, ['cashier', 'barista'], true))
     <div class="row" style="gap:12px">
       <div class="field" style="flex:1 1 140px"><label for="birth_date">Tanggal lahir</label><input id="birth_date" name="birth_date" type="date" value="{{ old('birth_date', $editing?->birth_date?->format('Y-m-d')) }}"></div>
       <div class="field" style="flex:1 1 140px"><label for="joined_at">Tanggal bergabung</label><input id="joined_at" name="joined_at" type="date" value="{{ old('joined_at', $editing?->joined_at?->format('Y-m-d') ?? now()->toDateString()) }}"></div>

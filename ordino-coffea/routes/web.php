@@ -8,6 +8,7 @@
 
 use App\Http\Controllers;
 use App\Http\Controllers\Admin;
+use App\Http\Controllers\Barista;
 use App\Http\Controllers\Kasir;
 use Illuminate\Support\Facades\Route;
 
@@ -75,7 +76,6 @@ Route::middleware('auth:admin,cashier,customer')->group(function () {
         Route::get('/', [Kasir\BoardController::class, 'index'])->name('board');
         Route::get('/papan', [Kasir\BoardController::class, 'partial'])->name('board.partial');
         Route::post('/pesanan/{order}/bayar', [Kasir\BoardController::class, 'pay'])->name('order.pay');
-        Route::post('/pesanan/{order}/racik', [Kasir\BoardController::class, 'start'])->name('order.start');
         Route::post('/pesanan/{order}/siap', [Kasir\BoardController::class, 'ready'])->name('order.ready');
         Route::post('/pesanan/{order}/selesai', [Kasir\BoardController::class, 'done'])->name('order.done');
         Route::get('/meja', [Kasir\TableController::class, 'index'])->name('meja');
@@ -87,6 +87,14 @@ Route::middleware('auth:admin,cashier,customer')->group(function () {
         Route::get('/shift', [Kasir\ShiftController::class, 'show'])->name('shift');
         Route::post('/shift/tutup', [Kasir\ShiftController::class, 'close'])->name('shift.close');
         Route::get('/shift/{shift}/pdf', [Kasir\ShiftController::class, 'pdf'])->name('shift.pdf');
+    });
+
+    Route::middleware('role:barista,admin')->prefix('barista')->name('barista.')->group(function () {
+        Route::get('/', [Barista\BoardController::class, 'index'])->name('board');
+        Route::get('/papan', [Barista\BoardController::class, 'partial'])->name('board.partial');
+        Route::post('/pesanan/{order}/terima', [Barista\BoardController::class, 'accept'])->name('order.accept');
+        Route::post('/pesanan/{order}/proses', [Barista\BoardController::class, 'start'])->name('order.start');
+        Route::post('/pesanan/{order}/selesai', [Barista\BoardController::class, 'finish'])->name('order.finish');
     });
 
     // Admin
@@ -111,9 +119,9 @@ Route::middleware('auth:admin,cashier,customer')->group(function () {
         Route::get('/meja/{table}/qr.svg', [Admin\TableController::class, 'tableQr'])->name('meja.qr.table');
         Route::get('/pengguna', [Admin\UserController::class, 'index'])->name('users');
         Route::post('/pengguna', [Admin\UserController::class, 'store'])->name('users.store');
-        Route::put('/pengguna/{type}/{id}', [Admin\UserController::class, 'update'])->whereIn('type', ['admin', 'cashier'])->name('users.update');
-        Route::post('/pengguna/{type}/{id}/aktif', [Admin\UserController::class, 'toggle'])->whereIn('type', ['admin', 'cashier', 'customer'])->name('users.toggle');
-        Route::delete('/pengguna/{type}/{id}', [Admin\UserController::class, 'destroy'])->whereIn('type', ['admin', 'cashier', 'customer'])->name('users.destroy');
+        Route::put('/pengguna/{type}/{id}', [Admin\UserController::class, 'update'])->whereIn('type', ['admin', 'cashier', 'barista'])->name('users.update');
+        Route::post('/pengguna/{type}/{id}/aktif', [Admin\UserController::class, 'toggle'])->whereIn('type', ['admin', 'cashier', 'barista', 'customer'])->name('users.toggle');
+        Route::delete('/pengguna/{type}/{id}', [Admin\UserController::class, 'destroy'])->whereIn('type', ['admin', 'cashier', 'barista', 'customer'])->name('users.destroy');
         Route::get('/laporan', [Admin\ReportController::class, 'index'])->name('laporan');
         Route::get('/laporan/excel', [Admin\ReportController::class, 'excel'])->name('laporan.excel');
         Route::get('/laporan/pdf', [Admin\ReportController::class, 'pdf'])->name('laporan.pdf');
