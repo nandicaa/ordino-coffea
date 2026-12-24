@@ -14,9 +14,10 @@ class DatabaseSeeder extends Seeder
     /** Data bersih: akun admin, kasir & barista (tanpa pelanggan/transaksi dummy), menu berfoto asli, meja, dan pengaturan. */
     public function run(): void
     {
-        Admin::firstOrCreate(['email' => env('ADMIN_EMAIL') ?: 'admin@gmail.com'], [
+        Admin::updateOrCreate(['email' => env('ADMIN_EMAIL') ?: 'admin@gmail.com'], [
             'name' => 'Admin Ordino',
             'password' => env('ADMIN_PASSWORD') ?: 'admin123',
+            'is_active' => true,
             'must_change_password' => false,
         ]);
 

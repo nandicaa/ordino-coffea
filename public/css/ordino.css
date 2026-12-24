@@ -390,7 +390,7 @@ form.inline{display:inline}
 .inbox-view.compact .inbox-list{padding:10px 12px;gap:6px}
 .inbox-row{width:100%;text-align:left;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:13px;border:1px solid rgba(246,239,230,.09);background:rgba(38,31,27,.75);color:var(--ink);cursor:pointer;font:inherit;transition:all .15s}
 .inbox-row:hover{border-color:var(--car);background:rgba(48,39,33,.95);transform:translateY(-1px)}
-.inbox-av{width:38px;height:38px;border-radius:11px;flex:none;display:inline-grid;place-items:center;font:700 13px 'Plus Jakarta Sans',sans-serif;background:rgba(229,169,110,.15);color:var(--car);border:1px solid rgba(229,169,110,.32)}
+.inbox-av{position:relative;width:38px;height:38px;border-radius:11px;flex:none;display:inline-grid;place-items:center;font:700 13px 'Plus Jakarta Sans',sans-serif;background:rgba(229,169,110,.15);color:var(--car);border:1px solid rgba(229,169,110,.32);overflow:hidden}
 .inbox-main{flex:1;min-width:0;display:grid;gap:3px}
 .inbox-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .inbox-preview{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -398,17 +398,17 @@ form.inline{display:inline}
 .inbox-cnt{font:700 11px 'JetBrains Mono',monospace;padding:2px 8px;border-radius:999px;background:rgba(229,169,110,.16);color:var(--car);border:1px solid rgba(229,169,110,.32)}
 
 /* Profile Avatars & Upload Preview */
-.av-circle{width:40px;height:40px;border-radius:50%;flex:none;display:inline-grid;place-items:center;overflow:hidden;font:700 13px 'Plus Jakarta Sans',sans-serif;background:rgba(229,169,110,.16);color:var(--car);border:1.5px solid rgba(229,169,110,.35)}
+.av-circle{position:relative;width:40px;height:40px;border-radius:50%;flex:none;display:inline-grid;place-items:center;overflow:hidden;font:700 13px 'Plus Jakarta Sans',sans-serif;background:rgba(229,169,110,.16);color:var(--car);border:1.5px solid rgba(229,169,110,.35)}
 .av-circle.sm{width:36px;height:36px;font-size:12px}
 .av-circle.xs{width:32px;height:32px;font-size:11px}
-.av-circle img,.av-preview img,.inbox-av img,.chat-msg-av img{width:100%;height:100%;object-fit:cover;display:block}
+.av-circle img,.av-preview img,.inbox-av img,.chat-msg-av img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center top;display:block}
 .av-upload{display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.18)}
-.av-preview{width:56px;height:56px;border-radius:50%;flex:none;display:inline-grid;place-items:center;overflow:hidden;font:700 16px 'Plus Jakarta Sans',sans-serif;background:rgba(229,169,110,.15);color:var(--car);border:1.5px solid rgba(229,169,110,.4)}
+.av-preview{position:relative;width:56px;height:56px;border-radius:50%;flex:none;display:inline-grid;place-items:center;overflow:hidden;font:700 16px 'Plus Jakarta Sans',sans-serif;background:rgba(229,169,110,.15);color:var(--car);border:1.5px solid rgba(229,169,110,.4)}
 .av-upload-ctrl{flex:1;min-width:0}
 .av-upload-ctrl input[type=file]{padding:6px 8px;min-height:38px;font-size:13px}
 .inbox-av{overflow:hidden}
-.chat-msg-av{width:24px;height:24px;border-radius:50%;flex:none;display:inline-grid;place-items:center;overflow:hidden;font:700 10px 'Plus Jakarta Sans',sans-serif;background:rgba(229,169,110,.16);color:var(--car);border:1px solid rgba(229,169,110,.3)}
-.member-av{width:18px;height:18px;border-radius:50%;object-fit:cover;flex:none}
+.chat-msg-av{position:relative;width:24px;height:24px;border-radius:50%;flex:none;display:inline-grid;place-items:center;overflow:hidden;font:700 10px 'Plus Jakarta Sans',sans-serif;background:rgba(229,169,110,.16);color:var(--car);border:1px solid rgba(229,169,110,.3)}
+.member-av{width:18px;height:18px;border-radius:50%;object-fit:cover;object-position:center top;flex:none}
 .lounge-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:700;border:1px solid var(--line)}
 .lounge-pill.on{color:var(--ok);background:rgba(137,199,150,.1);border-color:rgba(137,199,150,.38)}
 .lounge-pill.off{color:var(--err);background:rgba(240,133,114,.1);border-color:rgba(240,133,114,.38)}
