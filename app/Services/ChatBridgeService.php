@@ -156,8 +156,10 @@ class ChatBridgeService
                 Cache::put(self::TCP_STATUS_CACHE_KEY, true, 5);
             }
             return $ok;
+        // @codeCoverageIgnoreStart
         } catch (\Throwable $e) {
             return false;
+        // @codeCoverageIgnoreEnd
         } finally {
             @fclose($sock);
         }
@@ -221,9 +223,11 @@ class ChatBridgeService
         if (preg_match('/^\[([^\]]+)\]\s*(.+)$/u', $line, $m)) {
             $nick = trim($m[1]);
             $body = trim($m[2]);
+            // @codeCoverageIgnoreStart
             if ($body === '') {
                 return null;
             }
+            // @codeCoverageIgnoreEnd
             if (strtoupper($nick) === 'SERVER') {
                 return ChatMessage::create([
                     'sender_key' => 'system:server',

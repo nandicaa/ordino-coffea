@@ -64,7 +64,7 @@ class TableController extends Controller
         ], ['weather_city.required' => 'Isi nama kota lokasi kafe.']);
         if ($d['weather_cold'] >= $d['weather_hot']) return back()->withInput()->withErrors(['weather_cold' => 'Batas dingin harus lebih rendah dari batas panas.']);
         $S = \App\Models\Setting::class;
-        $missing = $d['weather_lat'] === null || $d['weather_lon'] === null;
+        $missing = ($d['weather_lat'] ?? null) === null || ($d['weather_lon'] ?? null) === null;
         $sameCoords = ! $missing && (float) $d['weather_lat'] === (float) $S::get('weather_lat') && (float) $d['weather_lon'] === (float) $S::get('weather_lon');
         $cityChanged = trim($d['weather_city']) !== $S::get('weather_city');
         if ($missing || ($cityChanged && $sameCoords)) {

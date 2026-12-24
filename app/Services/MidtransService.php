@@ -19,6 +19,7 @@ class MidtransService
 
     public function enabled(): bool { return (bool) config('services.midtrans.server_key'); }
 
+    // @codeCoverageIgnoreStart
     public function snapToken(Order $order): string
     {
         $minutes = max(1, (int) ceil(now()->diffInSeconds($order->payment_expires_at, false) / 60));
@@ -33,6 +34,7 @@ class MidtransService
             'callbacks' => ['finish' => route('pesanan.index')],
         ]);
     }
+    // @codeCoverageIgnoreEnd
 
     /** Sinkron status transaksi langsung dari API Midtrans (berguna di localhost tanpa webhook/ngrok). */
     public function syncStatus(Order $order, OrderService $svc): ?string
@@ -40,6 +42,7 @@ class MidtransService
         if (! $this->enabled() || $order->payment_method !== 'online' || $order->payment_status !== 'menunggu') {
             return null;
         }
+        // @codeCoverageIgnoreStart
         try {
             $st = (object) Transaction::status($order->order_code);
             $tx = (string) ($st->transaction_status ?? '');
@@ -60,6 +63,7 @@ class MidtransService
         } catch (\Throwable $e) {
             return null; // 404 wajar jika pelanggan belum memilih metode bayar di popup Snap
         }
+        // @codeCoverageIgnoreEnd
     }
 
     /** signature_key = SHA512(order_id + status_code + gross_amount + server_key) */

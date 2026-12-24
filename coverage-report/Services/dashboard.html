@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for E:\Codingan\Proyek 2 clone\ordino-coffea\app\Services</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../_css/bootstrap.min.css?v=11.0.12" rel="stylesheet" type="text/css">
+  <link href="../_css/nv.d3.min.css?v=11.0.12" rel="stylesheet" type="text/css">
+  <link href="../_css/style.css?v=11.0.12" rel="stylesheet" type="text/css">
+  <link href="../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../index.html">E:\Codingan\Proyek 2 clone\ordino-coffea\app</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Services</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="TcpChatServer.php.html#259"><abbr title="App\Services\TcpChatServer::handleClientLine">handleClientLine</abbr></a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="TcpChatServer.php.html#152"><abbr title="App\Services\TcpChatServer::broadcast">broadcast</abbr></a></td><td class="text-right">69%</td></tr>
+       <tr><td><a href="TcpChatServer.php.html#336"><abbr title="App\Services\TcpChatServer::extractNickname">extractNickname</abbr></a></td><td class="text-right">85%</td></tr>
+       <tr><td><a href="TcpChatServer.php.html#350"><abbr title="App\Services\TcpChatServer::touchHeartbeat">touchHeartbeat</abbr></a></td><td class="text-right">87%</td></tr>
+       <tr><td><a href="TcpChatServer.php.html#367"><abbr title="App\Services\TcpChatServer::writeLog">writeLog</abbr></a></td><td class="text-right">87%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="TcpChatServer.php.html#259"><abbr title="App\Services\TcpChatServer::handleClientLine">handleClientLine</abbr></a></td><td class="text-right">8</td></tr>
+       <tr><td><a href="TcpChatServer.php.html#152"><abbr title="App\Services\TcpChatServer::broadcast">broadcast</abbr></a></td><td class="text-right">8</td></tr>
+       <tr><td><a href="TcpChatServer.php.html#336"><abbr title="App\Services\TcpChatServer::extractNickname">extractNickname</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="TcpChatServer.php.html#350"><abbr title="App\Services\TcpChatServer::touchHeartbeat">touchHeartbeat</abbr></a></td><td class="text-right">4</td></tr>
+       <tr><td><a href="TcpChatServer.php.html#367"><abbr title="App\Services\TcpChatServer::writeLog">writeLog</abbr></a></td><td class="text-right">3</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 11.0.12</a> using <a href="https://www.php.net/" target="_top">PHP 8.5.13</a> and <a href="https://phpunit.de/">PHPUnit 11.5.58</a> at Thu Dec 24 14:15:13 WIB 2026.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../_js/jquery.min.js?v=11.0.12" type="text/javascript"></script>
+  <script src="../_js/d3.min.js?v=11.0.12" type="text/javascript"></script>
+  <script src="../_js/nv.d3.min.js?v=11.0.12" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([0,0,0,0,0,0,0,0,0,0,1,9], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([0,0,0,0,0,0,0,2,0,3,5,99], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[100,78,"<a href=\"ChatBotService.php.html#30\">App\\Services\\ChatBotService<\/a>"],[100,47,"<a href=\"ChatBridgeService.php.html#13\">App\\Services\\ChatBridgeService<\/a>"],[100,37,"<a href=\"CoffeeMatcherService.php.html#13\">App\\Services\\CoffeeMatcherService<\/a>"],[100,29,"<a href=\"LoyaltyService.php.html#22\">App\\Services\\LoyaltyService<\/a>"],[100,16,"<a href=\"MidtransService.php.html#10\">App\\Services\\MidtransService<\/a>"],[100,56,"<a href=\"OrderService.php.html#23\">App\\Services\\OrderService<\/a>"],[100,12,"<a href=\"ReportService.php.html#10\">App\\Services\\ReportService<\/a>"],[100,14,"<a href=\"ReservationService.php.html#13\">App\\Services\\ReservationService<\/a>"],[90.3409090909091,80,"<a href=\"TcpChatServer.php.html#18\">App\\Services\\TcpChatServer<\/a>"],[100,66,"<a href=\"WeatherService.php.html#18\">App\\Services\\WeatherService<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[100,1,"<a href=\"ChatBotService.php.html#51\">App\\Services\\ChatBotService::enabled<\/a>"],[100,1,"<a href=\"ChatBotService.php.html#54\">App\\Services\\ChatBotService::isForBot<\/a>"],[100,1,"<a href=\"ChatBotService.php.html#60\">App\\Services\\ChatBotService::wantsStaff<\/a>"],[100,1,"<a href=\"ChatBotService.php.html#67\">App\\Services\\ChatBotService::wantsBot<\/a>"],[100,6,"<a href=\"ChatBotService.php.html#77\">App\\Services\\ChatBotService::threadMode<\/a>"],[100,1,"<a href=\"ChatBotService.php.html#94\">App\\Services\\ChatBotService::greetingPayload<\/a>"],[100,8,"<a href=\"ChatBotService.php.html#110\">App\\Services\\ChatBotService::connectToStaff<\/a>"],[100,1,"<a href=\"ChatBotService.php.html#139\">App\\Services\\ChatBotService::backToBot<\/a>"],[100,1,"<a href=\"ChatBotService.php.html#144\">App\\Services\\ChatBotService::marker<\/a>"],[100,1,"<a href=\"ChatBotService.php.html#153\">App\\Services\\ChatBotService::stripMention<\/a>"],[100,16,"<a href=\"ChatBotService.php.html#162\">App\\Services\\ChatBotService::answer<\/a>"],[100,1,"<a href=\"ChatBotService.php.html#208\">App\\Services\\ChatBotService::rules<\/a>"],[100,1,"<a href=\"ChatBotService.php.html#213\">App\\Services\\ChatBotService::intro<\/a>"],[100,2,"<a href=\"ChatBotService.php.html#219\">App\\Services\\ChatBotService::hours<\/a>"],[100,1,"<a href=\"ChatBotService.php.html#226\">App\\Services\\ChatBotService::reservation<\/a>"],[100,2,"<a href=\"ChatBotService.php.html#233\">App\\Services\\ChatBotService::stamps<\/a>"],[100,4,"<a href=\"ChatBotService.php.html#240\">App\\Services\\ChatBotService::recommendation<\/a>"],[100,8,"<a href=\"ChatBotService.php.html#253\">App\\Services\\ChatBotService::orderStatus<\/a>"],[100,5,"<a href=\"ChatBotService.php.html#274\">App\\Services\\ChatBotService::describe<\/a>"],[100,2,"<a href=\"ChatBotService.php.html#285\">App\\Services\\ChatBotService::handoff<\/a>"],[100,1,"<a href=\"ChatBotService.php.html#294\">App\\Services\\ChatBotService::umumHandoffText<\/a>"],[100,12,"<a href=\"ChatBotService.php.html#300\">App\\Services\\ChatBotService::gemini<\/a>"],[100,1,"<a href=\"ChatBotService.php.html#347\">App\\Services\\ChatBotService::reply<\/a>"],[100,1,"<a href=\"ChatBridgeService.php.html#18\">App\\Services\\ChatBridgeService::host<\/a>"],[100,1,"<a href=\"ChatBridgeService.php.html#23\">App\\Services\\ChatBridgeService::port<\/a>"],[100,1,"<a href=\"ChatBridgeService.php.html#28\">App\\Services\\ChatBridgeService::timeout<\/a>"],[100,1,"<a href=\"ChatBridgeService.php.html#34\">App\\Services\\ChatBridgeService::wire<\/a>"],[100,6,"<a href=\"ChatBridgeService.php.html#41\">App\\Services\\ChatBridgeService::formatOutgoing<\/a>"],[100,1,"<a href=\"ChatBridgeService.php.html#59\">App\\Services\\ChatBridgeService::isBridgeActive<\/a>"],[100,4,"<a href=\"ChatBridgeService.php.html#65\">App\\Services\\ChatBridgeService::probeTcp<\/a>"],[100,6,"<a href=\"ChatBridgeService.php.html#91\">App\\Services\\ChatBridgeService::status<\/a>"],[100,4,"<a href=\"ChatBridgeService.php.html#116\">App\\Services\\ChatBridgeService::pushMessage<\/a>"],[100,4,"<a href=\"ChatBridgeService.php.html#132\">App\\Services\\ChatBridgeService::sendDirect<\/a>"],[100,18,"<a href=\"ChatBridgeService.php.html#172\">App\\Services\\ChatBridgeService::ingestTcpLine<\/a>"],[100,18,"<a href=\"CoffeeMatcherService.php.html#61\">App\\Services\\CoffeeMatcherService::recommend<\/a>"],[100,8,"<a href=\"CoffeeMatcherService.php.html#121\">App\\Services\\CoffeeMatcherService::suggestOptions<\/a>"],[100,10,"<a href=\"CoffeeMatcherService.php.html#136\">App\\Services\\CoffeeMatcherService::buildReason<\/a>"],[100,1,"<a href=\"CoffeeMatcherService.php.html#153\">App\\Services\\CoffeeMatcherService::pct<\/a>"],[100,1,"<a href=\"LoyaltyService.php.html#24\">App\\Services\\LoyaltyService::enabled<\/a>"],[100,1,"<a href=\"LoyaltyService.php.html#25\">App\\Services\\LoyaltyService::minSpend<\/a>"],[100,1,"<a href=\"LoyaltyService.php.html#26\">App\\Services\\LoyaltyService::target<\/a>"],[100,2,"<a href=\"LoyaltyService.php.html#27\">App\\Services\\LoyaltyService::rewardType<\/a>"],[100,1,"<a href=\"LoyaltyService.php.html#28\">App\\Services\\LoyaltyService::rewardValue<\/a>"],[100,1,"<a href=\"LoyaltyService.php.html#29\">App\\Services\\LoyaltyService::voucherDays<\/a>"],[100,2,"<a href=\"LoyaltyService.php.html#31\">App\\Services\\LoyaltyService::rewardLabel<\/a>"],[100,1,"<a href=\"LoyaltyService.php.html#37\">App\\Services\\LoyaltyService::card<\/a>"],[100,2,"<a href=\"LoyaltyService.php.html#55\">App\\Services\\LoyaltyService::qualifies<\/a>"],[100,3,"<a href=\"LoyaltyService.php.html#64\">App\\Services\\LoyaltyService::discountFor<\/a>"],[100,8,"<a href=\"LoyaltyService.php.html#77\">App\\Services\\LoyaltyService::award<\/a>"],[100,3,"<a href=\"LoyaltyService.php.html#97\">App\\Services\\LoyaltyService::redeemFullCard<\/a>"],[100,2,"<a href=\"LoyaltyService.php.html#112\">App\\Services\\LoyaltyService::release<\/a>"],[100,1,"<a href=\"LoyaltyService.php.html#119\">App\\Services\\LoyaltyService::newCode<\/a>"],[100,1,"<a href=\"MidtransService.php.html#12\">App\\Services\\MidtransService::__construct<\/a>"],[100,1,"<a href=\"MidtransService.php.html#20\">App\\Services\\MidtransService::enabled<\/a>"],[100,2,"<a href=\"MidtransService.php.html#23\">App\\Services\\MidtransService::snapToken<\/a>"],[100,10,"<a href=\"MidtransService.php.html#40\">App\\Services\\MidtransService::syncStatus<\/a>"],[100,2,"<a href=\"MidtransService.php.html#70\">App\\Services\\MidtransService::validSignature<\/a>"],[100,19,"<a href=\"OrderService.php.html#31\">App\\Services\\OrderService::createFromCart<\/a>"],[100,13,"<a href=\"OrderService.php.html#94\">App\\Services\\OrderService::markPaid<\/a>"],[100,3,"<a href=\"OrderService.php.html#126\">App\\Services\\OrderService::emailReceipt<\/a>"],[100,1,"<a href=\"OrderService.php.html#140\">App\\Services\\OrderService::advance<\/a>"],[100,4,"<a href=\"OrderService.php.html#147\">App\\Services\\OrderService::estimateMinutes<\/a>"],[100,3,"<a href=\"OrderService.php.html#160\">App\\Services\\OrderService::accept<\/a>"],[100,3,"<a href=\"OrderService.php.html#167\">App\\Services\\OrderService::startPrep<\/a>"],[100,2,"<a href=\"OrderService.php.html#176\">App\\Services\\OrderService::extendPrep<\/a>"],[100,1,"<a href=\"OrderService.php.html#184\">App\\Services\\OrderService::finishPrep<\/a>"],[100,1,"<a href=\"OrderService.php.html#190\">App\\Services\\OrderService::notifyCustomer<\/a>"],[100,2,"<a href=\"OrderService.php.html#195\">App\\Services\\OrderService::fail<\/a>"],[100,2,"<a href=\"OrderService.php.html#203\">App\\Services\\OrderService::complete<\/a>"],[100,2,"<a href=\"OrderService.php.html#213\">App\\Services\\OrderService::autoCancel<\/a>"],[100,1,"<a href=\"ReportService.php.html#12\">App\\Services\\ReportService::paid<\/a>"],[100,3,"<a href=\"ReportService.php.html#18\">App\\Services\\ReportService::top<\/a>"],[100,3,"<a href=\"ReportService.php.html#26\">App\\Services\\ReportService::summary<\/a>"],[100,5,"<a href=\"ReportService.php.html#45\">App\\Services\\ReportService::range<\/a>"],[100,2,"<a href=\"ReservationService.php.html#19\">App\\Services\\ReservationService::slots<\/a>"],[100,1,"<a href=\"ReservationService.php.html#29\">App\\Services\\ReservationService::freeTables<\/a>"],[100,7,"<a href=\"ReservationService.php.html#42\">App\\Services\\ReservationService::availability<\/a>"],[100,2,"<a href=\"ReservationService.php.html#68\">App\\Services\\ReservationService::create<\/a>"],[100,2,"<a href=\"ReservationService.php.html#80\">App\\Services\\ReservationService::validSlot<\/a>"],[100,1,"<a href=\"TcpChatServer.php.html#35\">App\\Services\\TcpChatServer::__construct<\/a>"],[100,1,"<a href=\"TcpChatServer.php.html#43\">App\\Services\\TcpChatServer::onLog<\/a>"],[100,2,"<a href=\"TcpChatServer.php.html#49\">App\\Services\\TcpChatServer::isRunning<\/a>"],[100,2,"<a href=\"TcpChatServer.php.html#54\">App\\Services\\TcpChatServer::port<\/a>"],[100,2,"<a href=\"TcpChatServer.php.html#59\">App\\Services\\TcpChatServer::logFilePath<\/a>"],[100,2,"<a href=\"TcpChatServer.php.html#65\">App\\Services\\TcpChatServer::clientsSnapshot<\/a>"],[95.83333333333334,3,"<a href=\"TcpChatServer.php.html#75\">App\\Services\\TcpChatServer::start<\/a>"],[100,10,"<a href=\"TcpChatServer.php.html#116\">App\\Services\\TcpChatServer::tick<\/a>"],[69.23076923076923,7,"<a href=\"TcpChatServer.php.html#152\">App\\Services\\TcpChatServer::broadcast<\/a>"],[94.44444444444444,8,"<a href=\"TcpChatServer.php.html#177\">App\\Services\\TcpChatServer::stop<\/a>"],[100,4,"<a href=\"TcpChatServer.php.html#211\">App\\Services\\TcpChatServer::acceptPendingClients<\/a>"],[92.85714285714286,9,"<a href=\"TcpChatServer.php.html#233\">App\\Services\\TcpChatServer::readFromClient<\/a>"],[66.66666666666666,7,"<a href=\"TcpChatServer.php.html#259\">App\\Services\\TcpChatServer::handleClientLine<\/a>"],[92.3076923076923,6,"<a href=\"TcpChatServer.php.html#288\">App\\Services\\TcpChatServer::disconnectClient<\/a>"],[92.3076923076923,3,"<a href=\"TcpChatServer.php.html#314\">App\\Services\\TcpChatServer::flushWebOutbox<\/a>"],[85.71428571428571,6,"<a href=\"TcpChatServer.php.html#336\">App\\Services\\TcpChatServer::extractNickname<\/a>"],[87.5,4,"<a href=\"TcpChatServer.php.html#350\">App\\Services\\TcpChatServer::touchHeartbeat<\/a>"],[87.5,3,"<a href=\"TcpChatServer.php.html#367\">App\\Services\\TcpChatServer::writeLog<\/a>"],[100,1,"<a href=\"WeatherService.php.html#44\">App\\Services\\WeatherService::enabled<\/a>"],[100,2,"<a href=\"WeatherService.php.html#45\">App\\Services\\WeatherService::city<\/a>"],[100,6,"<a href=\"WeatherService.php.html#50\">App\\Services\\WeatherService::current<\/a>"],[100,4,"<a href=\"WeatherService.php.html#78\">App\\Services\\WeatherService::serveLabel<\/a>"],[100,6,"<a href=\"WeatherService.php.html#88\">App\\Services\\WeatherService::why<\/a>"],[100,5,"<a href=\"WeatherService.php.html#99\">App\\Services\\WeatherService::fetch<\/a>"],[100,9,"<a href=\"WeatherService.php.html#115\">App\\Services\\WeatherService::classify<\/a>"],[100,14,"<a href=\"WeatherService.php.html#125\">App\\Services\\WeatherService::label<\/a>"],[100,3,"<a href=\"WeatherService.php.html#144\">App\\Services\\WeatherService::recommend<\/a>"],[100,11,"<a href=\"WeatherService.php.html#159\">App\\Services\\WeatherService::reason<\/a>"],[100,4,"<a href=\"WeatherService.php.html#173\">App\\Services\\WeatherService::geocode<\/a>"],[100,1,"<a href=\"WeatherService.php.html#184\">App\\Services\\WeatherService::forget<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

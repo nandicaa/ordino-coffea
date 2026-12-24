@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for E:\Codingan\Proyek 2 clone\ordino-coffea\app\Http</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="../_css/bootstrap.min.css?v=11.0.12" rel="stylesheet" type="text/css">
+  <link href="../_css/nv.d3.min.css?v=11.0.12" rel="stylesheet" type="text/css">
+  <link href="../_css/style.css?v=11.0.12" rel="stylesheet" type="text/css">
+  <link href="../_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="../index.html">E:\Codingan\Proyek 2 clone\ordino-coffea\app</a></li>
+         <li class="breadcrumb-item"><a href="index.html">Http</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Controllers/ChatController.php.html#848"><abbr title="App\Http\Controllers\ChatController::typing">typing</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/ChatController.php.html#856"><abbr title="App\Http\Controllers\ChatController::nickname">nickname</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Controllers/ChatController.php.html#823"><abbr title="App\Http\Controllers\ChatController::canAccessMessage">canAccessMessage</abbr></a></td><td class="text-right">64%</td></tr>
+       <tr><td><a href="Controllers/ChatController.php.html#109"><abbr title="App\Http\Controllers\ChatController::isCashierInvited">isCashierInvited</abbr></a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="Controllers/ChatController.php.html#159"><abbr title="App\Http\Controllers\ChatController::listCashierDmThreads">listCashierDmThreads</abbr></a></td><td class="text-right">70%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Controllers/ChatController.php.html#823"><abbr title="App\Http\Controllers\ChatController::canAccessMessage">canAccessMessage</abbr></a></td><td class="text-right">22</td></tr>
+       <tr><td><a href="Controllers/ChatController.php.html#856"><abbr title="App\Http\Controllers\ChatController::nickname">nickname</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Controllers/ChatController.php.html#159"><abbr title="App\Http\Controllers\ChatController::listCashierDmThreads">listCashierDmThreads</abbr></a></td><td class="text-right">4</td></tr>
+       <tr><td><a href="Controllers/ChatController.php.html#109"><abbr title="App\Http\Controllers\ChatController::isCashierInvited">isCashierInvited</abbr></a></td><td class="text-right">2</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 11.0.12</a> using <a href="https://www.php.net/" target="_top">PHP 8.5.13</a> and <a href="https://phpunit.de/">PHPUnit 11.5.58</a> at Thu Dec 24 14:15:13 WIB 2026.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="../_js/jquery.min.js?v=11.0.12" type="text/javascript"></script>
+  <script src="../_js/d3.min.js?v=11.0.12" type="text/javascript"></script>
+  <script src="../_js/nv.d3.min.js?v=11.0.12" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([0,0,0,0,0,0,0,0,0,0,1,25], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([2,0,0,0,0,0,0,2,1,0,5,111], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[100,8,"<a href=\"Controllers\/AccountController.php.html#9\">App\\Http\\Controllers\\AccountController<\/a>"],[100,5,"<a href=\"Controllers\/Admin\/DashboardController.php.html#11\">App\\Http\\Controllers\\Admin\\DashboardController<\/a>"],[100,10,"<a href=\"Controllers\/Admin\/IngredientController.php.html#12\">App\\Http\\Controllers\\Admin\\IngredientController<\/a>"],[100,3,"<a href=\"Controllers\/Admin\/LoyaltyController.php.html#15\">App\\Http\\Controllers\\Admin\\LoyaltyController<\/a>"],[100,23,"<a href=\"Controllers\/Admin\/ProductController.php.html#13\">App\\Http\\Controllers\\Admin\\ProductController<\/a>"],[100,9,"<a href=\"Controllers\/Admin\/ReportController.php.html#13\">App\\Http\\Controllers\\Admin\\ReportController<\/a>"],[100,28,"<a href=\"Controllers\/Admin\/TableController.php.html#13\">App\\Http\\Controllers\\Admin\\TableController<\/a>"],[100,37,"<a href=\"Controllers\/Admin\/UserController.php.html#15\">App\\Http\\Controllers\\Admin\\UserController<\/a>"],[100,27,"<a href=\"Controllers\/AuthController.php.html#15\">App\\Http\\Controllers\\AuthController<\/a>"],[100,13,"<a href=\"Controllers\/Barista\/BoardController.php.html#11\">App\\Http\\Controllers\\Barista\\BoardController<\/a>"],[100,12,"<a href=\"Controllers\/CartController.php.html#9\">App\\Http\\Controllers\\CartController<\/a>"],[93.97590361445783,187,"<a href=\"Controllers\/ChatController.php.html#24\">App\\Http\\Controllers\\ChatController<\/a>"],[100,20,"<a href=\"Controllers\/CheckoutController.php.html#16\">App\\Http\\Controllers\\CheckoutController<\/a>"],[100,0,"<a href=\"Controllers\/Controller.php.html#5\">App\\Http\\Controllers\\Controller<\/a>"],[100,2,"<a href=\"Controllers\/HomeController.php.html#8\">App\\Http\\Controllers\\HomeController<\/a>"],[100,15,"<a href=\"Controllers\/Kasir\/BoardController.php.html#10\">App\\Http\\Controllers\\Kasir\\BoardController<\/a>"],[100,10,"<a href=\"Controllers\/Kasir\/ShiftController.php.html#12\">App\\Http\\Controllers\\Kasir\\ShiftController<\/a>"],[100,4,"<a href=\"Controllers\/Kasir\/StockController.php.html#11\">App\\Http\\Controllers\\Kasir\\StockController<\/a>"],[100,7,"<a href=\"Controllers\/Kasir\/TableController.php.html#10\">App\\Http\\Controllers\\Kasir\\TableController<\/a>"],[100,9,"<a href=\"Controllers\/MenuController.php.html#11\">App\\Http\\Controllers\\MenuController<\/a>"],[100,9,"<a href=\"Controllers\/OrderController.php.html#11\">App\\Http\\Controllers\\OrderController<\/a>"],[100,15,"<a href=\"Controllers\/PaymentController.php.html#14\">App\\Http\\Controllers\\PaymentController<\/a>"],[100,12,"<a href=\"Controllers\/ReservationController.php.html#10\">App\\Http\\Controllers\\ReservationController<\/a>"],[100,6,"<a href=\"Middleware\/EnsureRole.php.html#10\">App\\Http\\Middleware\\EnsureRole<\/a>"],[100,7,"<a href=\"Middleware\/ForcePasswordChange.php.html#10\">App\\Http\\Middleware\\ForcePasswordChange<\/a>"],[100,3,"<a href=\"Middleware\/ResolveActiveGuard.php.html#10\">App\\Http\\Middleware\\ResolveActiveGuard<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[100,1,"<a href=\"Controllers\/AccountController.php.html#11\">App\\Http\\Controllers\\AccountController::edit<\/a>"],[100,5,"<a href=\"Controllers\/AccountController.php.html#13\">App\\Http\\Controllers\\AccountController::update<\/a>"],[100,2,"<a href=\"Controllers\/AccountController.php.html#41\">App\\Http\\Controllers\\AccountController::password<\/a>"],[100,5,"<a href=\"Controllers\/Admin\/DashboardController.php.html#13\">App\\Http\\Controllers\\Admin\\DashboardController::index<\/a>"],[100,1,"<a href=\"Controllers\/Admin\/IngredientController.php.html#14\">App\\Http\\Controllers\\Admin\\IngredientController::index<\/a>"],[100,1,"<a href=\"Controllers\/Admin\/IngredientController.php.html#23\">App\\Http\\Controllers\\Admin\\IngredientController::store<\/a>"],[100,1,"<a href=\"Controllers\/Admin\/IngredientController.php.html#31\">App\\Http\\Controllers\\Admin\\IngredientController::update<\/a>"],[100,2,"<a href=\"Controllers\/Admin\/IngredientController.php.html#38\">App\\Http\\Controllers\\Admin\\IngredientController::validated<\/a>"],[100,2,"<a href=\"Controllers\/Admin\/IngredientController.php.html#48\">App\\Http\\Controllers\\Admin\\IngredientController::adjustStock<\/a>"],[100,2,"<a href=\"Controllers\/Admin\/IngredientController.php.html#67\">App\\Http\\Controllers\\Admin\\IngredientController::saveRecipe<\/a>"],[100,1,"<a href=\"Controllers\/Admin\/IngredientController.php.html#84\">App\\Http\\Controllers\\Admin\\IngredientController::removeRecipe<\/a>"],[100,1,"<a href=\"Controllers\/Admin\/LoyaltyController.php.html#17\">App\\Http\\Controllers\\Admin\\LoyaltyController::index<\/a>"],[100,2,"<a href=\"Controllers\/Admin\/LoyaltyController.php.html#37\">App\\Http\\Controllers\\Admin\\LoyaltyController::update<\/a>"],[100,1,"<a href=\"Controllers\/Admin\/ProductController.php.html#17\">App\\Http\\Controllers\\Admin\\ProductController::index<\/a>"],[100,1,"<a href=\"Controllers\/Admin\/ProductController.php.html#19\">App\\Http\\Controllers\\Admin\\ProductController::create<\/a>"],[100,1,"<a href=\"Controllers\/Admin\/ProductController.php.html#26\">App\\Http\\Controllers\\Admin\\ProductController::edit<\/a>"],[100,1,"<a href=\"Controllers\/Admin\/ProductController.php.html#32\">App\\Http\\Controllers\\Admin\\ProductController::store<\/a>"],[100,1,"<a href=\"Controllers\/Admin\/ProductController.php.html#33\">App\\Http\\Controllers\\Admin\\ProductController::update<\/a>"],[100,15,"<a href=\"Controllers\/Admin\/ProductController.php.html#35\">App\\Http\\Controllers\\Admin\\ProductController::save<\/a>"],[100,2,"<a href=\"Controllers\/Admin\/ProductController.php.html#79\">App\\Http\\Controllers\\Admin\\ProductController::toggle<\/a>"],[100,1,"<a href=\"Controllers\/Admin\/ProductController.php.html#85\">App\\Http\\Controllers\\Admin\\ProductController::destroy<\/a>"],[100,2,"<a href=\"Controllers\/Admin\/ReportController.php.html#15\">App\\Http\\Controllers\\Admin\\ReportController::params<\/a>"],[100,1,"<a href=\"Controllers\/Admin\/ReportController.php.html#23\">App\\Http\\Controllers\\Admin\\ReportController::index<\/a>"],[100,4,"<a href=\"Controllers\/Admin\/ReportController.php.html#29\">App\\Http\\Controllers\\Admin\\ReportController::excel<\/a>"],[100,2,"<a href=\"Controllers\/Admin\/ReportController.php.html#45\">App\\Http\\Controllers\\Admin\\ReportController::pdf<\/a>"],[100,3,"<a href=\"Controllers\/Admin\/TableController.php.html#15\">App\\Http\\Controllers\\Admin\\TableController::index<\/a>"],[100,1,"<a href=\"Controllers\/Admin\/TableController.php.html#20\">App\\Http\\Controllers\\Admin\\TableController::store<\/a>"],[100,1,"<a href=\"Controllers\/Admin\/TableController.php.html#27\">App\\Http\\Controllers\\Admin\\TableController::update<\/a>"],[100,1,"<a href=\"Controllers\/Admin\/TableController.php.html#33\">App\\Http\\Controllers\\Admin\\TableController::valid<\/a>"],[100,3,"<a href=\"Controllers\/Admin\/TableController.php.html#39\">App\\Http\\Controllers\\Admin\\TableController::destroy<\/a>"],[100,1,"<a href=\"Controllers\/Admin\/TableController.php.html#50\">App\\Http\\Controllers\\Admin\\TableController::settings<\/a>"],[100,13,"<a href=\"Controllers\/Admin\/TableController.php.html#59\">App\\Http\\Controllers\\Admin\\TableController::weather<\/a>"],[100,2,"<a href=\"Controllers\/Admin\/TableController.php.html#86\">App\\Http\\Controllers\\Admin\\TableController::qr<\/a>"],[100,2,"<a href=\"Controllers\/Admin\/TableController.php.html#91\">App\\Http\\Controllers\\Admin\\TableController::tableQr<\/a>"],[100,1,"<a href=\"Controllers\/Admin\/TableController.php.html#97\">App\\Http\\Controllers\\Admin\\TableController::renderQr<\/a>"],[100,6,"<a href=\"Controllers\/Admin\/UserController.php.html#17\">App\\Http\\Controllers\\Admin\\UserController::index<\/a>"],[100,6,"<a href=\"Controllers\/Admin\/UserController.php.html#34\">App\\Http\\Controllers\\Admin\\UserController::store<\/a>"],[100,8,"<a href=\"Controllers\/Admin\/UserController.php.html#95\">App\\Http\\Controllers\\Admin\\UserController::update<\/a>"],[100,8,"<a href=\"Controllers\/Admin\/UserController.php.html#154\">App\\Http\\Controllers\\Admin\\UserController::toggle<\/a>"],[100,9,"<a href=\"Controllers\/Admin\/UserController.php.html#170\">App\\Http\\Controllers\\Admin\\UserController::destroy<\/a>"],[100,1,"<a href=\"Controllers\/AuthController.php.html#17\">App\\Http\\Controllers\\AuthController::showLogin<\/a>"],[100,1,"<a href=\"Controllers\/AuthController.php.html#18\">App\\Http\\Controllers\\AuthController::showRegister<\/a>"],[100,6,"<a href=\"Controllers\/AuthController.php.html#20\">App\\Http\\Controllers\\AuthController::login<\/a>"],[100,4,"<a href=\"Controllers\/AuthController.php.html#51\">App\\Http\\Controllers\\AuthController::register<\/a>"],[100,2,"<a href=\"Controllers\/AuthController.php.html#85\">App\\Http\\Controllers\\AuthController::logout<\/a>"],[100,1,"<a href=\"Controllers\/AuthController.php.html#93\">App\\Http\\Controllers\\AuthController::showForgot<\/a>"],[100,3,"<a href=\"Controllers\/AuthController.php.html#95\">App\\Http\\Controllers\\AuthController::sendReset<\/a>"],[100,1,"<a href=\"Controllers\/AuthController.php.html#119\">App\\Http\\Controllers\\AuthController::showReset<\/a>"],[100,4,"<a href=\"Controllers\/AuthController.php.html#121\">App\\Http\\Controllers\\AuthController::reset<\/a>"],[100,1,"<a href=\"Controllers\/AuthController.php.html#144\">App\\Http\\Controllers\\AuthController::showChange<\/a>"],[100,3,"<a href=\"Controllers\/AuthController.php.html#146\">App\\Http\\Controllers\\AuthController::change<\/a>"],[100,1,"<a href=\"Controllers\/Barista\/BoardController.php.html#13\">App\\Http\\Controllers\\Barista\\BoardController::index<\/a>"],[100,1,"<a href=\"Controllers\/Barista\/BoardController.php.html#19\">App\\Http\\Controllers\\Barista\\BoardController::partial<\/a>"],[100,3,"<a href=\"Controllers\/Barista\/BoardController.php.html#25\">App\\Http\\Controllers\\Barista\\BoardController::data<\/a>"],[100,3,"<a href=\"Controllers\/Barista\/BoardController.php.html#41\">App\\Http\\Controllers\\Barista\\BoardController::accept<\/a>"],[100,2,"<a href=\"Controllers\/Barista\/BoardController.php.html#48\">App\\Http\\Controllers\\Barista\\BoardController::start<\/a>"],[100,1,"<a href=\"Controllers\/Barista\/BoardController.php.html#54\">App\\Http\\Controllers\\Barista\\BoardController::extend<\/a>"],[100,2,"<a href=\"Controllers\/Barista\/BoardController.php.html#60\">App\\Http\\Controllers\\Barista\\BoardController::finish<\/a>"],[100,6,"<a href=\"Controllers\/CartController.php.html#11\">App\\Http\\Controllers\\CartController::store<\/a>"],[100,5,"<a href=\"Controllers\/CartController.php.html#25\">App\\Http\\Controllers\\CartController::update<\/a>"],[100,1,"<a href=\"Controllers\/CartController.php.html#37\">App\\Http\\Controllers\\CartController::destroy<\/a>"],[100,6,"<a href=\"Controllers\/ChatController.php.html#26\">App\\Http\\Controllers\\ChatController::identity<\/a>"],[100,2,"<a href=\"Controllers\/ChatController.php.html#56\">App\\Http\\Controllers\\ChatController::validRoom<\/a>"],[100,3,"<a href=\"Controllers\/ChatController.php.html#64\">App\\Http\\Controllers\\ChatController::visibleRoomsForRole<\/a>"],[66.66666666666666,2,"<a href=\"Controllers\/ChatController.php.html#109\">App\\Http\\Controllers\\ChatController::isCashierInvited<\/a>"],[100,3,"<a href=\"Controllers\/ChatController.php.html#118\">App\\Http\\Controllers\\ChatController::staffGroupPayload<\/a>"],[70.96774193548387,4,"<a href=\"Controllers\/ChatController.php.html#159\">App\\Http\\Controllers\\ChatController::listCashierDmThreads<\/a>"],[100,11,"<a href=\"Controllers\/ChatController.php.html#199\">App\\Http\\Controllers\\ChatController::listCustomerThreads<\/a>"],[96.92307692307692,15,"<a href=\"Controllers\/ChatController.php.html#250\">App\\Http\\Controllers\\ChatController::resolveContext<\/a>"],[100,9,"<a href=\"Controllers\/ChatController.php.html#345\">App\\Http\\Controllers\\ChatController::index<\/a>"],[100,22,"<a href=\"Controllers\/ChatController.php.html#380\">App\\Http\\Controllers\\ChatController::state<\/a>"],[100,2,"<a href=\"Controllers\/ChatController.php.html#498\">App\\Http\\Controllers\\ChatController::promptsFor<\/a>"],[90.66666666666666,27,"<a href=\"Controllers\/ChatController.php.html#507\">App\\Http\\Controllers\\ChatController::store<\/a>"],[94.5945945945946,16,"<a href=\"Controllers\/ChatController.php.html#616\">App\\Http\\Controllers\\ChatController::storeCustomerDesk<\/a>"],[100,5,"<a href=\"Controllers\/ChatController.php.html#669\">App\\Http\\Controllers\\ChatController::updateMessage<\/a>"],[100,4,"<a href=\"Controllers\/ChatController.php.html#701\">App\\Http\\Controllers\\ChatController::destroyMessage<\/a>"],[100,5,"<a href=\"Controllers\/ChatController.php.html#718\">App\\Http\\Controllers\\ChatController::inviteToGroup<\/a>"],[95.23809523809523,4,"<a href=\"Controllers\/ChatController.php.html#758\">App\\Http\\Controllers\\ChatController::removeFromGroup<\/a>"],[100,6,"<a href=\"Controllers\/ChatController.php.html#788\">App\\Http\\Controllers\\ChatController::react<\/a>"],[64.28571428571429,14,"<a href=\"Controllers\/ChatController.php.html#823\">App\\Http\\Controllers\\ChatController::canAccessMessage<\/a>"],[0,1,"<a href=\"Controllers\/ChatController.php.html#848\">App\\Http\\Controllers\\ChatController::typing<\/a>"],[0,2,"<a href=\"Controllers\/ChatController.php.html#856\">App\\Http\\Controllers\\ChatController::nickname<\/a>"],[100,5,"<a href=\"Controllers\/ChatController.php.html#872\">App\\Http\\Controllers\\ChatController::reconnect<\/a>"],[97.67441860465115,11,"<a href=\"Controllers\/ChatController.php.html#901\">App\\Http\\Controllers\\ChatController::export<\/a>"],[100,1,"<a href=\"Controllers\/ChatController.php.html#959\">App\\Http\\Controllers\\ChatController::touchPresence<\/a>"],[100,7,"<a href=\"Controllers\/ChatController.php.html#975\">App\\Http\\Controllers\\ChatController::resolveAvatarMap<\/a>"],[100,2,"<a href=\"Controllers\/CheckoutController.php.html#19\">App\\Http\\Controllers\\CheckoutController::show<\/a>"],[100,18,"<a href=\"Controllers\/CheckoutController.php.html#32\">App\\Http\\Controllers\\CheckoutController::store<\/a>"],[100,2,"<a href=\"Controllers\/HomeController.php.html#10\">App\\Http\\Controllers\\HomeController::index<\/a>"],[100,3,"<a href=\"Controllers\/Kasir\/BoardController.php.html#12\">App\\Http\\Controllers\\Kasir\\BoardController::index<\/a>"],[100,1,"<a href=\"Controllers\/Kasir\/BoardController.php.html#19\">App\\Http\\Controllers\\Kasir\\BoardController::partial<\/a>"],[100,1,"<a href=\"Controllers\/Kasir\/BoardController.php.html#25\">App\\Http\\Controllers\\Kasir\\BoardController::data<\/a>"],[100,4,"<a href=\"Controllers\/Kasir\/BoardController.php.html#39\">App\\Http\\Controllers\\Kasir\\BoardController::pay<\/a>"],[100,2,"<a href=\"Controllers\/Kasir\/BoardController.php.html#48\">App\\Http\\Controllers\\Kasir\\BoardController::notify<\/a>"],[100,4,"<a href=\"Controllers\/Kasir\/BoardController.php.html#54\">App\\Http\\Controllers\\Kasir\\BoardController::done<\/a>"],[100,2,"<a href=\"Controllers\/Kasir\/ShiftController.php.html#14\">App\\Http\\Controllers\\Kasir\\ShiftController::open<\/a>"],[100,1,"<a href=\"Controllers\/Kasir\/ShiftController.php.html#21\">App\\Http\\Controllers\\Kasir\\ShiftController::show<\/a>"],[100,5,"<a href=\"Controllers\/Kasir\/ShiftController.php.html#29\">App\\Http\\Controllers\\Kasir\\ShiftController::close<\/a>"],[100,2,"<a href=\"Controllers\/Kasir\/ShiftController.php.html#44\">App\\Http\\Controllers\\Kasir\\ShiftController::pdf<\/a>"],[100,2,"<a href=\"Controllers\/Kasir\/StockController.php.html#13\">App\\Http\\Controllers\\Kasir\\StockController::index<\/a>"],[100,1,"<a href=\"Controllers\/Kasir\/StockController.php.html#24\">App\\Http\\Controllers\\Kasir\\StockController::add<\/a>"],[100,1,"<a href=\"Controllers\/Kasir\/StockController.php.html#34\">App\\Http\\Controllers\\Kasir\\StockController::threshold<\/a>"],[100,1,"<a href=\"Controllers\/Kasir\/TableController.php.html#12\">App\\Http\\Controllers\\Kasir\\TableController::index<\/a>"],[100,2,"<a href=\"Controllers\/Kasir\/TableController.php.html#21\">App\\Http\\Controllers\\Kasir\\TableController::arrive<\/a>"],[100,3,"<a href=\"Controllers\/Kasir\/TableController.php.html#29\">App\\Http\\Controllers\\Kasir\\TableController::walkin<\/a>"],[100,1,"<a href=\"Controllers\/Kasir\/TableController.php.html#37\">App\\Http\\Controllers\\Kasir\\TableController::free<\/a>"],[100,6,"<a href=\"Controllers\/MenuController.php.html#13\">App\\Http\\Controllers\\MenuController::index<\/a>"],[100,3,"<a href=\"Controllers\/MenuController.php.html#40\">App\\Http\\Controllers\\MenuController::match<\/a>"],[100,2,"<a href=\"Controllers\/OrderController.php.html#13\">App\\Http\\Controllers\\OrderController::index<\/a>"],[100,2,"<a href=\"Controllers\/OrderController.php.html#22\">App\\Http\\Controllers\\OrderController::status<\/a>"],[100,2,"<a href=\"Controllers\/OrderController.php.html#31\">App\\Http\\Controllers\\OrderController::receipt<\/a>"],[100,3,"<a href=\"Controllers\/OrderController.php.html#37\">App\\Http\\Controllers\\OrderController::emailReceipt<\/a>"],[100,6,"<a href=\"Controllers\/PaymentController.php.html#17\">App\\Http\\Controllers\\PaymentController::pay<\/a>"],[100,9,"<a href=\"Controllers\/PaymentController.php.html#34\">App\\Http\\Controllers\\PaymentController::notification<\/a>"],[100,3,"<a href=\"Controllers\/ReservationController.php.html#12\">App\\Http\\Controllers\\ReservationController::index<\/a>"],[100,3,"<a href=\"Controllers\/ReservationController.php.html#18\">App\\Http\\Controllers\\ReservationController::availability<\/a>"],[100,3,"<a href=\"Controllers\/ReservationController.php.html#27\">App\\Http\\Controllers\\ReservationController::store<\/a>"],[100,3,"<a href=\"Controllers\/ReservationController.php.html#37\">App\\Http\\Controllers\\ReservationController::cancel<\/a>"],[100,6,"<a href=\"Middleware\/EnsureRole.php.html#12\">App\\Http\\Middleware\\EnsureRole::handle<\/a>"],[100,7,"<a href=\"Middleware\/ForcePasswordChange.php.html#12\">App\\Http\\Middleware\\ForcePasswordChange::handle<\/a>"],[100,3,"<a href=\"Middleware\/ResolveActiveGuard.php.html#14\">App\\Http\\Middleware\\ResolveActiveGuard::handle<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>

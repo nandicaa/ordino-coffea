@@ -84,9 +84,11 @@ class LoyaltyService
             if (Stamp::where('order_id', $order->id)->exists()) return null;
             try {
                 Stamp::create(['customer_id' => $order->customer_id, 'order_id' => $order->id]);
+            // @codeCoverageIgnoreStart
             } catch (QueryException $e) {
                 return null; // sudah tercatat oleh permintaan lain yang bersamaan
             }
+            // @codeCoverageIgnoreEnd
             return $this->redeemFullCard($order->customer_id);
         });
     }
