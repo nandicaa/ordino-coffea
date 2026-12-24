@@ -180,7 +180,7 @@
       pill.title = tcp.mode_label || '';
     }
     const stText = $('[data-lounge-status-text]', root);
-    if (stText) stText.textContent = on ? 'TCP Online' : 'TCP Offline';
+    if (stText) stText.textContent = on ? (tcp.mode === 'web_mode' ? 'Online' : 'TCP Online') : 'TCP Offline';
     const offBanner = $('[data-offline-banner]', root);
     if (offBanner) offBanner.hidden = on || isPrivate;
   }

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>@include('partials.head')</head>
-<body>
+<body class="{{ request()->routeIs('home') ? 'home-editorial' : '' }}">
 <a class="skip" href="#main">Langsung ke isi</a>
 @include('partials.ground')
 @php($u = auth()->user())

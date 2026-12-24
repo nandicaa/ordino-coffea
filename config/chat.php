@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'tcp_enabled' => filter_var(env('CHAT_TCP_ENABLED', true), FILTER_VALIDATE_BOOLEAN),
     'tcp_bind' => env('CHAT_TCP_BIND', '0.0.0.0'),
     'tcp_host' => env('CHAT_TCP_HOST', '127.0.0.1'),
     'tcp_port' => (int) env('CHAT_TCP_PORT', 5050),

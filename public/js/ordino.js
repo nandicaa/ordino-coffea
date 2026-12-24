@@ -725,5 +725,33 @@
     });
   }
 
-  renderGlasses(); initMenu(); $$('[data-res]').forEach(initRes); initShowWhen(); initPolling(); initChart(); initMenuForm(); initNavDrawers(); initFlash(); initPasswordToggles(); initBlankAuth(); initBackToTop(); initShiftDiff(); initCountdown(); initEta(); initReveal(); initAvatarUpload(); init3DTilt();
+  /* ---------- paralaks mouse lembut pada Globe Editorial ---------- */
+  function initEditorialParallax() {
+    const stage = $('.ed-stage');
+    if (!stage || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const globe = $('.ed-globe', stage);
+    const callouts = $$('.ed-callout', stage);
+    let raf = 0;
+    stage.addEventListener('pointermove', (e) => {
+      const r = stage.getBoundingClientRect();
+      const dx = (e.clientX - r.left) / r.width - 0.5;
+      const dy = (e.clientY - r.top) / r.height - 0.5;
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        if (globe) globe.style.transform = `translate(calc(-50% + ${(dx * -26).toFixed(1)}px), calc(-50% + ${(dy * -22).toFixed(1)}px))`;
+        callouts.forEach((c, i) => {
+          const depth = (i % 2 === 0 ? 1 : -1) * 14;
+          c.style.marginLeft = (dx * depth).toFixed(1) + 'px';
+          c.style.marginTop = (dy * depth * 0.7).toFixed(1) + 'px';
+        });
+      });
+    });
+    stage.addEventListener('pointerleave', () => {
+      if (raf) cancelAnimationFrame(raf);
+      if (globe) globe.style.transform = '';
+      callouts.forEach((c) => { c.style.marginLeft = ''; c.style.marginTop = ''; });
+    });
+  }
+
+  renderGlasses(); initMenu(); $$('[data-res]').forEach(initRes); initShowWhen(); initPolling(); initChart(); initMenuForm(); initNavDrawers(); initFlash(); initPasswordToggles(); initBlankAuth(); initBackToTop(); initShiftDiff(); initCountdown(); initEta(); initReveal(); initAvatarUpload(); init3DTilt(); initEditorialParallax();
 })();

@@ -90,6 +90,17 @@ class ChatBridgeService
     /** Ringkasan status koneksi untuk header, widget floating, dan halaman /chat. */
     public function status(bool $fresh = false): array
     {
+        if (! config('chat.tcp_enabled', true)) {
+            return [
+                'online' => true,
+                'bridge_active' => false,
+                'mode' => 'web_mode',
+                'mode_label' => 'Live Chat Online (Mode Web)',
+                'host' => $this->host(),
+                'port' => $this->port(),
+            ];
+        }
+
         $bridge = $this->isBridgeActive();
         $online = $this->probeTcp($fresh);
         $mode = ! $online ? 'offline' : ($bridge ? 'bridge_2way' : 'direct_tcp');
@@ -115,8 +126,8 @@ class ChatBridgeService
      */
     public function pushMessage(ChatMessage $msg): bool
     {
-        // Ruang privat (admin / barista) tidak disiarkan ke saluran publik TCP
-        if (($msg->room ?: 'umum') !== 'umum') {
+        // Ruang privat (admin / barista) atau mode web murni tidak disiarkan ke saluran publik TCP
+        if (($msg->room ?: 'umum') !== 'umum' || ! config('chat.tcp_enabled', true)) {
             $msg->update(['tcp_synced' => true, 'delivery_status' => 'delivered']);
             return true;
         }

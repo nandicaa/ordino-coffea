@@ -1,74 +1,104 @@
 {{-- Halaman Beranda Ordino Coffee: Hero, menu favorit, keunggulan sangrai, cara pesan, dan info reservasi --}}
 @extends('layouts.app', ['title' => 'Beranda'])
 @section('content')
-<section class="hero">
-  <div class="grid" style="gap:22px">
-    @php($openNow = \App\Models\Setting::isOpenNow())
-    <span class="eyebrow"><span class="dot" style="background:{{ $openNow ? 'var(--ok)' : 'var(--err)' }}"></span>{{ $openNow ? 'Sedang Buka' : 'Sedang Tutup' }} &middot; Specialty Coffee Diseduh Segar</span>
-    <div class="hero-brew-row">
-      <div class="hero-cup-3d" aria-hidden="true">
-        <svg viewBox="0 0 64 64" fill="none">
-          <path class="steam s1" d="M23 20c0-4 3-5 3-9s-3-4-3-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-          <path class="steam s2" d="M32 18c0-4 3-5 3-9s-3-4-3-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-          <path class="steam s3" d="M41 20c0-4 3-5 3-9s-3-4-3-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M14 26h28v15a14 14 0 0 1-28 0V26Z" fill="rgba(229,169,110,.16)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M42 30h4.5a6.5 6.5 0 0 1 0 13H42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M10 55h36" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
-        </svg>
+@php($openNow = \App\Models\Setting::isOpenNow())
+<section class="ed-hero">
+  <div class="ed-meta-bar">
+    <span class="ed-meta-item"><span class="ed-dot {{ $openNow ? 'is-open' : 'is-closed' }}"></span>{{ $openNow ? 'LIVE' : 'TUTUP' }} &middot; ORDINO COFFEE</span>
+    <span class="ed-meta-item ed-meta-mid">100% ARABIKA &middot; FRESH ROAST &middot; {{ \App\Models\Setting::get('hours') }}</span>
+    <span class="ed-meta-item">06.2°S &middot; 106.8°E &middot; {{ \App\Models\Setting::get('weather_city') ? strtoupper(\App\Models\Setting::get('weather_city')) : 'JKT' }}</span>
+  </div>
+
+  <div class="ed-stage">
+    {{-- Globe SVG 3D Tipis ala Editorial --}}
+    <div class="ed-globe" aria-hidden="true">
+      <svg viewBox="0 0 600 600" fill="none">
+        <defs>
+          <radialGradient id="edGlobeGrad" cx="46%" cy="38%" r="58%">
+            <stop offset="0%" stop-color="#FFFDF9" stop-opacity=".95"/>
+            <stop offset="68%" stop-color="#EFE6D8" stop-opacity=".82"/>
+            <stop offset="100%" stop-color="#E1D4BF" stop-opacity=".68"/>
+          </radialGradient>
+        </defs>
+        <circle cx="300" cy="300" r="286" fill="url(#edGlobeGrad)" stroke="#C7B69D" stroke-width="1.2"/>
+        <g stroke="#C7B69D" stroke-width=".9" opacity=".65">
+          <ellipse cx="300" cy="300" rx="286" ry="70"/>
+          <ellipse cx="300" cy="300" rx="286" ry="155"/>
+          <ellipse cx="300" cy="300" rx="286" ry="228"/>
+          <ellipse cx="300" cy="300" rx="210" ry="286"/>
+          <ellipse cx="300" cy="300" rx="125" ry="286"/>
+          <ellipse cx="300" cy="300" rx="46" ry="286"/>
+          <line x1="14" y1="300" x2="586" y2="300"/>
+          <line x1="300" y1="14" x2="300" y2="586"/>
+        </g>
+        {{-- Jalur biji kopi Nusantara (garis putus-putus + titik burgundy) --}}
+        <path class="ed-arc" d="M128 242 Q 210 190 295 232 T 468 254" stroke="#6E1D33" stroke-width="1.3" stroke-dasharray="4 6" opacity=".55"/>
+        <path class="ed-arc" d="M162 356 Q 290 400 432 332" stroke="#6E1D33" stroke-width="1.2" stroke-dasharray="4 6" opacity=".45"/>
+        <circle class="ed-node" cx="128" cy="242" r="4.5" fill="#6E1D33"/>
+        <circle class="ed-node n2" cx="295" cy="232" r="5" fill="#6E1D33"/>
+        <circle class="ed-node n3" cx="468" cy="254" r="4.5" fill="#6E1D33"/>
+        <circle class="ed-node n2" cx="162" cy="356" r="4" fill="#6E1D33"/>
+        <circle class="ed-node" cx="432" cy="332" r="4.5" fill="#6E1D33"/>
+        <circle cx="295" cy="232" r="11" stroke="#6E1D33" stroke-width=".9" opacity=".35"/>
+        <circle cx="432" cy="332" r="10" stroke="#6E1D33" stroke-width=".9" opacity=".35"/>
+      </svg>
+    </div>
+
+    {{-- Callout asal kopi Nusantara di kiri & kanan --}}
+    <div class="ed-callout ed-c-l1" aria-hidden="true"><span>ACEH</span> GAYO<i></i></div>
+    <div class="ed-callout ed-c-l2" aria-hidden="true"><span>SUL</span> TORAJA<i></i></div>
+    <div class="ed-callout ed-c-l3" aria-hidden="true"><span>SUM</span> MANDAILING<i></i></div>
+    <div class="ed-callout ed-c-r1" aria-hidden="true"><i></i><span>BLI</span> KINTAMANI</div>
+    <div class="ed-callout ed-c-r2" aria-hidden="true"><i></i><span>FLR</span> BAJAWA</div>
+    <div class="ed-callout ed-c-r3" aria-hidden="true"><i></i><span>JVA</span> PRIANGAN</div>
+
+    <div class="ed-content">
+      <p class="ed-kicker"><span class="ed-dot is-open"></span>MEMPERKENALKAN ORDINO ROASTERY</p>
+      <h1 class="ed-title hero-drop" aria-label="Racik Sendiri. Kami yang Menyeduh.">
+        <span class="drop-line">
+          <span class="drop-w" style="--i:0">Racik</span>
+          <span class="drop-w" style="--i:1">Sendiri.</span>
+        </span>
+        <span class="drop-line ed-italic">
+          <span class="drop-w ed-burgundy" style="--i:2">Kami</span>
+          <span class="drop-w ed-burgundy" style="--i:3">yang</span>
+          <span class="drop-w ed-burgundy" style="--i:4">Menyeduh.</span>
+        </span>
+      </h1>
+      <p class="ed-lead">Setiap gelas punya cerita. Atur ukuran gelas, kadar gula, dan tingkat es langsung dari perangkatmu—pesananmu langsung masuk ke meja barista dan diracik segar persis sesuai pilihanmu.</p>
+      <div class="ed-actions">
+        <a class="ed-btn-dark" href="{{ route('menu') }}">JELAJAHI MENU <span aria-hidden="true">&rarr;</span></a>
+        <a class="ed-btn-line" href="{{ route('reservasi.index') }}">RESERVASI MEJA</a>
       </div>
-      <span class="hero-brew-note">Diseduh segar &middot; Presisi tiap cangkir</span>
-    </div>
-    <h1 class="hero-drop" aria-label="Racik Sendiri. Kami yang Menyeduh.">
-      <span class="drop-line">
-        <span class="drop-w" style="--i:0">Racik</span>
-        <span class="drop-w" style="--i:1">Sendiri.</span>
-      </span>
-      <span class="drop-line">
-        <span class="drop-w" style="--i:2">Kami</span>
-        <span class="drop-w" style="--i:3">yang</span>
-        <span class="drop-w accent" style="--i:4">Menyeduh.</span>
-      </span>
-    </h1>
-    <p class="hero-lead">Atur ukuran gelas, kadar gula, dan tingkat es langsung dari perangkatmu. Pesananmu langsung masuk ke meja barista dan diracik segar persis sesuai pilihanmu.</p>
-    <div class="row" style="gap:12px">
-      <a class="btn" href="{{ route('menu') }}" style="min-height:54px;padding:0 28px;font-size:16px">Jelajahi Menu</a>
-      <a class="ghost" href="{{ route('menu') }}#mood-matcher" style="min-height:54px">Cari Sesuai Mood</a>
-      <a class="ghost" href="{{ route('reservasi.index') }}" style="min-height:54px">Reservasi Meja</a>
-    </div>
-    <div class="hero-meta">
-      <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>{{ \App\Models\Setting::get('hours') }}</span>
-      <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg>100% diseduh saat lunas</span>
-      @if(\App\Models\Setting::get('address'))
-        <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>{{ \App\Models\Setting::get('address') }}</span>
-      @endif
+      <div class="ed-sub-link">
+        <a href="{{ route('menu') }}#mood-matcher">Cari kopi sesuai suasana hatimu &rarr;</a>
+      </div>
     </div>
   </div>
+
   @if ($hero)
-  <figure class="hero-stage" style="margin:0">
-    <span class="hero-orb hero-orb-1" aria-hidden="true"></span>
-    <span class="hero-orb hero-orb-2" aria-hidden="true"></span>
-    <span class="hero-float-chip hero-fc-1" aria-hidden="true">✦ Fresh Roast</span>
-    <div class="hero-particles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <a href="{{ route('menu', ['pilih' => $hero->id]) }}" class="hero-card tilt-3d" style="display:block;text-decoration:none">
-      @if ($hero->imageUrl())
-        <img src="{{ $hero->imageUrl() }}" alt="{{ $hero->name }}">
-      @else
-        <div style="aspect-ratio:4/3;display:grid;place-items:center;padding:24px">@include('partials.glass', ['p' => $hero, 'w' => 180, 'h' => 235, 'anim' => true])</div>
-      @endif
-      <div class="hero-overlay">
-        <div>
-          <span class="small" style="color:var(--car);font-weight:700;letter-spacing:.04em;text-transform:uppercase">Andalan Kedai</span>
-          <h3 style="font-size:22px;margin-top:2px;color:var(--ink)">{{ $hero->name }}</h3>
-          <div class="hero-chips">
-            <span class="chip">Double Espresso</span>
-            <span class="chip">Gula Aren Asli</span>
-            <span class="chip">Racik Custom</span>
+  <div class="ed-featured-wrap">
+    <figure class="hero-stage ed-featured-stage" style="margin:0">
+      <a href="{{ route('menu', ['pilih' => $hero->id]) }}" class="ed-featured-card hero-card tilt-3d" style="display:flex;text-decoration:none">
+        <div class="ed-featured-img">
+          @if ($hero->imageUrl())
+            <img src="{{ $hero->imageUrl() }}" alt="{{ $hero->name }}">
+          @else
+            <div style="aspect-ratio:4/3;display:grid;place-items:center;padding:24px">@include('partials.glass', ['p' => $hero, 'w' => 150, 'h' => 195, 'anim' => true])</div>
+          @endif
+        </div>
+        <div class="ed-featured-info">
+          <span class="ed-featured-tag">Andalan Kedai</span>
+          <h3>{{ $hero->name }}</h3>
+          <p class="mute small">{{ $hero->description ?: 'Double espresso pilihan, susu segar, dan racikan custom sesuai seleramu.' }}</p>
+          <div class="ed-featured-foot">
+            <span class="ed-featured-price">{{ rp($hero->price) }}</span>
+            <span class="ed-featured-cta">Racik Sekarang &rarr;</span>
           </div>
         </div>
-        <span class="price" style="font-size:20px">{{ rp($hero->price) }}</span>
-      </div>
-    </a>
-  </figure>
+      </a>
+    </figure>
+  </div>
   @endif
 </section>
 
