@@ -683,5 +683,47 @@
     });
   }
 
-  renderGlasses(); initMenu(); $$('[data-res]').forEach(initRes); initShowWhen(); initPolling(); initChart(); initMenuForm(); initNavDrawers(); initFlash(); initPasswordToggles(); initBlankAuth(); initBackToTop(); initShiftDiff(); initCountdown(); initEta(); initReveal(); initAvatarUpload();
+  /* ---------- interaksi 3D tilt kuat + scroll progress bar ---------- */
+  function init3DTilt() {
+    // Scroll progress bar di bagian paling atas
+    if (!document.querySelector('.scroll-progress')) {
+      const bar = document.createElement('div');
+      bar.className = 'scroll-progress';
+      document.body.appendChild(bar);
+      const upd = () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+      };
+      window.addEventListener('scroll', upd, { passive: true });
+      upd();
+    }
+
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const items = $$('.hero-card, .prod, .pillar, .how > div');
+    items.forEach((el) => {
+      const isHero = el.classList.contains('hero-card');
+      const max = isHero ? 14 : 9;
+      let raf = 0;
+      el.addEventListener('pointermove', (e) => {
+        if (el.classList.contains('out')) return;
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        if (raf) cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const rx = (0.5 - py) * max * 2;
+          const ry = (px - 0.5) * max * 2;
+          el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+          el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+          el.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-10px) scale(${isHero ? 1.035 : 1.03})`;
+        });
+      });
+      el.addEventListener('pointerleave', () => {
+        if (raf) cancelAnimationFrame(raf);
+        el.style.transform = '';
+      });
+    });
+  }
+
+  renderGlasses(); initMenu(); $$('[data-res]').forEach(initRes); initShowWhen(); initPolling(); initChart(); initMenuForm(); initNavDrawers(); initFlash(); initPasswordToggles(); initBlankAuth(); initBackToTop(); initShiftDiff(); initCountdown(); initEta(); initReveal(); initAvatarUpload(); init3DTilt();
 })();

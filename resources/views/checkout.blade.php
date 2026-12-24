@@ -23,7 +23,7 @@
       <p class="mute" style="margin-top:12px" data-show-when="mode=take">Ambil pesananmu di kasir saat statusnya siap. Kami tidak melayani pengantaran.</p>
     </section>
     <section class="panel"><h2>Bayar dengan</h2>
-      <div class="radios" style="margin-top:12px">{!! $rc('pay', 'online', 'Bayar online', 'QRIS, virtual account, e-wallet, atau kartu lewat Midtrans.', 'online') !!}{!! $rc('pay', 'cashier', 'Bayar di kasir', 'Tunai atau QRIS kedai.', 'online') !!}</div>
+      <div class="radios" style="margin-top:12px">{!! $rc('pay', 'online', 'Bayar online', 'QRIS lewat Midtrans.', 'online') !!}{!! $rc('pay', 'cashier', 'Bayar di kasir', 'Tunai atau QRIS kedai.', 'online') !!}</div>
       <p class="hint" style="margin-top:10px">Pesanan yang belum dibayar dalam 15 menit otomatis dibatalkan. Untuk bayar di kasir dengan jam tiba, 15 menit dihitung dari jam tiba.</p>
     </section>
     <section class="panel"><h2>Atas nama</h2>

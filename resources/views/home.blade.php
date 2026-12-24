@@ -5,7 +5,30 @@
   <div class="grid" style="gap:22px">
     @php($openNow = \App\Models\Setting::isOpenNow())
     <span class="eyebrow"><span class="dot" style="background:{{ $openNow ? 'var(--ok)' : 'var(--err)' }}"></span>{{ $openNow ? 'Sedang Buka' : 'Sedang Tutup' }} &middot; Specialty Coffee Diseduh Segar</span>
-    <h1>Racik Sendiri.<br>Kami yang Menyeduh.</h1>
+    <div class="hero-brew-row">
+      <div class="hero-cup-3d" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <path class="steam s1" d="M23 20c0-4 3-5 3-9s-3-4-3-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="steam s2" d="M32 18c0-4 3-5 3-9s-3-4-3-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="steam s3" d="M41 20c0-4 3-5 3-9s-3-4-3-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M14 26h28v15a14 14 0 0 1-28 0V26Z" fill="rgba(229,169,110,.16)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M42 30h4.5a6.5 6.5 0 0 1 0 13H42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M10 55h36" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
+        </svg>
+      </div>
+      <span class="hero-brew-note">Diseduh segar &middot; Presisi tiap cangkir</span>
+    </div>
+    <h1 class="hero-drop" aria-label="Racik Sendiri. Kami yang Menyeduh.">
+      <span class="drop-line">
+        <span class="drop-w" style="--i:0">Racik</span>
+        <span class="drop-w" style="--i:1">Sendiri.</span>
+      </span>
+      <span class="drop-line">
+        <span class="drop-w" style="--i:2">Kami</span>
+        <span class="drop-w" style="--i:3">yang</span>
+        <span class="drop-w accent" style="--i:4">Menyeduh.</span>
+      </span>
+    </h1>
     <p class="hero-lead">Atur ukuran gelas, kadar gula, dan tingkat es langsung dari perangkatmu. Pesananmu langsung masuk ke meja barista dan diracik segar persis sesuai pilihanmu.</p>
     <div class="row" style="gap:12px">
       <a class="btn" href="{{ route('menu') }}" style="min-height:54px;padding:0 28px;font-size:16px">Jelajahi Menu</a>
@@ -21,8 +44,12 @@
     </div>
   </div>
   @if ($hero)
-  <figure style="margin:0">
-    <a href="{{ route('menu', ['pilih' => $hero->id]) }}" class="hero-card" style="display:block;text-decoration:none">
+  <figure class="hero-stage" style="margin:0">
+    <span class="hero-orb hero-orb-1" aria-hidden="true"></span>
+    <span class="hero-orb hero-orb-2" aria-hidden="true"></span>
+    <span class="hero-float-chip hero-fc-1" aria-hidden="true">✦ Fresh Roast</span>
+    <div class="hero-particles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <a href="{{ route('menu', ['pilih' => $hero->id]) }}" class="hero-card tilt-3d" style="display:block;text-decoration:none">
       @if ($hero->imageUrl())
         <img src="{{ $hero->imageUrl() }}" alt="{{ $hero->name }}">
       @else
@@ -126,7 +153,7 @@
     <div class="pillar">
       <span class="pillar-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg></span>
       <h3>Bayar Cepat &amp; Transparan</h3>
-      <p class="mute small">Mendukung QRIS, GoPay, Virtual Account, hingga bayar di kasir, lengkap dengan pelacakan status langsung dan struk PDF otomatis.</p>
+      <p class="mute small">Mendukung pembayaran QRIS (Midtrans) hingga bayar di kasir, lengkap dengan pelacakan status langsung dan struk PDF otomatis.</p>
     </div>
   </div>
 </section>
@@ -136,7 +163,7 @@
   <div class="how">
     <div><b>01</b><h3 style="margin:12px 0 6px">Pilih &amp; Racik</h3><p class="mute small">Saring menu panas, dingin, atau makanan. Atur ukuran, gula, dan es dengan pratinjau gelas langsung.</p></div>
     <div><b>02</b><h3 style="margin:12px 0 6px">Dine-in atau Takeaway</h3><p class="mute small">Sudah duduk di kedai? Pindai kode QR di meja, lalu tulis nomor meja dan namamu saat checkout.</p></div>
-    <div><b>03</b><h3 style="margin:12px 0 6px">Bayar Praktis</h3><p class="mute small">Mendukung pembayaran online via QRIS, Virtual Account, e-wallet, atau bayar langsung di kasir.</p></div>
+    <div><b>03</b><h3 style="margin:12px 0 6px">Bayar Praktis</h3><p class="mute small">Mendukung pembayaran online via QRIS (Midtrans), atau bayar langsung di kasir.</p></div>
     <div><b>04</b><h3 style="margin:12px 0 6px">Pantau Langsung</h3><p class="mute small">Barista mulai membuat setelah lunas. Pantau status dan estimasi waktunya; kasir mengabari begitu pesanan siap.</p></div>
   </div>
 </section>

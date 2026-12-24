@@ -183,7 +183,7 @@ class ChatBotService
             return $this->rules($this->stamps());
         }
         if (preg_match('/\b(bayar|pembayaran|qris|gopay|transfer|tunai|cash|va)\b/', $q)) {
-            return $this->rules('Bisa bayar online (QRIS, GoPay, ShopeePay, Virtual Account, kartu) atau bayar di kasir (tunai/QRIS kedai). Selesaikan pembayaran dalam 15 menit supaya pesanan tidak batal otomatis. Pesanan mulai dibuat setelah lunas.');
+            return $this->rules('Bisa bayar online (QRIS lewat Midtrans) atau bayar di kasir (tunai/QRIS kedai). Selesaikan pembayaran dalam 15 menit supaya pesanan tidak batal otomatis. Pesanan mulai dibuat setelah lunas.');
         }
         if (preg_match('/\b(alamat|lokasi|dimana|di mana|maps|arah)\b/', $q)) {
             $addr = Setting::get('address');
@@ -313,7 +313,7 @@ class ChatBotService
             'Jam buka: ' . Setting::get('hours') . '. Sekarang ' . (Setting::isOpenNow() ? 'buka' : 'tutup') . '.',
             'Alamat: ' . (Setting::get('address') ?: 'belum diisi'),
             'Reservasi meja lewat menu Reservasi, jam ' . Setting::get('res_open') . '-' . Setting::get('res_close') . ', meja ditahan ' . Setting::get('hold_minutes') . ' menit.',
-            'Pembayaran: online (QRIS, e-wallet, VA, kartu) atau di kasir. Bayar dalam 15 menit. Tidak ada layanan antar.',
+            'Pembayaran: online (QRIS lewat Midtrans) atau di kasir. Bayar dalam 15 menit. Tidak ada layanan antar.',
             'Kartu stempel: ' . $this->stamps(),
             $w ? "Cuaca sekarang di {$w['city']}: {$w['label']}, {$w['temp']}°C." : 'Cuaca: tidak tersedia.',
             "Menu:\n" . $menu,

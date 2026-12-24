@@ -29,7 +29,7 @@ class MidtransService
             'transaction_details' => ['order_id' => $order->order_code, 'gross_amount' => $order->total_price],
             'item_details' => $items,
             'customer_details' => ['first_name' => $order->customer_name, 'email' => $order->user?->email, 'phone' => $order->wa],
-            'enabled_payments' => ['qris', 'gopay', 'shopeepay', 'bca_va', 'bni_va', 'bri_va', 'permata_va', 'echannel', 'credit_card'],
+            'enabled_payments' => ['other_qris', 'qris'],
             'expiry' => ['start_time' => now()->format('Y-m-d H:i:s O'), 'unit' => 'minute', 'duration' => $minutes],
             'callbacks' => ['finish' => route('pesanan.index')],
         ]);

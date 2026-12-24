@@ -5,7 +5,7 @@
   <div class="between" style="margin:16px 0"><span>Pesanan <b class="mono ocode">#{{ $order->order_code }}</b></span><b class="mono" style="font-size:22px">{{ rp($order->total_price) }}</b></div>
   <p>Selesaikan dalam <b class="mono" data-deadline="{{ $order->payment_expires_at->toIso8601String() }}">15:00</b>, atau pesanan batal otomatis.</p>
   <button class="btn wide" id="snap-pay" style="margin-top:16px">Bayar {{ rp($order->total_price) }}</button>
-  <p class="mute small" style="margin-top:10px">Jendela Midtrans menawarkan QRIS, virtual account, e-wallet, dan kartu. <a href="{{ route('pesanan.index') }}">Kembali ke pesanan</a></p>
+  <p class="mute small" style="margin-top:10px">Jendela Midtrans menampilkan kode QRIS untuk pembayaran. <a href="{{ route('pesanan.index') }}">Kembali ke pesanan</a></p>
 </div>
 @endsection
 @push('scripts')

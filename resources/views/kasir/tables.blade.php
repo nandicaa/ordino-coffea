@@ -16,7 +16,7 @@
       <span class="small">#{{ $r->code }} {{ $r->name }}, tiba <span class="mono">{{ $r->arrival_at->format('H.i') }}</span></span>
       <form method="post" action="{{ route('kasir.meja.arrive', $r) }}">@csrf<button class="btn sm wide">Tamu sudah datang</button></form>
     @else
-      <form method="post" action="{{ route('kasir.meja.walkin', $t) }}" class="grid" style="gap:6px">@csrf<label class="sr" for="wn{{ $t->id }}" style="font-size:13px;margin:0">Atas nama</label><input id="wn{{ $t->id }}" name="name" placeholder="Tamu" style="min-height:40px"><button class="ghost sm">Isi untuk tamu tanpa reservasi</button></form>
+      <form method="post" action="{{ route('kasir.meja.walkin', $t) }}" class="grid" style="gap:6px">@csrf<label class="sr" for="wn{{ $t->id }}" style="font-size:13px;margin:0">Atas nama</label><input id="wn{{ $t->id }}" name="name" placeholder="Tamu" style="min-height:40px"><button class="ghost sm wide" style="white-space:normal;line-height:1.25;padding:8px 10px;text-align:center">Isi tanpa reservasi</button></form>
     @endif
   </div>
 @endforeach

@@ -84,7 +84,7 @@ class OrderService
                 if ($discount <= 0) throw new RuntimeException('Voucher gratis minuman hanya berlaku kalau ada minuman di pesanan.');
                 $voucher->update(['status' => 'dipakai', 'used_order_id' => $order->id, 'used_at' => $now]);
             }
-            $order->update(['total_price' => max(0, $total - $discount), 'discount' => $discount, 'voucher_id' => $voucher?->id, 'order_code' => 'OD' . str_pad((string) $order->id, 4, '0', STR_PAD_LEFT)]);
+            $order->update(['total_price' => max(0, $total - $discount), 'discount' => $discount, 'voucher_id' => $voucher?->id, 'order_code' => 'OD' . str_pad((string) $order->id, 4, '0', STR_PAD_LEFT) . '-' . $now->format('ymdHis')]);
             $user->cartItems()->delete();
             return $order->fresh('items');
         });

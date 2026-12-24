@@ -4,7 +4,7 @@
 @php($editing = $edit ?? null)
 @php($editType = $editing?->roleKey())
 <div class="head"><div><h1>Pengguna dan staf</h1><p class="mute" style="margin-top:6px">Admin, kasir, dan pelanggan tersimpan di tabel terpisah. Admin dapat mengatur kata sandi dan biodata staf langsung di sini.</p></div></div>
-<div class="cols2">
+<div class="cols2" style="grid-template-columns:minmax(0,1fr)">
   <div class="grid">
     <section class="panel scroll"><h2 style="margin-bottom:10px">Admin</h2><table class="stack"><thead><tr><th>Nama &amp; Biodata</th><th>Email</th><th>Shift</th><th>Status</th><th></th></tr></thead><tbody>@forelse ($admins as $u){!! $row($u) !!}@empty<tr><td colspan="5" class="mute">Belum ada admin.</td></tr>@endforelse</tbody></table></section>
     <section class="panel scroll"><h2 style="margin-bottom:10px">Kasir / Barista</h2><table class="stack"><thead><tr><th>Nama &amp; Biodata</th><th>Email</th><th>Posisi &amp; shift</th><th>Status</th><th></th></tr></thead><tbody>@forelse ($cashiers as $u){!! $row($u) !!}@empty<tr><td colspan="5" class="mute">Belum ada kasir atau barista.</td></tr>@endforelse</tbody></table></section>
